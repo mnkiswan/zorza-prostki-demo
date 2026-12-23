@@ -13,11 +13,12 @@ export function getStaticPaths(){return stops.map(([name],i)=>({params:{slug:nam
 const {i}=Astro.props
 const [name,hours,num,address,copy,action,offer]=stops[i]
 ---
-<html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>{name} — Zorza, Prostki</title></head>
+<html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>{name} — Zorza, Prostki</title>{stops.map(([n])=><link rel="prefetch" as="document" href={url(n)}/> )}</head>
 <body class="inside" data-business={i}>
 <div class="bar" role="navigation" aria-label="Główna"><a href="/">Zorza</a>{stops.map(([n])=><a aria-current={n===name?'page':undefined} href={url(n)}>{n}</a>)}</div>
 <main>
 <div class="opening"><small>{hours}</small><h1>{name}</h1><div class="links"><a href={tel(num)}>{action} · {num}</a><a href={i===2?'#pobyt':'#oferta'}>{['Wypieki','Dania sezonowe','Oblicz koszt pobytu'][i]}</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>Dojazd</a></div></div>
+<div class="swipe-note"><i aria-hidden="true"></i>Przesuń w lewo · {stops[(i+1)%3][0]}</div>
 <div class="panorama">{[0,1,2].map(j=><button type="button" class="enlarge" aria-label={"Powiększ zdjęcie — "+titles[i][j]}><Shot i={i} j={j}/></button>)}</div>
 <div class="notice">Prostki · Mazury <span>{preview&&i?'Zdjęcia archiwalne · zorza-prostki.pl':'Fotografie koncepcyjne AI'}</span></div>
 <div id="oferta" class="story"><p>{copy}</p>
@@ -70,4 +71,5 @@ const [name,hours,num,address,copy,action,offer]=stops[i]
 {preview&&<dialog id="screening"><p>Otwieramy prezentację…</p><a href="/">Zobacz wersję publiczną</a></dialog>}
 <script>import '../preview'</script>
 <style>#screening{padding:2em}#screening::backdrop{background:#211510}</style>
+<script>import '../turn'</script>
 </body></html>

@@ -15,7 +15,7 @@ import Day from '../Day.astro'
 import Shot from '../Shot.astro'
 const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M1380 355 Q1384 398 1330 482']
 ---
-<html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>Zorza — Piekarnia, restauracja i noclegi w Prostkach</title></head>
+<html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>Zorza — Piekarnia, restauracja i noclegi w Prostkach</title>{stops.map(([n])=><link rel="prefetch" as="document" href={url(n)}/> )}</head>
 <body><button id="tour" hidden>▶︎ Odtwórz pokaz</button><main>
 <div class="rail" role="navigation" aria-label="Główna"><a href="#stol" class="mark" aria-label="Zorza, początek strony">Z</a>{stops.map(([name])=><a class="label" href={url(name)}>{name}</a>)}<a href="#kontakt">Kontakt</a></div>
 <div id="stol">
@@ -58,4 +58,5 @@ const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M
 <script>import '../motion'</script>{preview&&<dialog id="screening"><p>Otwieramy prezentację…</p><a href="/">Zobacz wersję publiczną</a></dialog>}
 <script>import '../preview'</script>
 <style>#screening{padding:2em}#screening::backdrop{background:#211510}</style>
+<script>import '../turn'</script>
 </body></html>

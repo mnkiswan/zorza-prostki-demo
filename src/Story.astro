@@ -8,7 +8,7 @@ const stories=[
 ]
 const series=stories[i]
 ---
-<div class="sequence" data-index={i} aria-label="Album" role="region">
+<div class="leaves"><div class="sequence" data-index={i} aria-label="Album" role="region">
  <div class="stage">
  {series.map(([name],j)=><div class="still" aria-hidden={j!==0}><img loading="lazy" src={'/story'+i+'.webp'} alt={name} style={'left:-'+j%2*100+'%;top:-'+Math.floor(j/2)*100+'%'}/></div>)}
  </div>
@@ -17,7 +17,7 @@ const series=stories[i]
  {series.map(([title,detail],j)=><button class="chapter-name" aria-expanded={j===0}><span>0{j+1}</span>{title}<p>{detail}</p></button>)}
  <small>Fotografie koncepcyjne AI</small>
  </div>
-</div>
+</div></div>
 <script>
 for(const story of document.querySelectorAll('.sequence')){
  const buttons=Array.from(story.querySelectorAll<HTMLButtonElement>('.chapter-name'))
@@ -30,22 +30,43 @@ for(const story of document.querySelectorAll('.sequence')){
    shots[j].setAttribute('aria-hidden',String(current!==j))
   })
  }
+ const holder=story.parentElement!
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ function layout(){
+  holder.classList.toggle('bound',!reduced.matches&&story.clientHeight<innerHeight-45)
+  holder.style.setProperty('--pin',(innerHeight-story.clientHeight)/2+'px')
+ }
+ function progress(){
+  if(!holder.classList.contains('bound'))return
+  const rect=holder.getBoundingClientRect()
+  const offset=holder.offsetHeight-story.clientHeight
+  if(rect.top>innerHeight||rect.bottom<0)return
+  const n=Math.max(0,Math.min(3,Math.round((innerHeight*.5-story.clientHeight*.5-rect.top)/offset*3)))
+  if(n!==current)show(n)
+ }
+ function choose(index:number){
+  show(index)
+  if(holder.classList.contains('bound')){
+   const travel=holder.offsetHeight-story.clientHeight
+   scrollTo({top:holder.getBoundingClientRect().top+scrollY+travel*current/3-(innerHeight-story.clientHeight)/2,behavior:'instant'})
+  }
+ }
  buttons.forEach((button,i)=>{
-  button.onclick=()=>show(i)
+  button.onclick=()=>choose(i)
   button.onkeydown=e=>{
    if(!['ArrowDown','ArrowUp'].includes(e.key))return
    e.preventDefault()
-   show(i+(e.key==='ArrowDown'?1:-1))
+   choose(i+(e.key==='ArrowDown'?1:-1))
    buttons[current].focus({preventScroll:true})
   }
  })
- const stage=story.querySelector<HTMLElement>('.stage')!
- let x=0
- stage.ontouchstart=e=>{x=e.touches[0].clientX}
- stage.ontouchend=e=>{
-  const delta=e.changedTouches[0].clientX-x
-  if(Math.abs(delta)>45)show(current+(delta<0?1:-1))
- }
+ story.querySelector('.stage')!.addEventListener('step',e=>choose(current+(e as CustomEvent).detail))
+ layout()
+ document.fonts.ready.then(layout)
+ window.addEventListener('resize',layout)
+ reduced.onchange=layout
+ window.addEventListener('scroll',progress,{passive:true})
+
 }
 </script>
 <style>
@@ -66,4 +87,13 @@ button p{font:clamp(17px,1.4vw,24px)/1.45 Georgia,serif;margin:.75em 0 .5em 3rem
 button[aria-expanded=false] p{display:none}
 @media(max-width:740px){.sequence{display:block}.stage{height:72vw}.notes{padding:3vw 7vw}button{font-size:9vw;min-height:55px}.still{width:100%;top:-14vw;bottom:auto}}
 @media(prefers-reduced-motion:reduce){.still{transition:none}}
+.bound:after{content:'';display:block;height:156svh}
+.bound .sequence{position:sticky;top:var(--pin,60px)}
+@media(max-width:740px){
+ .stage{height:min(61vw,31svh)}
+ .notes{padding:1.5vh 7vw}
+ small{margin:.8em 0}
+ button{font-size:min(8vw,4svh);min-height:44px}
+ button p{margin-top:.3em}
+}
 </style>

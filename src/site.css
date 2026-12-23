@@ -136,3 +136,16 @@ a:hover{filter:brightness(1.22)}
 .inside .sequence .chapter-name[aria-expanded=true] span{font-weight:bold}
 .inside .sequence .chapter-name[aria-expanded=false]:hover{transform:translateX(4px)}
 .inside :is(.panorama,.pair) .enlarge .shot{transform:scale(var(--zoom,1.015))}
+html.turning{background:#241610;overflow-x:clip}
+.turning body{backface-visibility:hidden;will-change:transform}
+.inside main,.folio{touch-action:pan-y pinch-zoom}
+.swipe-note{display:none}
+@media(pointer:coarse){
+ .swipe-note{display:flex;align-items:center;justify-content:center;gap:.7em;font:italic 18px 'EB Garamond',Georgia;color:#7f351c;padding:0 0 1.4rem}
+ .swipe-note i{height:2px;width:24px;background:currentColor;transform:rotate(-10deg);box-shadow:3px 4px currentColor}
+ .inside .opening{padding-bottom:1.2rem}
+}
+html.turning::before{content:'';position:fixed;left:50%;top:50%;width:max(100vw,100lvh);aspect-ratio:1;transform:translate(-50%,-50%);background:url(/day.webp) 0 50%/300% auto no-repeat;filter:brightness(.62);pointer-events:none}
+html.turning[data-leaf="1"]::before{background-position:50% 50%}
+html.turning[data-leaf="2"]::before{background-position:100% 50%}
+html.turning[data-leaf="-1"]::before{background:url(/dusk.webp) center/cover}
