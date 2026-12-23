@@ -1,10 +1,10 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
-const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']})
 await Promise.all([390,960].map(async width=>{
 const page=await browser.newPage({viewport:{width,height:width===390?844:540},reducedMotion:width===390?'reduce':'no-preference'})
 page.on('pageerror',console.error)
-await page.goto((process.argv[2]||'http://localhost:4335/')+'?tour=1')
+await page.goto((process.argv[2]||'http://localhost:4340/')+'?tour=1')
 const button=page.locator('#tour')
 await button.waitFor()
 if(width===390){

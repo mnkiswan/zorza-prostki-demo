@@ -11,18 +11,50 @@ const [name,hours,num,address,copy,action,offer]=stops[i]
 ---
 <html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>{name} — Zorza, Prostki</title></head>
 <body class="inside">
-<div class="bar"><a href="/">Zorza</a>{stops.map(([n])=><a aria-current={n===name?'page':undefined} href={url(n)}>{n}</a>)}</div>
+<div class="bar" role="navigation" aria-label="Główna"><a href="/">Zorza</a>{stops.map(([n])=><a aria-current={n===name?'page':undefined} href={url(n)}>{n}</a>)}</div>
 <main>
-<div class="opening"><small>{hours}</small><h2>{name}</h2><a href={tel(num)}>{action} · {num}</a></div>
-<div class="panorama">{[0,1,2].map(j=><Shot i={i} j={j}/>)}</div>
+<div class="opening"><small>{hours}</small><h1>{name}</h1><a href={tel(num)}>{action} · {num}</a></div>
+<div class="panorama">{[0,1,2].map(j=><button type="button" class="enlarge" aria-label={"Powiększ zdjęcie — "+titles[i][j]}><Shot i={i} j={j}/></button>)}</div>
 <div class="notice">Prostki · Mazury <span>Fotografie koncepcyjne AI</span></div>
 <div class="story"><p>{copy}</p>
 <div><em>{['Nasze wypieki','Z sezonowej karty','Cennik noclegów'][i]}</em>
 {offer.split('|').map(line=><div class="item">{line}</div>)}</div></div>
-<div class="pair">{[3,4].map(j=><figure><Shot i={i} j={j}/><figcaption>{titles[i][j]}</figcaption></figure>)}</div>
+<div class="pair">{[3,4].map(j=><figure><button type="button" class="enlarge" aria-label={"Powiększ zdjęcie — "+titles[i][j]}><Shot i={i} j={j}/></button><figcaption>{titles[i][j]}</figcaption></figure>)}</div>
 </main>
 <footer><h2>{name}</h2><p>{hours}</p><p><a href={tel(num)}>{num}</a></p>
 <a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address}, Prostki →</a>
 {i===2&&<p><a href="mailto:zorza.prostki@gmail.com">zorza.prostki@gmail.com</a></p>}
-<p><a href="/#album">← Wróć do albumu</a></p></footer>
+<p><a href={"/#album-"+name.toLowerCase()}>← Wróć do albumu</a></p></footer>
+<dialog aria-label="Galeria zdjęć">
+<div class="tools"><small>Wizualizacje AI</small><button autofocus data-close>Zamknij ×</button></div>
+<div id="focus-image"></div>
+<div class="tools"><button data-prev aria-label="Poprzednie zdjęcie">←</button><span aria-live="polite"></span><button data-next aria-label="Następne zdjęcie">→</button></div>
+</dialog>
+<script>
+ const gallery=document.querySelector('dialog')!
+ const photos=Array.from(document.querySelectorAll<HTMLButtonElement>('.enlarge'))
+ let current=0
+ function display(index:number){
+  current=(index+photos.length)%photos.length
+  const source=photos[current].querySelector('.shot')!
+  const label=source.querySelector('img')!.alt
+  gallery.querySelector('#focus-image')!.replaceChildren(source.cloneNode(true))
+  gallery.querySelector('span')!.textContent=(current+1)+' / '+photos.length+' · '+label
+ }
+ photos.forEach((photo,index)=>photo.onclick=()=>{display(index);gallery.showModal()})
+ gallery.querySelector('[data-prev]')!.addEventListener('click',()=>display(current-1))
+ gallery.querySelector('[data-next]')!.addEventListener('click',()=>display(current+1))
+ gallery.querySelector('[data-close]')!.addEventListener('click',()=>gallery.close())
+ gallery.onkeydown=e=>{
+  if(e.key==='ArrowRight')display(current+1)
+  if(e.key==='ArrowLeft')display(current-1)
+ }
+ gallery.onclick=e=>{if(e.target===gallery)gallery.close()}
+ let start=0
+ gallery.ontouchstart=e=>{start=e.touches[0].clientX}
+ gallery.ontouchend=e=>{
+  const delta=e.changedTouches[0].clientX-start
+  if(Math.abs(delta)>55)display(current-Math.sign(delta))
+ }
+</script>
 </body></html>

@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node review.mjs http://localhost:4340/ && node qa.mjs && node gallery-test.mjs && node motion-test.mjs && node tour-test.mjs",
     "build": "astro build",
     "dev": "astro dev"
   },

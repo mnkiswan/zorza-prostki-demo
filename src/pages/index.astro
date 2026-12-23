@@ -13,13 +13,13 @@ const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M
 ---
 <html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>Zorza — Piekarnia, restauracja i noclegi w Prostkach</title></head>
 <body><button id="tour" hidden>▶ Odtwórz pokaz</button><main>
-<div class="rail"><a href="#stol" class="mark">Z</a>{stops.map(([name])=><a class="label" href={url(name)}>{name}</a>)}<a href="#kontakt">Kontakt</a></div>
+<div class="rail" role="navigation" aria-label="Główna"><a href="#stol" class="mark" aria-label="Zorza, początek strony">Z</a>{stops.map(([name])=><a class="label" href={url(name)}>{name}</a>)}<a href="#kontakt">Kontakt</a></div>
 <div id="stol">
 <div class="intro">
 <div class="brand">Zorza</div>
-<h1>Prostki<br/>Mazury</h1>
+<h1 aria-label="Zorza — piekarnia, restauracja i noclegi w Prostkach">Prostki<br/>Mazury</h1>
 {stops.map(([name,hours],i)=><div class="ribbon">
-{[0,1].map(k=><a class="snap" href={url(name)} aria-label={name}><Shot i={i} j={[[1,2],[3,4],[0,2]][i][k]}/></a>)}
+{[0,1].map(k=><a class="snap" tabindex="-1" href={url(name)} aria-label={name}><Shot i={i} j={[[1,2],[3,4],[0,2]][i][k]}/></a>)}
 <a class="dest" href={url(name)}>{name} ↗<br/>{hours.split(' ').pop()}</a>
 </div>)}
 <span class="pen">Od 1990 r.</span><span class="pen second">Smacznego!</span>
@@ -28,22 +28,22 @@ const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M
 <div id="album"><div class="film">
 <div class="field"></div>
 <svg class="dough" viewBox="0 0 200 200" aria-hidden="true">
-<path class="loaf" fill="currentColor" d="M10 140 Q100 136 190 140 Q100 152 10 140Z"/>
+<path class="loaf" fill="currentColor" d="M10 140 Q100 60 190 140 Q100 152 10 140Z"/>
 <g class="scores" stroke="#d82011" stroke-width="7"><path d="M60 86l-16 31M104 76l-20 41M145 86l-16 31"/></g>
 <g class="rays" stroke="currentColor" stroke-width="5">{Array.from({length:9},(_,i)=><path transform={'rotate('+(i*20-80)+' 100 140)'} d="M100 30v-21"/>)}</g>
 </svg>
 <div class="reveal">Zorza</div>
 </div></div>
-{stops.map(([name,hours],i)=><div class="chapter">
-<div class="scene">
+{stops.map(([name,hours],i)=><div class="chapter" id={"album-"+name.toLowerCase()}>
+<div class="scene" role="region" aria-label={name}>
 <div class="type" aria-hidden="true">{[['NASZ','CHLEB'],['NASZE','DANIA'],['NOCLEGI']][i].map(word=>
 <svg viewBox="0 0 760 250" preserveAspectRatio="none"><text x="12" y="235" textLength="720" lengthAdjust="spacingAndGlyphs">{word}</text></svg>)}</div>
 {titles[i].map((title,j)=><figure class="print"><div class="crop"><Shot i={i} j={j}/></div><figcaption>{title}</figcaption></figure>)}
-<a class="go" href={url(name)}>{['Piekarnia','Restauracja','Pokoje i ceny'][i]} ↗</a>
+<a class="go" aria-label={name} href={url(name)}>{['Piekarnia','Restauracja','Pokoje i ceny'][i]} ↗</a>
 <small>{hours}</small>
 </div></div>)}
 <header id="table">
-<picture><source media="(max-aspect-ratio: 1/1)" srcset="/pion.webp"/><img fetchpriority="high" src="/stol.webp" alt="Chleb, pstrąg z kurkami i klucz do pokoju na wspólnym stole"/></picture>
+<picture><source media="(max-aspect-ratio: 1/1)" srcset="/pion.webp"/><img loading="lazy" src="/stol.webp" alt="Chleb, pstrąg z kurkami i klucz do pokoju na wspólnym stole"/></picture>
 <div class="top"><span>Prostki • Mazury</span><a href="#kontakt">Kontakt <b aria-hidden="true" style="display:inline-block;width:.75em;height:.75em;background:currentColor;clip-path:polygon(0 90%,78% 12%,30% 12%,30% 0,100% 0,100% 70%,88% 70%,88% 22%,10% 100%)"></b></a></div>
 <h1 aria-hidden="true">Zorza</h1>
 <nav aria-label="Przy wspólnym stole">{stops.map(([name],i)=><a href={url(name)}><span>{name}</span>

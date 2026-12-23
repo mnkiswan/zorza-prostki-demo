@@ -9,7 +9,7 @@ function setupMotion(){
  intro.to('.snap',{y: i=>-innerHeight*[.5,.73,1.1,.96,.43,.94][i],ease:'none',duration:1},0)
  intro.to('.pen',{yPercent:-250,opacity:0,duration:.55},0)
  const film=gsap.timeline({scrollTrigger:pinned('#album')})
- film.fromTo('.loaf',{attr:{d:'M10 140 Q100 136 190 140 Q100 152 10 140Z'}},{attr:{d:'M10 140 Q100 -48 190 140 Q100 152 10 140Z'},duration:1})
+ film.fromTo('.loaf',{attr:{d:'M10 140 Q100 60 190 140 Q100 152 10 140Z'}},{attr:{d:'M10 140 Q100 -48 190 140 Q100 152 10 140Z'},duration:1})
  .from('.scores',{opacity:0,y:-10,duration:.35},.6)
  .from('.rays',{opacity:0,scale:.4,transformOrigin:'50% 100%',duration:.45},.95)
  .to('.dough',{scale:.1,opacity:0,duration:.35},1.48)
@@ -48,6 +48,7 @@ function stop(){
  cancelAnimationFrame(frame)
  active=false
  elapsed=0
+ tour.style.removeProperty('--progress')
  tour.textContent='▶ Odtwórz pokaz'
  tour.classList.remove('running')
  updateVisibility()
@@ -68,6 +69,7 @@ function play(){
  function tick(now:number){
   elapsed=now-start
   const t=gsap.utils.clamp(0,1,(elapsed-1000)/33000)
+  tour.style.setProperty('--progress',String(t))
   scrollTo({top:(document.documentElement.scrollHeight-innerHeight)*t,behavior:'instant'})
   if(elapsed>=35100){stop();return}
   frame=requestAnimationFrame(tick)
@@ -82,7 +84,11 @@ function pause(){
 tour.onclick=()=>frame?pause():play()
 for(const event of ['wheel','touchstart','pointerdown','keydown']){
  window.addEventListener(event,e=>{
-  if(!active||event!=='wheel'&&tour.contains(e.target as Node)&&!(e instanceof KeyboardEvent&&e.key==='Escape'))return
+  if(!active)return
+  if(e instanceof KeyboardEvent){
+   if(!['Escape','ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Tab'].includes(e.key))return
+   if(e.key===' '&&e.target===tour)return
+  }else if(event!=='wheel'&&tour.contains(e.target as Node))return
   stop()
  },{passive:true})
 }
@@ -96,7 +102,16 @@ reduced.onchange=()=>{
 }
 if(!reduced.matches)enable()
 updateVisibility()
-if(requested&&!reduced.matches){
+// Revisit a chapter after the sticky scenes have acquired their final heights.
+const chapter = document.getElementById(location.hash.slice(1))
+if(chapter?.classList.contains('chapter')){
+ const target=chapter
+ requestAnimationFrame(()=>{
+  const travel=target.offsetHeight-target.querySelector('.scene')!.clientHeight
+  window.scrollTo({top:target.offsetTop+travel*.29,behavior:'instant'})
+ })
+}
+if(requested&&!reduced.matches&&!location.hash){
  history.scrollRestoration='manual'
  play()
 }
