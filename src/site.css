@@ -135,3 +135,4 @@ a:hover{filter:brightness(1.22)}
 .inside .sequence .chapter-name{border:none}
 .inside .sequence .chapter-name[aria-expanded=true] span{font-weight:bold}
 .inside .sequence .chapter-name[aria-expanded=false]:hover{transform:translateX(4px)}
+.inside :is(.panorama,.pair) .enlarge .shot{transform:scale(var(--zoom,1.015))}

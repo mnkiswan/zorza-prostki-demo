@@ -5,6 +5,7 @@ import '../site.css'
 import '../motion.css'
 import {preview,stops,url,tel,titles} from '../data'
 import Arrival from '../Arrival.astro'
+import Journal from '../Journal.astro'
 import Story from '../Story.astro'
 import Stay from '../Stay.astro'
 import Shot from '../Shot.astro'
@@ -25,7 +26,7 @@ const [name,hours,num,address,copy,action,offer]=stops[i]
 {i===2&&<Stay/>}
 <Story i={i}/>
 <div class="pair">{[3,4].map(j=><figure><button type="button" class="enlarge" aria-label={"Powiększ zdjęcie — "+titles[i][j]}><Shot i={i} j={j}/></button><figcaption>{titles[i][j]}</figcaption></figure>)}</div>
-<div class="next"><small>W Zorzy</small><a href={url(stops[(i+1)%3][0])}>{['Po chleb, potem na obiad','Zostań na noc','Rano po bułki'][i]}</a></div>
+<Journal i={i}/>
 <Arrival current={i}/>
 </main>
 <footer><h2>{name}</h2><p>{hours}</p><p><a href={tel(num)}>{num}</a></p>
