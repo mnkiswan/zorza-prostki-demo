@@ -188,6 +188,3 @@ if(destination && !requested){
   if(location.hash==='#'+destination.id)destination.scrollIntoView({behavior:'instant'})
  }))
 }
-
-// Measurements taken during the incoming 3D turn are perspective-distorted.
-window.addEventListener('leaf-restored',()=>ScrollTrigger.refresh())

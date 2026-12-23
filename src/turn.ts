@@ -1,108 +1,161 @@
-// Use the visible page as the leaf. The hinge follows the viewport on long pages.
-const page=document.body
-const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
-const menu=Array.from(document.querySelectorAll<HTMLAnchorElement>('.bar a,.rail a')).filter(a=>/\/(piekarnia|restauracja|noclegi)\/$/.test(a.pathname))
-const here=menu.findIndex(a=>a.pathname===location.pathname)
-const at=(dir:number)=>menu[(here+dir+menu.length)%menu.length]
-const key='zorza-turn'
-let turning=false
-let animation:Animation|undefined
-function reset(){
- animation?.cancel()
- page.style.removeProperty('transform')
- page.style.removeProperty('transform-origin')
- document.documentElement.classList.remove('turning')
- delete document.documentElement.dataset.leaf
- turning=false
- window.dispatchEvent(new Event("leaf-restored"))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const tabs=Array.from(document.querySelectorAll<HTMLAnchorElement>('.bar a')).slice(1)
+const panels=Array.from(document.querySelectorAll<HTMLElement>('.sheet')).sort((a,b)=>Number(a.dataset.index)-Number(b.dataset.index))
+const bar=document.querySelector<HTMLElement>('.bar')
+const marker=document.createElement('span')
+marker.className='marker'
+let active=panels.findIndex(p=>!p.hidden)
+let incoming=-1,offset=0,frame=0
+const wrap=(n:number)=>(n+panels.length)%panels.length
+function indicate(from:number,to=from,t=0){
+ const a=tabs[from],b=tabs[to]
+ const left=a.offsetLeft+(b.offsetLeft-a.offsetLeft)*t
+ const width=a.offsetWidth+(b.offsetWidth-a.offsetWidth)*t
+ marker.style.width=width+'px'
+ marker.style.transform='translate3d('+left+'px,0,0)'
 }
-function prepare(dir:number,dest=here){
- document.documentElement.dataset.leaf=String(dest)
- document.documentElement.classList.add('turning')
- page.style.transformOrigin=(dir>0?'0% ':'100% ')+(scrollY+innerHeight/2)+'px'
+function stage(n:number){
+ if(incoming===n)return
+ if(incoming>=0)panels[incoming].remove()
+ incoming=n
+ const target=panels[n]
+ target.hidden=false
+ target.inert=true
+ target.classList.add('incoming')
+ target.style.top=bar!.offsetHeight+'px'
+ panels[active].classList.add('moving')
+ document.body.append(target)
 }
-function leaf(angle:number){
- return 'perspective('+Math.max(innerWidth*1.5,950)+'px) rotateY('+angle+'deg)'
+function move(x:number){
+ const dir=x<0?1:-1
+ stage(wrap(active+dir))
+ offset=x
+ panels[active].style.transform='translate3d('+x+'px,0,0)'
+ panels[incoming].style.transform='translate3d('+(x+dir*innerWidth)+'px,0,0)'
+ indicate(active,incoming,Math.abs(x)/innerWidth)
 }
-function turn(to:HTMLAnchorElement,dir:number){
- if(turning)return
- turning=true
- if(reduceMotion.matches){location.assign(to.href);return}
- prepare(dir,menu.findIndex(a=>a.pathname===to.pathname))
- const start=page.style.transform||leaf(0)
- animation=page.animate([{transform:start},{transform:leaf(dir*89),filter:'brightness(.68)'}],{duration:285,easing:'cubic-bezier(.38,0,.85,.45)',fill:'forwards'})
- animation.onfinish=()=>{
-  try{sessionStorage.setItem(key,JSON.stringify({path:to.pathname,time:Date.now(),dir}))}catch{}
-  location.assign(to.href)
-  setTimeout(reset,2500)
+function finish(n:number,push:boolean,top=0){
+ cancelAnimationFrame(frame)
+ frame=0
+ offset=0
+ for(const index of [active,incoming]){
+  if(index<0)continue
+  const sheet=panels[index]
+  sheet.classList.remove('moving','incoming')
+  sheet.style.removeProperty('transform')
+  sheet.style.removeProperty('top')
+  sheet.inert=false
+  if(index!==n)sheet.remove()
  }
-}
-try{
- const entry=JSON.parse(sessionStorage.getItem(key)||'null')
- sessionStorage.removeItem(key)
- if(entry?.path===location.pathname&&Date.now()-entry.time<4500&&!reduceMotion.matches){
-  prepare(-entry.dir)
-  animation=page.animate([{transform:leaf(-entry.dir*84),filter:'brightness(.75)'},{transform:leaf(0)}],{duration:410,easing:'cubic-bezier(.14,.68,.23,1)',fill:'both'})
-  animation.onfinish=reset
+ incoming=-1
+ if(n===active)return
+ if(push){
+  history.replaceState({...history.state,position:scrollY},'')
+  history.pushState({position:0},'',tabs[n].href)
  }
-}catch{}
-window.addEventListener('pageshow',e=>{if(e.persisted)reset()})
-window.addEventListener('pagehide',reset)
-document.addEventListener('click',e=>{
- const target=(e.target as Element).closest<HTMLAnchorElement>('a[href]')
- if(!target||target.target||target.download||target.origin!==location.origin||e.defaultPrevented||e.button!==0||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return
- if(target.pathname===location.pathname||reduceMotion.matches)return
- const dest=menu.findIndex(a=>a.pathname===target.pathname)
- if(dest<0&&!['/','/preview/'].includes(target.pathname))return
- e.preventDefault()
- turn(target,dest<0||here>=0&&dest===(here+2)%3?-1:1)
-})
-// Keep native scrolling, zoom, edge history gestures and form controls.
-let drag:{x:number,y:number,t:number,area:Element|null,locked:boolean}|null=null
+ active=n
+ const sheet=panels[n]
+ sheet.hidden=false
+ if(!sheet.isConnected)document.body.append(sheet)
+ document.body.dataset.business=String(n)
+ document.title=sheet.querySelector('h1')!.textContent+' — Zorza, Prostki'
+ tabs.forEach((tab,i)=>i===n?tab.setAttribute('aria-current','page'):tab.removeAttribute('aria-current'))
+ indicate(n)
+ scrollTo({top:0,behavior:'instant'})
+ sheet.dispatchEvent(new Event('activate'))
+ if(top)scrollTo({top,behavior:'instant'})
+ const heading=sheet.querySelector('h1')!
+ heading.tabIndex=-1
+ heading.focus({preventScroll:true})
+}
+function settle(n:number,velocity=0){
+ const start=offset
+ const goal=n===active?0:(wrap(active+1)===n?-innerWidth:innerWidth)
+ const time=performance.now()
+ const duration=Math.max(125,Math.min(310,Math.abs(goal-start)/(1.1+Math.abs(velocity)*.6)))
+ if(reduced.matches||start===goal){finish(n,true);return}
+ function tick(now:number){
+  const t=Math.min(1,Math.max(0,(now-time)/duration))
+  if(t===1){finish(n,true);return}
+  const x=start+(goal-start)*(1-(1-t)**3)
+  if(x)move(x)
+  frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick)
+}
+function init(){
+ if(!bar)return
+ bar.append(marker)
+ panels.forEach((panel,i)=>{
+  if(i!==active)panel.remove()
+  panel.querySelectorAll<HTMLImageElement>('.panorama img').forEach(img=>img.loading='eager')
+ })
+ indicate(active)
+ document.fonts.ready.then(()=>indicate(active))
+ addEventListener('resize',()=>indicate(active))
+ addEventListener('popstate',e=>{
+  const n=tabs.findIndex(a=>a.pathname===location.pathname)
+  if(n>=0&&n!==active)finish(n,false,e.state?.position||0)
+ })
+ document.addEventListener('click',e=>{
+  const a=(e.target as Element).closest<HTMLAnchorElement>('a[href]')
+  if(!a||a.target||a.download||e.defaultPrevented||e.button||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return
+  const n=tabs.findIndex(tab=>tab.href===a.href)
+  if(n<0)return
+  e.preventDefault()
+  if(frame)return
+  if(n===active)scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})
+  else settle(n)
+ })
+}
+if(document.readyState==='complete')init()
+else document.addEventListener('DOMContentLoaded',init,{once:true})
+
+let drag:{x:number,y:number,last:number,time:number,velocity:number,local:Element|null,locked:boolean}|null=null
 function cancel(){
+ if(drag?.local)drag.local.dispatchEvent(new CustomEvent('pan',{detail:0}))
  drag=null
- if(turning||!page.style.transform)return
- animation=page.animate([{transform:page.style.transform},{transform:leaf(0)}],{duration:180,easing:'ease-out'})
- page.style.removeProperty('transform')
- animation.onfinish=reset
+ if(offset)settle(active)
 }
-page.addEventListener('touchstart',e=>{
+document.addEventListener('touchstart',e=>{
  if(drag)cancel()
- if(!turning&&animation?.playState==="running")reset()
- const area=e.target as Element
- const p=e.touches[0]
- if(turning||e.touches.length!==1||p.clientX<22||p.clientX>innerWidth-22||area.closest('dialog,form,input,select,textarea,button:not(.enlarge),[contenteditable]'))return
- const local=area.closest('.stage,.track,.folio')
- if(!local&&here<0)return
- drag={x:p.clientX,y:p.clientY,t:performance.now(),area:local,locked:false}
+ const p=e.touches[0],target=e.target as Element
+ if(frame||e.touches.length!==1||p.clientX<22||p.clientX>innerWidth-22||target.closest('dialog,form,input,select,textarea,button:not(.enlarge),[contenteditable]'))return
+ const local=target.closest('.stage,.track,.folio')
+ if(!local&&!bar)return
+ drag={x:p.clientX,y:p.clientY,last:p.clientX,time:e.timeStamp,velocity:0,local,locked:false}
 },{passive:true})
-page.addEventListener('touchmove',e=>{
+document.addEventListener('touchmove',e=>{
  if(!drag)return
- const dx=e.touches[0].clientX-drag.x, dy=e.touches[0].clientY-drag.y
+ const p=e.touches[0],dx=p.clientX-drag.x,dy=p.clientY-drag.y
  if(!drag.locked){
-  if(Math.hypot(dx,dy)<10)return
-  if(Math.abs(dx)<Math.abs(dy)*1.55){cancel();return}
+  if(Math.hypot(dx,dy)<8)return
+  if(Math.abs(dx)<Math.abs(dy)*1.4){cancel();return}
   drag.locked=true
  }
  if(e.cancelable)e.preventDefault()
- if(!drag.area&&!reduceMotion.matches){
-  const dir=dx<0?1:-1
-  prepare(dir,(here+dir+3)%3)
-  page.style.transform=leaf(dir*Math.min(54,Math.abs(dx)/innerWidth*78))
- }
+ drag.velocity=.65*((p.clientX-drag.last)/Math.max(8,e.timeStamp-drag.time))+.35*drag.velocity
+ drag.last=p.clientX
+ drag.time=e.timeStamp
+ if(reduced.matches)return
+ if(drag.local)drag.local.dispatchEvent(new CustomEvent('pan',{detail:dx}))
+ else move(dx)
 },{passive:false})
-page.addEventListener('touchcancel',cancel)
-page.addEventListener('touchend',e=>{
+document.addEventListener('touchcancel',cancel)
+document.addEventListener('touchend',e=>{
  if(!drag)return
- const {x,y,t,area,locked}=drag
- const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y
- const distance=Math.abs(dx)
- if(!locked||distance<Math.abs(dy)*1.25||distance<Math.min(115,innerWidth*.23)&&!(distance>42&&distance/(performance.now()-t)>.45)){cancel();return}
+ const {locked,x,velocity,time,local}=drag
+ const dx=e.changedTouches[0].clientX-x
+ const speed=e.timeStamp-time<100?velocity:0
+ if(!locked){cancel();return}
  if(e.cancelable)e.preventDefault()
+ const distance=Math.abs(dx)
+ const flick=distance>32&&Math.sign(dx)*speed>.45
+ if(!flick&&(distance<Math.min(innerWidth*.3,155)||Math.sign(dx)*speed<-.35)){cancel();return}
  drag=null
  const dir=dx<0?1:-1
- if(area){
-  if(area.matches('.stage'))area.dispatchEvent(new CustomEvent('step',{detail:dir}))
-  else area.closest('.viewer,.folio')?.querySelectorAll('button')[dir>0?1:0]?.click()
- }else turn(at(dir),dir)
+ if(local){
+  if(local.matches('.stage'))local.dispatchEvent(new CustomEvent('step',{detail:dir}))
+  else local.closest('.viewer,.folio')?.querySelectorAll('button')[dir>0?1:0]?.click()
+ }else settle(wrap(active+dir),speed)
 },{passive:false})

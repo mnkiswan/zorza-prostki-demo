@@ -17,12 +17,12 @@
  <a href="tel:+48501087523">Tel. 501 087 523</a>
 </div>
 <script>
-const form=document.querySelector<HTMLFormElement>('#estimate')!
+for(const form of document.querySelectorAll<HTMLFormElement>('#estimate')){
 const from=form.querySelector<HTMLInputElement>('[name=arrival]')!
 const to=form.querySelector<HTMLInputElement>('[name=leave]')!
 const place=form.querySelector('select')!
-const output=document.querySelector('output')!
-const email=document.querySelector<HTMLAnchorElement>('#inquiry')!
+const output=form.parentElement!.querySelector('output')!
+const email=form.parentElement!.querySelector<HTMLAnchorElement>('#inquiry')!
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date())
 from.min=from.value=today
 const day=86400000
@@ -43,6 +43,7 @@ function update(){
 form.onchange=update
 form.onsubmit=e=>e.preventDefault()
 update()
+}
 </script>
 <style>
 #pobyt{background:#f2dfbe;color:#4d2918;padding:6vw 8vw;scroll-margin-top:80px}

@@ -1,7 +1,7 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
-const base=process.argv[2]||'http://127.0.0.1:4402/'
+const base=process.argv[2]||'http://127.0.0.1:4403/'
 try{
 const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
 const c=await p.context().newCDPSession(p)
@@ -16,11 +16,22 @@ async function swipe(x,y,dx,dy=0){
 }
 await p.goto(base+'piekarnia/')
 await p.waitForTimeout(400)
+const initial=await p.evaluate(()=>performance.timeOrigin)
+await swipe(230,160,-22)
+assert.equal(p.url(),base+'piekarnia/')
+assert.equal(await p.locator('.incoming').count(),0)
 await swipe(320,170,-242)
 await p.waitForURL('**/restauracja/')
 await p.waitForTimeout(500)
-console.log('forward')
-await swipe(65,170,220)
+assert.equal(await p.evaluate(()=>performance.timeOrigin),initial)
+await p.goBack()
+await p.waitForURL('**/piekarnia/')
+await p.goForward()
+await p.waitForURL('**/restauracja/')
+console.log('cancel, same-document forward and history')
+for(const [type,x] of [['touchStart',65],['touchMove',90],['touchMove',150],['touchEnd',150]]){
+ await c.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y:170}]})
+}
 await p.waitForURL('**/piekarnia/')
 await p.waitForTimeout(500)
 console.log('reverse')

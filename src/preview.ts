@@ -2,13 +2,13 @@ const gate=document.querySelector<HTMLDialogElement>('#screening')
 if(gate){
  gate.showModal()
  gate.oncancel=e=>e.preventDefault()
+ const images=Array.from(document.querySelectorAll<HTMLImageElement>("img[data-photo]"))
  const openPreview=async()=>{
   const fragment=new URLSearchParams(location.hash.slice(1))
   const token=fragment.get('view')||sessionStorage.getItem('zorza-view')
   if(!token) throw Error()
   const raw=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0))
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
-  const images=Array.from(document.querySelectorAll<HTMLImageElement>('img[data-photo]'))
   const ids=new Set(images.map(img=>img.dataset.photo))
   if(!ids.size)ids.add('88')
   await Promise.all(Array.from(ids,async id=>{

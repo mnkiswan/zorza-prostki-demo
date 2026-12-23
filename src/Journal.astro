@@ -43,11 +43,12 @@ const credit=(b:number)=>preview&&b?'Zdjęcia archiwalne · Zorza, Google, Tripa
  <small class="credit">{credit(next)}</small>
 </a>
 <script>
-const reel=document.querySelector<HTMLElement>('.journey')!
+for(const reel of document.querySelectorAll<HTMLElement>('.journey')){
+const panel=reel.closest('.sheet')!
 const viewer=reel.querySelector<HTMLElement>('.viewer')!
 const track=reel.querySelector<HTMLElement>('.track')!
 const items=Array.from(track.querySelectorAll('figure'))
-const link=document.querySelector<HTMLElement>('.invitation')!
+const link=panel.querySelector<HTMLElement>('.invitation')!
 const count=reel.querySelector('.counter')!
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const clamp=(v:number)=>Math.min(1,Math.max(0,v))
@@ -63,8 +64,9 @@ function paint(pos:number){
  current=Math.round(pos)
  count.textContent='0'+(current+1)
 }
-const spreads=Array.from(document.querySelectorAll<HTMLElement>('.panorama,.pair'))
+const spreads=Array.from(panel.querySelectorAll<HTMLElement>('.panorama,.pair'))
 function update(){
+ if(!reel.isConnected||panel.hasAttribute('hidden'))return
  const bounds=reel.getBoundingClientRect()
  if(reduced.matches){
   paint(current)
@@ -89,9 +91,19 @@ function update(){
  link.style.setProperty('--arrival',String(clamp((innerHeight-box.top)/(.5*innerHeight+box.height*.5))))
 }
 reel.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
+ delete track.dataset.start
  const n=(current+(i?1:-1)+items.length)%items.length
  if(!reduced.matches)window.scrollTo({top:reel.getBoundingClientRect().top+scrollY+(reel.offsetHeight-viewer.offsetHeight)*n/(items.length-1),behavior:'instant'})
  paint(n)
+})
+track.addEventListener("pan",e=>{
+ const dx=(e as CustomEvent).detail
+ const step=items[1].offsetLeft-items[0].offsetLeft
+ const base=Number(track.dataset.start??current)
+ if(dx)track.dataset.start=String(base)
+ else delete track.dataset.start
+ paint(Math.max(0,Math.min(items.length-1,base-dx/step)))
+ current=base
 })
 function init(){
  reel.classList.toggle('pinned',!reduced.matches)
@@ -99,9 +111,11 @@ function init(){
  update()
 }
 init()
+panel.addEventListener("activate",init)
 addEventListener('scroll',update,{passive:true})
 addEventListener('resize',update)
 reduced.onchange=init
+}
 </script>
 <style>
 .journey{background:#261710;color:#f9e8ca;--size:min(44vw,57svh)}

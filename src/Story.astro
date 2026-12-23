@@ -33,10 +33,12 @@ for(const story of document.querySelectorAll('.sequence')){
  const holder=story.parentElement!
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  function layout(){
+  if(!story.isConnected||!story.clientHeight)return
   holder.classList.toggle('bound',!reduced.matches&&story.clientHeight<innerHeight-45)
   holder.style.setProperty('--pin',(innerHeight-story.clientHeight)/2+'px')
  }
  function progress(){
+  if(!story.isConnected)return
   if(!holder.classList.contains('bound'))return
   const rect=holder.getBoundingClientRect()
   const offset=holder.offsetHeight-story.clientHeight
@@ -62,6 +64,7 @@ for(const story of document.querySelectorAll('.sequence')){
  })
  story.querySelector('.stage')!.addEventListener('step',e=>choose(current+(e as CustomEvent).detail))
  layout()
+ story.closest('.sheet')?.addEventListener('activate',layout)
  document.fonts.ready.then(layout)
  window.addEventListener('resize',layout)
  reduced.onchange=layout

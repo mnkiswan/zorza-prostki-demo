@@ -51,13 +51,14 @@ const place=(address:string)=>encodeURIComponent(address+', 19-335 Prostki, Pols
 </div>
 </section>
 <script>
-const root=document.querySelector('#dojazd')!
+for(const root of document.querySelectorAll('#dojazd')){
 const choices=root.querySelectorAll('button')
 choices.forEach((button,index)=>button.onclick=()=>{
  choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
  root.querySelectorAll('.pin').forEach((pin,i)=>pin.setAttribute('data-active',String(i===(index===2?1:0))))
  root.querySelectorAll<HTMLElement>('.info').forEach((el,i)=>el.hidden=i!==index)
 })
+}
 </script>
 <style>
 #dojazd{display:grid;grid-template-columns:44% 50%;gap:3vw 6%;padding:5vw 6vw 7vw;background:#f8eedc;color:#432519;scroll-margin:60px;align-items:center}
