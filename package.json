@@ -1,0 +1,21 @@
+{
+  "name": "zorza",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "astro build",
+    "dev": "astro dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/bodoni-moda": "^5.3.1",
+    "@fontsource/eb-garamond": "^5.3.1",
+    "astro": "^7.5.3",
+    "playwright-core": "^1.66.1"
+  }
+}
