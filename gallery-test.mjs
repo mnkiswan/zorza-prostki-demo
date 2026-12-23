@@ -19,7 +19,7 @@ for(const width of [390,1280]){
  await p.locator('footer a[href^="/#album-"]').click()
  await p.waitForSelector('.playing')
  await p.waitForTimeout(1200)
- const y=await p.locator('#album-noclegi .scene').evaluate(el=>el.getBoundingClientRect().top)
+ const y=await p.locator('#album-noclegi').evaluate(el=>el.getBoundingClientRect().top-parseFloat(getComputedStyle(el).scrollMarginTop))
  console.log(width,'gallery & return',y)
  assert(Math.abs(y)<3)
  await p.close()

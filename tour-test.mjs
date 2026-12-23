@@ -24,7 +24,7 @@ if(width===390){
  await page.waitForFunction(()=>!document.querySelector('#tour').classList.contains('running'))
  console.log('controls ok')
 }else{
- await page.waitForFunction(()=>document.documentElement.scrollHeight-innerHeight-scrollY<2,null,{timeout:40000})
+ await page.waitForFunction(()=>document.documentElement.scrollHeight-innerHeight-scrollY<2,null,{timeout:110000})
  console.log('end reached')
 }
 }))

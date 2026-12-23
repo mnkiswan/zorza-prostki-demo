@@ -55,7 +55,7 @@
 .print:nth-of-type(3){left:77%}
 .print:nth-of-type(4){left:51%;width:17%}
 .print:nth-of-type(5){left:21%;width:14%}
-.playing :is(#stol,#album,.chapter){height:245svh}
+.playing :is(#stol,#album){height:245svh}
 .playing #stol{height:150svh}
 .playing #album{height:230svh}
 .playing :is(.intro,.scene,.film){position:sticky;top:0}
@@ -164,7 +164,7 @@ body:not(.playing) .intro .explore{display:none}
 .field .shot,.backdrop .shot{width:max(100vw,100svh);justify-self:center;filter:brightness(.4)}
 .backdrop{position:absolute;inset:0;pointer-events:none}
 .scene .type{position:relative;color:#fff4d9b5}
-.playing .chapter{height:365svh}
+
 .playing .chapter .scene .print{width:min(48vw,69svh);top:47%;left:50%;translate:-50% -50%}
 .playing .chapter .crop{aspect-ratio:1;display:block}
 .playing .chapter figcaption{font-size:clamp(12px,1vw,17px);padding-top:.6em;text-align:center;text-shadow:0 1px 5px black}
@@ -186,3 +186,23 @@ body:not(.playing) .scene>*:not(.backdrop){position:relative;inset:auto}
 .doors .arrow{width:.47em;height:.47em;margin:0;vertical-align:.1em}
 .film .field .shot,.scene .backdrop .shot{width:max(100vw,100svh)}
 .chapter[data-chapter] .scene small{color:white}
+.rail{font-size:clamp(15px,1.2vw,22px)}
+#stol .intro{font:clamp(16px,1.3vw,24px)/1.35 Arial;text-transform:none}
+#stol .intro .brand{font-family:Lobster}
+#stol .intro .dest{font:inherit}
+#stol .doors{background:#120e09da;bottom:11%}
+#stol .explore{font:inherit}
+.intro h1,.intro .explore{background:#120e09df;padding:.45em .8em}
+#tour{font:16px Arial;text-transform:none}
+.film .field .shot{filter:brightness(.25)}
+.film .dough{color:#ffd479;top:12%;width:min(46vw,35svh)}
+.film .reveal{color:#fff0d4;font-size:min(34vw,31svh);transform:translateY(6%)}
+.verse{position:absolute;bottom:14%;width:90%;text-align:center;text-transform:none;font:italic clamp(28px,4vw,78px)/1.1 'EB Garamond';color:#fff1db}
+@media(max-width:700px){
+.rail{font:clamp(12px,3.4vw,17px) Arial;text-transform:none}
+#stol .intro .dest{font-size:14px}
+#stol .doors em{font-size:5.35vw}
+#stol .intro h1,#tour{font-size:14px;top:calc(var(--nav) + 10px)}
+#tour.running{top:auto}
+}
+@media(max-width:700px){.film .dough{top:19%}.verse{bottom:20%}}
