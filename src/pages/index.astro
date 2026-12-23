@@ -8,6 +8,8 @@ import '@fontsource/space-mono/latin-400.css'
 import '../site.css'
 import '../motion.css'
 import {preview,stops,tel,titles,url} from '../data'
+import Visit from '../Visit.astro'
+import Triptych from '../Triptych.astro'
 import Shot from '../Shot.astro'
 const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M1380 355 Q1384 398 1330 482']
 ---
@@ -20,7 +22,7 @@ const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M
 <h1 aria-label="Zorza — piekarnia, restauracja i noclegi w Prostkach">Prostki<br/>Mazury</h1>
 {stops.map(([name,hours],i)=><div class="ribbon">
 {[0,1].map(k=><a class="snap" tabindex="-1" href={url(name)} aria-label={name}><Shot i={i} j={[[1,2],preview?[1,3]:[3,4],[0,2]][i][k]}/></a>)}
-<a class="dest" href={url(name)}>{name} ↗<br/>{hours.split(' ').pop()}</a>
+<a class="dest" href={url(name)}><span>{name} <b class="arrow" aria-hidden="true"></b><br/>{hours.split(' ').pop()}</span></a>
 </div>)}
 <span class="pen">Od 1990 r.</span><span class="pen second">Smacznego!</span>
 <a class="explore" href="#album">Przewiń ↓</a>
@@ -34,14 +36,15 @@ const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M
 </svg>
 <div class="reveal">Zorza</div>
 </div></div>
-{stops.map(([name,hours],i)=><div class="chapter" id={"album-"+name.toLowerCase()}>
+{stops.map(([name,hours],i)=><div class="chapter" data-chapter={i} id={"album-"+name.toLowerCase()}>
 <div class="scene" role="region" aria-label={name}>
 <div class="type" aria-hidden="true">{[['NASZ','CHLEB'],preview?['NASZA','SALA']:['NASZE','DANIA'],['NOCLEGI']][i].map(word=>
 <svg viewBox="0 0 760 250" preserveAspectRatio="none"><text x="12" y="235" textLength="720" lengthAdjust="spacingAndGlyphs">{word}</text></svg>)}</div>
 {titles[i].map((title,j)=><figure class="print"><div class="crop"><Shot i={i} j={j}/></div><figcaption>{title}</figcaption></figure>)}
-<a class="go" aria-label={name} href={url(name)}>{['Piekarnia','Restauracja','Pokoje i ceny'][i]} ↗</a>
+<a class="go" aria-label={name} href={url(name)}><span>{['Piekarnia','Restauracja','Pokoje i ceny'][i]} <b class="arrow" aria-hidden="true"></b></span></a>
 <small>{hours}</small>
 </div></div>)}
+<Triptych/>
 <header id="table">
 <picture><source media="(max-aspect-ratio: 1/1)" srcset="/pion.webp"/><img loading="lazy" src="/stol.webp" alt="Chleb, pstrąg z kurkami i klucz do pokoju na wspólnym stole"/></picture>
 <div class="top"><span>Prostki • Mazury</span><a href="#kontakt">Kontakt <b aria-hidden="true" style="display:inline-block;width:.75em;height:.75em;background:currentColor;clip-path:polygon(0 90%,78% 12%,30% 12%,30% 0,100% 0,100% 70%,88% 70%,88% 22%,10% 100%)"></b></a></div>
@@ -56,6 +59,7 @@ const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M
 <footer id="kontakt"><h2>Kontakt</h2>{stops.map(([name,hours,num,address])=><div><em>{name}</em><a href={tel(num)}>{num}</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address}, Prostki <b aria-hidden="true" style="display:inline-block;width:.75em;height:.75em;background:currentColor;clip-path:polygon(0 90%,78% 12%,30% 12%,30% 0,100% 0,100% 70%,88% 70%,88% 22%,10% 100%)"></b></a><small>{hours}</small></div>)}
 <p><a href="mailto:zorza.prostki@gmail.com">zorza.prostki@gmail.com</a></p>
 <small>Projekt demonstracyjny · {preview?'Zdjęcia archiwalne z zorza-prostki.pl · Piekarnia i stół to wizualizacje AI.':'Wszystkie zdjęcia są wizualizacjami AI.'}</small></footer><a class="signature" href="#stol" aria-label="Wróć do początku">Zorza</a>
+<Visit/>
 <script>import '../motion'</script>{preview&&<dialog id="screening"><p>Otwieramy prezentację…</p><a href="/">Zobacz wersję publiczną</a></dialog>}
 <script>import '../preview'</script>
 <style>#screening{padding:2em}#screening::backdrop{background:#211510}</style>

@@ -19,3 +19,9 @@ To check the layout manually, compare portrait and landscape, reduced motion, th
 The standard build contains only the public concept imagery. For private review, set ZORZA_PHOTOS to the external folder of approved WebP files and ZORZA_KEY to a random 32-byte key encoded as base64url. Keep both inputs outside this public repository. Run npm run build:preview and deploy dist. The /preview/ route uses AES-GCM encrypted photos. The viewing link ends in /preview/#view=KEY and must only be shared privately. The key is stored in sessionStorage for navigation and removed from the address bar. Anyone with the original link can view and save the pictures. Do not put the link in issues or logs. A subsequent plain build will omit the preview. Older deployment URLs and any copies may still exist.
 
 Run node preview-test.mjs with ZORZA_KEY set and a base URL including its trailing slash to verify locked and unlocked states.
+
+## Visitor features
+
+The interactive triptych and the three four-frame stories use AI concept sheets in public/story*.webp. The pictures are illustrative. Gallery images in the private presentation are labeled separately. Edit story copy in src/Story.astro. The Warsaw time indicators in src/Visit.astro reflect standard hours only. Keep them in sync with src/data.ts.
+
+Stay estimates and the prefilled email link are in src/Stay.astro. Verify rates against https://zorza-prostki.pl/noclegi/ceny/ before changing them. These calculations do not reserve inventory or transmit information. The experience-test.mjs browser test checks three nights spanning a daylight saving change, room price ranges, and navigation into each photo story.

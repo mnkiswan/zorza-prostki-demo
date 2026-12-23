@@ -23,6 +23,12 @@ function setupMotion(){
    t.fromTo(el,{y:()=>scene.clientHeight+30},{y:()=>-el.clientHeight-30,duration:j===3?.53:.45,ease:'none'},start)
   })
  })
+ const triptych=gsap.timeline({scrollTrigger:{trigger:'.triptych',start:'top 85%',end:'bottom 20%',scrub:.35}})
+ document.querySelectorAll('.triptych a').forEach((item,i)=>{
+  const frames=item.querySelectorAll('.exposure')
+  triptych.to(frames[1],{opacity:1,duration:.17},.1+i*.055)
+  triptych.to(frames[2],{opacity:1,duration:.17},.64+i*.055)
+ })
  return ()=>document.body.classList.remove('playing')
 }
 const rail=document.querySelector('.rail')!

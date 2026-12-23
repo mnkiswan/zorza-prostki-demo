@@ -1,0 +1,25 @@
+---
+import {stops,url} from './data'
+const scenes=[['W piekarni','Ciepły chleb','Po pierwszą kromkę'],['W kuchni','Przy stole','Na deser'],['Po przyjeździe','Przed snem','O poranku']]
+---
+<div class="triptych">
+<div class="eyebrow"><small>Jeden dzień w Zorzy</small><small>Wizualizacje AI</small></div>
+<div class="plates">{stops.map(([name],i)=><a href={url(name)} aria-label={name}>
+<div class="window">{[[0,1,2],[0,2,3],[0,2,3]][i].map((j,k)=><div class="exposure"><img loading="lazy" src={'/story'+i+'.webp'} alt={scenes[i][k]} style={'left:-'+j%2*100+'%;top:-'+Math.floor(j/2)*100+'%'}/></div>)}</div>
+<span>{name} <b class="arrow" aria-hidden="true"></b></span>
+</a>)}</div></div>
+<style>
+.triptych{background:#161310;color:#ffeacf;padding:4vw 4vw 6vw}
+.eyebrow,.plates{display:flex;justify-content:space-between;align-items:center}
+.eyebrow{margin-bottom:4vw}
+.plates a{display:block;width:29%;text-decoration:none}
+.plates a:nth-child(2){width:35%}
+.window{width:100%;aspect-ratio:.85;overflow:hidden;position:relative}
+.plates a:nth-child(2) .window{aspect-ratio:.8}
+.exposure{position:absolute;top:0;left:50%;height:100%;aspect-ratio:1;overflow:hidden;transform:translateX(-50%) scale(1.02)}
+.exposure:not(:first-child){opacity:0}
+.exposure img{position:absolute;width:200%}
+span{display:block;text-align:center;font:italic 4.2vw 'EB Garamond';margin-top:.4em}
+.plates a:hover span{color:#ff9677}
+@media(max-width:650px){.triptych{padding:12vw 3vw}.window{aspect-ratio:.54}.plates a:nth-child(2) .window{aspect-ratio:.5}.eyebrow small{font-size:9px}.eyebrow{margin-bottom:10vw}span{font-size:5vw}}
+</style>

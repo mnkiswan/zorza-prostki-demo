@@ -1,0 +1,69 @@
+---
+
+const {i}=Astro.props
+const stories=[
+ [['Mąka na dłoniach','Ciasto na chleb wyrasta na naturalnym zakwasie.'],['W cieple pieca','Skórka nabiera koloru, zanim otworzymy sklep.'],['Pierwsza kromka','Jeszcze ciepła, z odrobiną masła.'],['Na drogę','Po rogaliki i świeże bułki wpadnij już o szóstej.']],
+ [['Kurki','W sezonie podajemy je w śmietanie, na ziołowych grzankach.'],['Krem z cukinii','Delikatna zupa przed daniem głównym.'],['Pstrąg','Na wierzchu prażone migdały, obok świeże kurki.'],['Gorące maliny','Z lodami waniliowymi, zanim zdążą się rozpuścić.']],
+ [['Po przyjeździe','Zameldowanie przy ul. 15-go Lipca 2 w godzinach 9:00–21:00.'],['Na jedną noc','Pokój dla jednej, dwóch, trzech lub pięciu osób.'],['Wieczorem','Wolisz własny domek? Do wyboru są cztery, od dwóch do czterech miejsc.'],['Po przebudzeniu','Od szóstej można zajrzeć po pieczywo. Od dziesiątej zapraszamy do restauracji.']]
+]
+const series=stories[i]
+---
+<div class="sequence" data-index={i} aria-label="Album" role="region">
+ <div class="stage">
+ {series.map(([name],j)=><div class="still" aria-hidden={j!==0}><img loading="lazy" src={'/story'+i+'.webp'} alt={name} style={'left:-'+j%2*100+'%;top:-'+Math.floor(j/2)*100+'%'}/></div>)}
+ </div>
+ <div class="notes">
+ <small>{['Od mąki do bochenka','Z sezonowej karty','Od wieczora do rana'][i]}</small>
+ {series.map(([title,detail],j)=><button class="chapter-name" aria-expanded={j===0}><span>0{j+1}</span>{title}<p>{detail}</p></button>)}
+ <small>Fotografie koncepcyjne AI</small>
+ </div>
+</div>
+<script>
+for(const story of document.querySelectorAll('.sequence')){
+ const buttons=Array.from(story.querySelectorAll<HTMLButtonElement>('.chapter-name'))
+ const shots=story.querySelectorAll('.still')
+ let current=0
+ function show(n:number){
+  current=(n+buttons.length)%buttons.length
+  buttons.forEach((button,j)=>{
+   button.setAttribute('aria-expanded',String(current===j))
+   shots[j].setAttribute('aria-hidden',String(current!==j))
+  })
+ }
+ buttons.forEach((button,i)=>{
+  button.onclick=()=>show(i)
+  button.onkeydown=e=>{
+   if(!['ArrowDown','ArrowUp'].includes(e.key))return
+   e.preventDefault()
+   show(i+(e.key==='ArrowDown'?1:-1))
+   buttons[current].focus({preventScroll:true})
+  }
+ })
+ const stage=story.querySelector<HTMLElement>('.stage')!
+ let x=0
+ stage.ontouchstart=e=>{x=e.touches[0].clientX}
+ stage.ontouchend=e=>{
+  const delta=e.changedTouches[0].clientX-x
+  if(Math.abs(delta)>45)show(current+(delta<0?1:-1))
+ }
+}
+</script>
+<style>
+.sequence{display:grid;grid-template-columns:1fr 1fr;background:#ffda81;color:#7c230e}
+.sequence[data-index="1"]{background:#981d10;color:#ffdfc6}
+.sequence[data-index="2"]{background:#123e30;color:#f4f0d7}
+.stage{position:relative;min-height:48vw;overflow:hidden}
+.still{position:absolute;inset:0;overflow:hidden;aspect-ratio:1;min-height:100%;min-width:100%;margin:auto;transition:opacity .55s,transform 1s}
+.still[aria-hidden=true]{opacity:0;transform:scale(1.07)}
+.still img{width:200%;position:absolute}
+.notes{padding:5vw;align-self:center}
+small{display:block;margin:1.5rem 0}
+button{width:100%;font:italic 4.1vw/1 'EB Garamond';display:block;text-align:left;background:none;border:0;border-top:1px solid currentColor;color:inherit;padding:.25em 0;cursor:pointer}
+button span{font:14px monospace;vertical-align:middle;display:inline-block;width:3rem}
+button[aria-expanded=false]{opacity:.78}
+button:hover{opacity:1}
+button p{font:clamp(17px,1.4vw,24px)/1.45 Georgia,serif;margin:.75em 0 .5em 3rem;max-width:34ch}
+button[aria-expanded=false] p{display:none}
+@media(max-width:740px){.sequence{display:block}.stage{height:72vw}.notes{padding:3vw 7vw}button{font-size:9vw;min-height:55px}.still{width:100%;top:-14vw;bottom:auto}}
+@media(prefers-reduced-motion:reduce){.still{transition:none}}
+</style>

@@ -109,3 +109,15 @@ dialog::backdrop{background:#160e0ae8}
 .tools button[data-prev],.tools button[data-next]{font-size:25px}
 #focus-image{overflow:hidden}
 @media(max-width:360px){.bar{font-size:16px}}
+.links{display:flex;align-items:center;justify-content:center;column-gap:3vw;flex-wrap:wrap}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+.opening{padding-inline:4vw}
+#oferta{scroll-margin-top:80px}
+.inside .pair{padding-top:7vw}
+.inside .next{background:#dedfb5;color:#153f31;padding:4vw 7vw}
+.inside .next a{display:block;text-decoration:none;font:italic 7.4vw/1.25 'EB Garamond'}
+.inside .next a:hover{text-decoration:underline}
+.inside[data-business="1"] .next{background:#ffbead;color:#802217}
+.inside[data-business="2"] .next{background:#ffda81;color:#702410}
+@media(max-width:700px){.links{column-gap:6vw;font-size:16px}.links a:first-child{width:100%;justify-content:center}.inside .next{padding:10vw 7vw}}
+.arrow{display:inline-block;flex:none;width:.66em;height:.66em;margin-left:.18em;background:currentColor;clip-path:polygon(0 90%,77% 13%,28% 13%,28% 0,100% 0,100% 72%,87% 72%,87% 23%,10% 100%);font-size:1em}

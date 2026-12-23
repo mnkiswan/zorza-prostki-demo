@@ -1,0 +1,42 @@
+---
+import {stops,tel,url} from './data'
+---
+<dialog id="visit" aria-label="Zaplanuj wizytę">
+<div class="tools"><small>Prostki · <time></time></small><button autofocus aria-label="Zamknij kontakt">Zamknij ×</button></div>
+{stops.map(([name,hours,num,address],i)=><article>
+<a class="title" href={url(name)+(i===2?'#pobyt':'')}>{name} <b class="arrow" aria-hidden="true"></b></a>
+<div>{hours}<strong></strong></div>
+<a href={tel(num)}>{num}</a>
+<a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address} →</a>
+</article>)}
+<p>Godziny według stałego harmonogramu. W święta mogą się różnić.</p>
+</dialog>
+<script>
+const visit=document.querySelector<HTMLDialogElement>('#visit')!
+const clock=visit.querySelector('time')!
+function now(){
+ const local=new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date())
+ clock.textContent=local
+ const hour=Number(local.slice(0,2))
+ visit.querySelectorAll('strong').forEach((el,i)=>{
+  const [start,end]=[[6,21],[10,20],[9,21]][i]
+  el.textContent=hour>=start&&hour<end?['Sklep otwarty','Otwarte','Trwają godziny meldunku'][i]:['Sklep zamknięty','Zamknięte','Poza godzinami meldunku'][i]
+ })
+}
+for(const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#kontakt"]')){
+ link.onclick=e=>{e.preventDefault();now();visit.showModal()}
+}
+setInterval(()=>{if(visit.open)now()},30000)
+visit.querySelector('button')!.onclick=()=>visit.close()
+visit.onclick=e=>{if(e.target===visit)visit.close()}
+</script>
+<style>
+#visit{width:min(94vw,720px);padding:1rem clamp(18px,4vw,50px);background:#fff1d9;color:#402316;max-height:92svh;overscroll-behavior:contain}
+article{border-top:1px solid;padding:.65em 0;width:100%;max-width:none}
+article div,p{font:15px/1.45 Arial}
+strong{display:inline-block;margin-left:.6em;color:#21503d}
+article a{display:inline-flex;align-items:center;min-height:44px;margin-right:1em}
+article .title{font:italic clamp(32px,5vw,60px) 'EB Garamond';text-decoration:none;color:#9b291a}
+.tools button:hover{color:#9b291a}
+@media(max-width:540px){article{font-size:16px}strong{display:block;margin:0}article div,p{font-size:13px}}
+</style>
