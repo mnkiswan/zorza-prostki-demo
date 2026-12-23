@@ -8,7 +8,7 @@ import Meta from '../Meta.astro'
 import {descriptions,preview,stops,url,tel,titles} from '../data'
 import Arrival from '../Arrival.astro'
 import Journal from '../Journal.astro'
-import Story from '../Story.astro'
+
 import Stay from '../Stay.astro'
 import Shot from '../Shot.astro'
 export function getStaticPaths(){return stops.map(([name],i)=>({params:{slug:name.toLowerCase()},props:{i}}))}
@@ -30,13 +30,10 @@ const [name]=stops[i]
 <Selection i={i}/>
 {i===1&&<a class="garden" href="/przyjecia/"><img loading="lazy" src="/garden.webp" alt=""/><span>Przyjęcia i wesela</span><strong>Zapytaj o termin</strong><small>Wizualizacja AI</small></a>}
 {i===2&&<Stay/>}
-<Story i={i}/>
-<div class="pair">{[3,4].map(j=><figure><button type="button" class="enlarge" aria-label={"Powiększ zdjęcie — "+titles[i][j]}><Shot i={i} j={j}/></button><figcaption>{titles[i][j]}</figcaption></figure>)}</div>
 <Journal i={i}/>
 <Arrival current={i}/>
 </main>
-<footer><h2>{name}</h2><p>{hours}</p><p><a href={tel(num)}>{num}</a></p>
-<a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address}, Prostki</a>
+<footer><h2>{name}</h2>
 {i===2&&<p><a href="mailto:zorza.prostki@gmail.com">zorza.prostki@gmail.com</a></p>}
 {i===1&&<p><a href="https://www.tripadvisor.com/Restaurant_Review-g12119430-d10812947-Reviews-Zorza-Prostki_Warmia_Masuria_Province_Northern_Poland.html">Opinie w Tripadvisor</a></p>}
 {i===2&&<p><a href="https://www.google.com/travel/hotels/s/ew2T75oW8741bJNS6">Zdjęcia i opinie w Google</a></p>}

@@ -9,15 +9,15 @@ await p.goto(process.argv[2]||'http://127.0.0.1:4399/')
 await p.waitForSelector('body.playing')
 await p.evaluate(()=>Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()})))
 for(const [j,chapter] of (await p.locator('.chapter').all()).entries()){
- for(const n of [0,1,4,8,3]){
+ for(const n of [0,1,2,3]){
  await chapter.evaluate((el,n)=>scrollTo({top:el.offsetTop+(el.offsetHeight-el.firstElementChild.offsetHeight)*n/8,behavior:'instant'}),n)
  await p.waitForTimeout(220)
  const label=await chapter.locator('.legend span').innerText()
- if(n===4)await p.screenshot({path:'/tmp/reel'+width+j+'.jpg'})
- assert.equal(parseInt(label),n+1)
+ if(n===2)await p.screenshot({path:'/tmp/reel'+width+j+'.jpg'})
+ assert.equal(parseInt(label),n+1);await chapter.locator('button').press('ArrowRight')
  }
  await chapter.locator('button').last().click()
- assert.equal(parseInt(await chapter.locator('.legend span').innerText()),5)
+ assert.equal(parseInt(await chapter.locator('.legend span').innerText()),1)
 }
 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
 console.log(width,'ok')

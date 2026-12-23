@@ -124,7 +124,7 @@ document.addEventListener('touchstart',e=>{
  if(drag)cancel()
  const p=e.touches[0],target=e.target as Element
  if(frame||e.touches.length!==1||p.clientX<22||p.clientX>innerWidth-22||target.closest('dialog,form,input,select,textarea,button:not(.enlarge),[contenteditable]'))return
- const local=target.closest('.stage,.track,.folio')
+ const local=target.closest('.viewer')
  if(!local&&!bar)return
  drag={x:p.clientX,y:p.clientY,last:p.clientX,time:e.timeStamp,velocity:0,local,locked:false}
 },{passive:true})
@@ -158,7 +158,6 @@ document.addEventListener('touchend',e=>{
  drag=null
  const dir=dx<0?1:-1
  if(local){
-  if(local.matches('.stage'))local.dispatchEvent(new CustomEvent('step',{detail:dir}))
-  else local.closest('.viewer,.folio')?.querySelectorAll('button')[dir>0?1:0]?.click()
+  local.dispatchEvent(new CustomEvent('step',{detail:dir}))
  }else settle(wrap(active+dir),speed)
 },{passive:false})

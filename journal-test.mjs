@@ -9,14 +9,13 @@ await p.goto(base+'piekarnia/')
 for(const [i,slug] of ['piekarnia','restauracja','noclegi'].entries()){
 await p.waitForURL('**/'+slug+'/')
 await p.evaluate(()=>Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode()})))
-for(const n of [0,5,2]){
-await p.locator('.journey').evaluate((el,n)=>scrollTo({top:el.offsetTop+(el.offsetHeight-el.firstElementChild.offsetHeight)*n/5,behavior:'instant'}),n)
-await p.waitForTimeout(250)
+for(const n of [0,2,1]){
+await p.locator('.positions button').nth(n).click()
 assert.equal(await p.locator('.counter').innerText(),'0'+(n+1))
 }
 await p.screenshot({path:'/tmp/journal'+width+i+'.jpg'})
-await p.locator('.viewer button').last().click()
-assert.equal(await p.locator('.counter').innerText(),'04')
+await p.keyboard.press('ArrowRight')
+assert.equal(await p.locator('.counter').innerText(),'03')
 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
 const a=p.locator('.invitation')
 await a.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
