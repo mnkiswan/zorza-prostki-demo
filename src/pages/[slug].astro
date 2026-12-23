@@ -3,7 +3,7 @@ import '@fontsource/eb-garamond/latin-400-italic.css'
 import '@fontsource/eb-garamond/latin-ext-400-italic.css'
 import '../site.css'
 import '../motion.css'
-import {stops,url,tel,titles} from '../data'
+import {preview,stops,url,tel,titles} from '../data'
 import Shot from '../Shot.astro'
 export function getStaticPaths(){return stops.map(([name],i)=>({params:{slug:name.toLowerCase()},props:{i}}))}
 const {i}=Astro.props
@@ -15,7 +15,7 @@ const [name,hours,num,address,copy,action,offer]=stops[i]
 <main>
 <div class="opening"><small>{hours}</small><h1>{name}</h1><a href={tel(num)}>{action} · {num}</a></div>
 <div class="panorama">{[0,1,2].map(j=><button type="button" class="enlarge" aria-label={"Powiększ zdjęcie — "+titles[i][j]}><Shot i={i} j={j}/></button>)}</div>
-<div class="notice">Prostki · Mazury <span>Fotografie koncepcyjne AI</span></div>
+<div class="notice">Prostki · Mazury <span>{preview&&i?'Zdjęcia archiwalne · zorza-prostki.pl':'Fotografie koncepcyjne AI'}</span></div>
 <div class="story"><p>{copy}</p>
 <div><em>{['Nasze wypieki','Z sezonowej karty','Cennik noclegów'][i]}</em>
 {offer.split('|').map(line=><div class="item">{line}</div>)}</div></div>
@@ -26,12 +26,12 @@ const [name,hours,num,address,copy,action,offer]=stops[i]
 {i===2&&<p><a href="mailto:zorza.prostki@gmail.com">zorza.prostki@gmail.com</a></p>}
 <p><a href={"/#album-"+name.toLowerCase()}>← Wróć do albumu</a></p></footer>
 <dialog aria-label="Galeria zdjęć">
-<div class="tools"><small>Wizualizacje AI</small><button autofocus data-close>Zamknij ×</button></div>
+<div class="tools"><small>{preview&&i?'Archiwum Zorzy':'Wizualizacje AI'}</small><button autofocus data-close>Zamknij ×</button></div>
 <div id="focus-image"></div>
 <div class="tools"><button data-prev aria-label="Poprzednie zdjęcie">←</button><span aria-live="polite"></span><button data-next aria-label="Następne zdjęcie">→</button></div>
 </dialog>
 <script>
- const gallery=document.querySelector('dialog')!
+ const gallery=document.querySelector('dialog[aria-label]')!
  const photos=Array.from(document.querySelectorAll<HTMLButtonElement>('.enlarge'))
  let current=0
  function display(index:number){
@@ -57,4 +57,7 @@ const [name,hours,num,address,copy,action,offer]=stops[i]
   if(Math.abs(delta)>55)display(current-Math.sign(delta))
  }
 </script>
+{preview&&<dialog id="screening"><p>Otwieramy prezentację…</p><a href="/">Zobacz wersję publiczną</a></dialog>}
+<script>import '../preview'</script>
+<style>#screening{padding:2em}#screening::backdrop{background:#211510}</style>
 </body></html>

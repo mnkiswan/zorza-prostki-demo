@@ -5,9 +5,14 @@ export const stops=[
 ]
 export const tel=(n:string)=>'tel:+48'+n.replaceAll(' ','')
 
-export const titles=[
+export const preview=import.meta.env.ZORZA_PREVIEW==='yes'
+export const titles=preview?[
+ ['Na zakwasie','Własnymi rękami','Prosto z pieca','Rogalik na rano','Bułki na drogę'],
+ ['Wejście do restauracji','Sala przy ogrodzie','Stół przy oknie','Kawa po obiedzie','Kącik wypoczynkowy'],
+ ['W ogrodzie','Wnętrze pensjonatu','Pokój gościnny','Łazienka z wanną','Przy łóżku']
+]:[
  ['Na zakwasie','Własnymi rękami','Prosto z pieca','Rogalik na rano','Bułki na drogę'],
  ['Stół przy oknie','Kurki na grzance','Krem z cukinii','Pstrąg w migdałach','Maliny z lodami'],
  ['Cztery domki','Klucz do pokoju','Dwadzieścia pokoi','Do poduszki','Kawa o poranku']
 ]
-export const url=(name:string)=>'/'+name.toLowerCase()+'/'
+export const url=(name:string)=> (preview?'/preview/':'/')+name.toLowerCase()+'/'

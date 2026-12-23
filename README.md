@@ -13,3 +13,9 @@ Run `npm run build` and serve the build with `python3 -m http.server 4340 -d dis
 Each browser test accepts a base URL including the final slash. For example, `node tour-test.mjs https://zorza-prostki-demo.pages.dev/` checks full playback and reduced-motion opt-in, pausing, resuming and taking control. Run `node gallery-test.mjs https://zorza-prostki-demo.pages.dev/` to check image navigation, focus restoration and chapter returns.
 
 To check the layout manually, compare portrait and landscape, reduced motion, the three business pages and the homepage with ?tour=1. Confirm that the contact information is legible without triggering an external phone or email action.
+
+## Client preview
+
+The standard build contains only the public concept imagery. For private review, set ZORZA_PHOTOS to the external folder of approved WebP files and ZORZA_KEY to a random 32-byte key encoded as base64url. Keep both inputs outside this public repository. Run npm run build:preview and deploy dist. The /preview/ route uses AES-GCM encrypted photos. The viewing link ends in /preview/#view=KEY and must only be shared privately. The key is stored in sessionStorage for navigation and removed from the address bar. Anyone with the original link can view and save the pictures. Do not put the link in issues or logs. A subsequent plain build will omit the preview. Older deployment URLs and any copies may still exist.
+
+Run node preview-test.mjs with ZORZA_KEY set and a base URL including its trailing slash to verify locked and unlocked states.
