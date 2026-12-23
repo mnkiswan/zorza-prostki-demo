@@ -64,33 +64,11 @@ b{display:inline-block;font:normal .78em Arial,sans-serif}
 @media(min-aspect-ratio: 2/3) and (max-aspect-ratio:1/1){header{height:151vw}h1{top:4%;font-size:26vw}}
 @media(min-aspect-ratio: 1001/1000) and (max-aspect-ratio:4/3){header{height:75vw}}
 .explore{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);font:italic 22px 'EB Garamond';text-shadow:0 1px 5px black,0 1px 2px black;white-space:nowrap}
-.notice,.bar,.story,.pair,.panorama,#album{display:flex}
+.notice,.bar,.story,.pair,.panorama{display:flex}
 .notice,.bar{align-items:center;justify-content:space-between;padding:15px 3vw}
 .notice{font:11px Arial;letter-spacing:.12em;text-transform:uppercase}
-.strip{width:33.333%;background:#f4dfbc;color:#4c2915}
-.strip:nth-child(2){background:#6e2216;color:#fff0d8}
-.strip:last-child{background:#263e33;color:#fff0d8}
-.strip a,.bar a{display:block;text-decoration:none}
-.label,.end,.note,.frame span,.bar,figcaption{font:italic 4.3vw/1 'EB Garamond',Georgia,serif;text-align:center}
-.label{background:inherit;position:sticky;top:0;z-index:2;padding:1.6vw 0}
-.label b{transition:translate .3s}
-.label:hover b{translate:25%}
-.frame{position:relative;overflow:hidden;isolation:isolate}
-.frame .shot{transition:scale .65s}
-.frame:hover .shot{scale:1.055}
-.frame span{position:absolute;left:0;bottom:0;font-size:1.7vw;padding:.5em 1em;background:var(--paper,#f4dfbc)}
-.strip:nth-child(2){--paper:#6e2216}
-.strip:last-child{--paper:#263e33}
-.strip:nth-child(2) .frame:nth-of-type(2),.strip:first-child .frame:nth-of-type(5),.strip:last-child .frame:nth-of-type(3){height:24vw;display:grid;align-content:center}
-.note{height:21vw;display:flex!important;flex-direction:column;justify-content:center;align-items:center;padding:3vw;gap:1vw}
-.note em{font-size:3.6vw}
-.end{font-size:2.8vw;padding:4vw 0}
-.end small{display:block;margin-top:1em}
-@media(prefers-reduced-motion:no-preference){
-@supports(animation-timeline:view()){
-.frame .shot{animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-@keyframes drift{from{transform:scale(1.14) translateY(-5%)}to{transform:scale(1.14) translateY(5%)}}
-}}
+.bar,figcaption{font:italic 4.3vw/1 'EB Garamond',Georgia,serif;text-align:center}
+.bar a{display:block;text-decoration:none}
 .inside main{background:#f7ecd8;color:#472312}
 .bar{font-size:clamp(18px,2.6vw,48px);position:sticky;top:0;background:#23150f;z-index:5}
 .bar a:first-child{font-size:1.45em}
@@ -109,14 +87,6 @@ figcaption{font-size:clamp(18px,3vw,48px);padding:1em 0}
 @media(max-width:700px){
 .explore{left:auto;right:5%;transform:none;font-size:19px}
 .notice{font-size:9px;letter-spacing:.04em}
-.label{font-size:5.45vw;padding:18px 0}
-.frame{height:53vw!important;display:grid!important;align-content:center;justify-content:center;grid-template-columns:54vw}
-.strip:nth-child(2) .frame:nth-of-type(2),.strip:first-child .frame:nth-of-type(5),.strip:last-child .frame:nth-of-type(3){height:39vw!important}
-.frame span{font-size:3.8vw;padding:.4em}
-.note{height:41vw;padding:1vw}
-.note em,.end{font-size:5vw}
-.note small,.end small{font-size:9px;letter-spacing:0}
-.end{padding:7vw 1vw}
 .story{display:block;padding-bottom:14vw}
 .opening{padding:12vw 0;font-size:17px}
 .opening h2{font-size:19vw}

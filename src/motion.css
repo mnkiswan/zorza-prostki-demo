@@ -1,0 +1,55 @@
+.dawn,.signature{position:relative;overflow:hidden;text-align:center;background:#a62613;color:#ffdf97}
+.dawn{height:78svh;display:grid;place-content:center}
+.dawn strong,.signature{font:italic 400 32vw/.99 'Bodoni Moda',serif;letter-spacing:-.075em;padding-right:.12em}
+.dawn strong{position:relative;font-size:min(26vw,38svh)}
+.dawn small{position:absolute;bottom:7%;width:100%;letter-spacing:.24em}
+.sunburst{position:absolute;top:54%;left:50%;width:100%;height:0}
+.sunburst i{display:block;position:absolute;bottom:0;left:0;width:1px;height:85vmax;transform-origin:bottom;background:currentColor;opacity:.53;clip-path:inset(0 0 min(30vw,37svh))}
+.signature{display:block;font-size:35vw;text-decoration:none;line-height:.88;padding-bottom:.09em}
+.stage{display:flex;overflow:hidden}
+.lane{position:relative;width:33.33333%;display:block;text-decoration:none;text-align:center;background:var(--bg);color:var(--ink);overflow:hidden;--bg:#ffda81;--ink:#9e280d}
+.lane:nth-child(2){--bg:#b42a1a;--ink:#ffd2b3}
+.lane:last-child{--bg:#123e30;--ink:#d9e4a4}
+.heading,.go{position:relative;z-index:3;font:italic clamp(22px,3.4vw,70px)/1 'EB Garamond',serif;padding:2.5svh 0;background:inherit}
+.heading small{display:block;margin-top:.6em}
+.go{font-size:clamp(20px,2.3vw,48px)}
+.go b{transition:translate .3s}
+.lane:hover .go b{translate:40%}
+.lane:focus-visible{outline:4px solid currentColor;outline-offset:-6px;z-index:4}
+.poster{width:92%;margin:auto}
+.poster svg{display:block;position:static;filter:none;stroke:none;fill:currentColor;font:700 182px 'Barlow Condensed',sans-serif;height:auto}
+.lane:first-child .poster svg:first-child,.lane:last-child .poster svg{font:italic 195px 'EB Garamond',serif}
+.print{width:70%;margin:3vw auto;position:relative;overflow:visible}
+.print figcaption{font:italic clamp(15px,1.7vw,38px)/1 'EB Garamond';background:var(--bg);position:relative;padding:.18em .25em;display:inline-block}
+.playing #album{height:360svh}
+.playing .stage{height:100svh;position:sticky;top:0}
+.playing .poster{position:absolute;top:50%;left:4%;transform:translateY(-50%);max-height:52svh}
+.playing .poster svg{max-height:26svh}
+.playing .print{position:absolute;top:0;margin:0;will-change:transform}
+.playing .go{position:absolute;bottom:0;left:0;width:100%}
+.playing .lane{transition:background-color .5s,color .5s}
+.playing .stage.late .lane:first-child{--bg:#8d341c;--ink:#ffe1aa}
+.playing .stage.late .lane:nth-child(2){--bg:#ffb795;--ink:#96210d}
+.playing .stage.late .lane:last-child{--bg:#192940;--ink:#f5dda1}
+#back{z-index:5}
+body:has(.stage:hover) #back{pointer-events:none;opacity:0}
+@media(max-width:700px){
+.dawn{height:52svh}
+.heading{font-size:5.6vw}
+.heading small{font-size:10px;letter-spacing:.03em}
+.go{font-size:5vw}
+.playing #album{height:275svh}
+.print{width:88%}
+.print figcaption{font-size:3.65vw}
+#back{bottom:1px;right:1px;font-size:15px;padding:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+.inside .panorama .shot{animation:open .85s backwards}
+.inside .panorama .shot:nth-child(2){animation-delay:.12s}
+.inside .panorama .shot:nth-child(3){animation-delay:.24s}
+@keyframes open{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+}
+.stage{width:100%}
+@media(max-aspect-ratio:3/4){
+.playing .poster{transform:translateY(-50%) scaleY(1.65)}
+}

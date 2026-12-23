@@ -2,6 +2,7 @@
 import '@fontsource/eb-garamond/latin-400-italic.css'
 import '@fontsource/eb-garamond/latin-ext-400-italic.css'
 import '../site.css'
+import '../motion.css'
 import {stops,url,tel,titles} from '../data'
 import Shot from '../Shot.astro'
 export function getStaticPaths(){return stops.map(([name],i)=>({params:{slug:name.toLowerCase()},props:{i}}))}

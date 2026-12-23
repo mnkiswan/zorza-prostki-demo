@@ -2,8 +2,8 @@ import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
 for(const [width,height] of [[1440,900],[390,844],[768,1024],[1366,768]]){
- const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<900})
- await page.goto(process.argv[2]||'http://localhost:4322')
+ const page=await browser.newPage({viewport:{width,height},reducedMotion:width===768?'reduce':'no-preference',hasTouch:width<900})
+ await page.goto(process.argv[2]||'http://localhost:4326')
  await page.evaluate(()=>document.fonts.ready)
  await page.locator("header img").evaluate(img=>img.decode())
  await page.screenshot({path:'/tmp/'+width+'.jpg'})
