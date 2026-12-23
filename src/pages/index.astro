@@ -41,17 +41,17 @@ const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M
 <Triptych/>
 <header id="table">
 <picture><source media="(max-aspect-ratio: 1/1)" srcset="/pion.webp"/><img loading="lazy" src="/stol.webp" alt="Chleb, pstrąg z kurkami i klucz do pokoju na wspólnym stole"/></picture>
-<div class="top"><span>Prostki • Mazury</span><a href="#kontakt">Kontakt <b aria-hidden="true" style="display:inline-block;width:.75em;height:.75em;background:currentColor;clip-path:polygon(0 90%,78% 12%,30% 12%,30% 0,100% 0,100% 70%,88% 70%,88% 22%,10% 100%)"></b></a></div>
+<div class="top"><span>Prostki • Mazury</span><a href="#kontakt">Kontakt</a></div>
 <h1 aria-hidden="true">Zorza</h1>
 <nav aria-label="Przy wspólnym stole">{stops.map(([name],i)=><a href={url(name)}><span>{name}</span>
 <svg aria-hidden="true" viewBox="0 0 1585 992" preserveAspectRatio="none"><path d={routes[i]}/></svg>
 <svg aria-hidden="true" viewBox="0 0 910 1728" preserveAspectRatio="none"><path d={['M214 554 Q229 672 110 773','M478 675 Q510 702 490 810','M600 1495 Q540 1540 362 1518'][i]}/></svg></a>)}</nav>
-<a class="explore" href="#stol">Wróć na górę ↑</a>
+<a class="explore" href="#stol">Wróć na górę</a>
 </header>
 <Arrival/>
 <div class="notice">Prostki · Mazury <span>{preview?'Piekarnia i stół · wizualizacje AI':'Fotografie koncepcyjne AI'}</span></div>
 </main>
-<footer id="kontakt"><h2>Kontakt</h2>{stops.map(([name,hours,num,address])=><div><em>{name}</em><a href={tel(num)}>{num}</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address}, Prostki <b aria-hidden="true" style="display:inline-block;width:.75em;height:.75em;background:currentColor;clip-path:polygon(0 90%,78% 12%,30% 12%,30% 0,100% 0,100% 70%,88% 70%,88% 22%,10% 100%)"></b></a><small>{hours}</small></div>)}
+<footer id="kontakt"><h2>Kontakt</h2>{stops.map(([name,hours,num,address])=><div><em>{name}</em><a href={tel(num)}>{num}</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address}, Prostki</a><small>{hours}</small></div>)}
 <p><a href="mailto:zorza.prostki@gmail.com">zorza.prostki@gmail.com</a></p>
 <small>Projekt demonstracyjny · {preview?'Zdjęcia archiwalne z zorza-prostki.pl · Piekarnia i stół to wizualizacje AI.':'Wszystkie zdjęcia są wizualizacjami AI.'}</small></footer><a class="signature" href="#stol" aria-label="Wróć do początku">Zorza</a>
 <Visit/>

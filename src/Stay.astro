@@ -13,8 +13,8 @@
  </form>
  <output form="estimate" aria-live="polite"></output>
  <p>Kwota orientacyjna za cały pobyt, bez śniadania. Cena pokoju zależy od liczby osób. Termin i cenę potwierdzi obsługa.</p>
- <a id="inquiry" href="mailto:zorza.prostki@gmail.com">Zapytaj o termin e-mailem <b class="arrow" aria-hidden="true"></b></a>
- <a href="tel:+48501087523">501 087 523</a>
+ <a id="inquiry" href="mailto:zorza.prostki@gmail.com">Zapytaj o termin e-mailem</a>
+ <a href="tel:+48501087523">Tel. 501 087 523</a>
 </div>
 <script>
 const form=document.querySelector<HTMLFormElement>('#estimate')!
@@ -45,7 +45,7 @@ form.onsubmit=e=>e.preventDefault()
 update()
 </script>
 <style>
-#pobyt{background:#e1e5c8;color:#113b30;padding:6vw 8vw;scroll-margin-top:80px}
+#pobyt{background:#f2dfbe;color:#4d2918;padding:6vw 8vw;scroll-margin-top:80px}
 form{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:3vw;margin:3vw 0}
 label{font:13px Arial;letter-spacing:.1em;text-transform:uppercase;min-width:0}
 input,select{display:block;margin-top:.5em;min-height:50px;width:100%;min-width:0;background:transparent;border:none;border-bottom:1px solid;color:inherit;font:clamp(16px,1.6vw,24px) Georgia}

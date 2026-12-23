@@ -12,16 +12,16 @@ const pages=[
 <div class="folio">
 <div class="day-photo">{order[i].map((j,k)=><div class="frame" aria-hidden={k!==0} data-label={titles[i][j]}><Shot i={i} j={j}/></div>)}</div>
 <div class="legend">
-<button aria-label="Poprzednie zdjęcie">←</button>
+<button aria-label="Poprzednie zdjęcie">Wstecz</button>
 <span aria-live="polite">1 / 5 · {titles[i][order[i][0]]}</span>
-<button aria-label="Następne zdjęcie">→</button>
+<button aria-label="Następne zdjęcie">Dalej</button>
 </div>
 </div>
 <div class="day-copy">
 <div class="time">{pages[i][0]}　/　{name}</div>
 <h2>{pages[i][1]}</h2>
 <p>{pages[i][2]}</p>
-<a class="action" href={url(name)+(i===2?'#pobyt':'')}>{pages[i][3]} <b class="arrow"></b></a>
+<a class="action" href={url(name)+(i===2?'#pobyt':'')}>{pages[i][3]}</a>
 <div class="hours">{hours}<br/><a href={tel(num)}>Zadzwoń · {num}</a></div>
 </div>
 </section>)}
@@ -29,19 +29,19 @@ const pages=[
 section.chapter{display:grid;grid-template-columns:54% 46%;align-items:center;background:#fff1d8;color:#432418;min-height:100svh;padding:6svh 5vw;scroll-margin-top:var(--nav)}
 section.chapter:nth-of-type(2){background:#78291c;color:#fff1d8;grid-template-columns:46% 54%}
 section.chapter:nth-of-type(2) .folio{order:1}
-section.chapter:nth-of-type(3){background:#163d33;color:#fff1d8}
+section.chapter:nth-of-type(3){background:#382319;color:#fff1d8}
 .day-copy{padding:0 4vw}
 .time,.hours,.legend{font:clamp(16px,1.3vw,23px)/1.55 Arial,sans-serif}
 .time{letter-spacing:.08em;text-transform:uppercase}
 h2{font:italic 400 clamp(62px,7.6vw,155px)/.91 'EB Garamond',Georgia;letter-spacing:-.045em;margin:.32em 0}
 p{font:clamp(19px,1.65vw,32px)/1.4 Georgia;max-width:34ch}
-.action{font:italic 400 clamp(25px,2.25vw,45px) 'EB Garamond',Georgia}
-.hours{border-top:1px solid;margin-top:2em;padding-top:1em}
+.action{display:inline-block;background:#f9e5c1;color:#512616;padding:.4em .8em;font:italic 400 clamp(25px,2.25vw,45px) 'EB Garamond',Georgia}
+section:first-of-type .action{background:#78291c;color:#fff1d8}.action:hover{box-shadow:inset 0 0 0 2px currentColor}.hours{margin-top:1.4em}
 .day-photo{position:relative;overflow:hidden;height:min(75svh,48vw)}
 .frame{position:absolute;inset:0;display:grid;place-content:center;grid-template-columns:100%;transition:opacity .75s}
 .frame[aria-hidden=true]{opacity:0}
 .legend{display:flex;align-items:center;justify-content:space-between;text-align:center;padding-top:8px}
-button{padding:0;min-width:50px;height:48px;font:32px Arial;cursor:pointer;background:none;color:inherit;border:none}
+button{padding:0;min-width:50px;height:48px;font:italic 20px Georgia;cursor:pointer;background:none;color:inherit;border:none}
 button:hover{transform:scale(1.15)}
 @media(max-width:800px){
 section.chapter,section.chapter:nth-of-type(2){display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:4svh 5vw}
@@ -51,7 +51,7 @@ section.chapter:nth-of-type(2) .folio{order:0}
 h2{font-size:clamp(41px,11vw,74px)}
 p{font-size:18px;margin:.7em 0}
 .hours{margin-top:1em;padding-top:.6em}
-.legend{padding:0}
+.legend{padding:0;font-size:14px}button{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.frame{transition:none}}
 </style>

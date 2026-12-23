@@ -9,31 +9,33 @@ const notes=[
 const place=(address:string)=>encodeURIComponent(address+', 19-335 Prostki, Polska')
 ---
 <section id="dojazd" aria-label="Dojazd do Zorzy">
+<div class="mast"><img src="/mazury.webp" alt="" loading="lazy" width="990" height="660"/>
+<h2>Droga do Zorzy</h2></div>
 <div class="route">
-<small>19-335 Prostki · Mazury</small>
-<h2>Jak trafić?</h2>
+
 <div class="choices">{stops.map(([name],i)=><button aria-pressed={i===current}>{name}</button>)}</div>
 {stops.map(([name,hours,phone,address],i)=><div class="info" hidden={i!==current}>
 <h3>ul. {address}</h3>
-<strong>{hours}</strong>
+<div class="town">19-335 Prostki, Mazury</div><strong>{hours}</strong>
 <p>{notes[i]}</p>
-{i===2&&<p><a href="https://zorza-prostki.pl/noclegi/regulamin/">Regulamin pobytu ↗</a></p>}
-<a class="drive" href={'https://www.google.com/maps/dir/?api=1&destination='+place(address)}>Wyznacz trasę ↗</a>
-<a href={tel(phone)}>{phone}</a>
+<div class="contact">
+<a class="drive" href={'https://www.google.com/maps/dir/?api=1&destination='+place(address)}>Trasa w Google Maps</a>
+<a class="call" href={tel(phone)}>Tel. {phone}</a></div>
+{i===2&&<a class="rules" href="https://zorza-prostki.pl/noclegi/regulamin/">Regulamin pobytu</a>}
 </div>)}
 </div>
 <div class="plan">
 <svg viewBox="0 0 640 570" role="img" aria-label="Plan Prostek. Od strony Ełku ulica 15-go Lipca odchodzi w prawo od Ełckiej przed przejazdem kolejowym.">
-<path fill="#bcc9a6" d="M0 320L175 195 260 277 0 443ZM0 480L145 401 226 570H0ZM316 0H640V203L526 144 481 184 396 111Z"/>
-<g stroke="#fff8df" fill="none" stroke-width="9">
+<path fill="#e6d1ad" d="M0 320L175 195 260 277 0 443ZM0 480L145 401 226 570H0ZM316 0H640V203L526 144 481 184 396 111Z"/>
+<g stroke="#fff9ee" fill="none" stroke-width="9">
 <path d="M204 0L196 172M391 342Q375 390 465 585M552 570L367 206 245 0M473 360L587 278 531 142M0 501L318 280"/>
 <path stroke="#b78556" stroke-width="23" d="M-10 3L387 329C426 361 453 283 481 351S546 471 655 538"/>
 <path stroke-width="17" d="M-10 3L387 329C426 361 453 283 481 351S546 471 655 538"/>
 <path id="line" stroke="#605542" stroke-width="3" d="M272 -10L523 590"/>
 <use href="#line" stroke-width="12" stroke-dasharray="2 9"/>
 </g>
-<g fill="#213e2c" font-size="24" font-style="italic">
-<text x="50" y="31">↖ Ełk</text><text x="443" y="535">Grajewo ↘</text>
+<g fill="#53311f" font-size="24" font-style="italic">
+<text x="50" y="31">Ełk</text><text x="443" y="535">Grajewo</text>
 <text transform="translate(80 120) rotate(39)">Ełcka</text>
 <text transform="translate(46 447) rotate(-35)">15-go Lipca</text>
 <text transform="translate(372 159) rotate(67)">tory kolejowe</text>
@@ -42,8 +44,7 @@ const place=(address:string)=>encodeURIComponent(address+', 19-335 Prostki, Pols
 {[[353,320,194,223],[218,388,236,473]].map(([x,y,a,b],j)=><g class="pin" data-active={(current===2?1:0)===j}>
 <path d={'M'+x+' '+y+'L'+a+' '+b} stroke="currentColor" stroke-width="3"/>
 <circle cx={x} cy={y} r="12" stroke="#fff8df" stroke-width="4"/>
-<rect x={a-110} y={b-25} width="220" height="50"/>
-<text x={a} y={b+8} font-size="22" text-anchor="middle" fill="#fff8df">{j?'Noclegi':'Piekarnia i restauracja'}</text>
+<text x={a} y={b+8} stroke="#f2e3c9" stroke-width="9" paint-order="stroke" font-size="28" font-style="italic" font-weight="bold" text-anchor="middle">{j?'Noclegi':'Piekarnia i restauracja'}</text>
 </g>)}
 </svg>
 <a href="https://www.openstreetmap.org/copyright">Plan orientacyjny · © OpenStreetMap contributors</a>
@@ -59,19 +60,28 @@ choices.forEach((button,index)=>button.onclick=()=>{
 })
 </script>
 <style>
-#dojazd{display:grid;grid-template-columns:1fr 1fr;background:#183928;color:#fff1db;scroll-margin:70px}
-.route{padding:6vw 4vw;font:clamp(16px,1.35vw,23px)/1.45 Georgia}
-h2{font-size:clamp(64px,9vw,180px);margin:.12em 0 .32em}
-.choices{display:flex;justify-content:space-between;border-bottom:1px solid #fff6}
-button{background:none;color:inherit;font:italic clamp(17px,2vw,42px) Georgia;cursor:pointer;padding:.6em 0;border:0;border-bottom:3px solid transparent}
-button[aria-pressed=true]{border-color:#ffd085;color:#ffd085}
-h3{font:italic 2em 'EB Garamond',Georgia;margin:.7em 0 .15em}
-.info p{max-width:44ch;margin:1em 0}
-.drive{display:inline-block;background:#ffebcb;color:#183928;text-decoration:none;padding:.75em 1em;margin:0 1em .7em 0}
-.plan{background:#e9dfc7;color:#193d2c;position:relative;display:grid;align-items:center;padding-bottom:35px}
+#dojazd{display:grid;grid-template-columns:44% 50%;gap:3vw 6%;padding:5vw 6vw 7vw;background:#f8eedc;color:#432519;scroll-margin:60px;align-items:center}
+.mast{grid-column:1/-1;text-align:center}
+.mast img{display:block;width:clamp(180px,19vw,360px);height:auto;mix-blend-mode:multiply;margin:auto}
+h2{font:italic 400 clamp(48px,7vw,140px)/1 'EB Garamond',Georgia;letter-spacing:-.045em;margin:.06em 0 .35em}
+.route{font:clamp(17px,1.36vw,26px)/1.48 Georgia}
+.choices,.contact{display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1.25em}
+button{background:none;border:0;cursor:pointer;color:inherit;padding:0;min-height:44px;font:italic clamp(21px,2vw,40px) 'EB Garamond',Georgia}
+button[aria-pressed=true],button:hover{color:#9a321c}
+button[aria-pressed=true]:before{content:'';display:inline-block;width:.32em;height:.32em;border-radius:50%;background:currentColor;margin:0 .42em .13em 0}
+h3{font:400 clamp(32px,3.5vw,78px)/1.1 Georgia;margin:.7em 0 .08em;letter-spacing:-.04em}
+.town{font-style:italic;font-size:1.2em;margin-bottom:1.35em}
+strong{font:600 .92em Arial}
+.info p{max-width:40ch;margin:.5em 0 1.6em}
+.contact a,.rules{display:inline-flex;align-items:center;min-height:44px}
+.drive{background:#822e1a;color:#fff6e2;padding:.8em 1.2em;font:500 .92em Arial}
+.drive:hover{background:#552212}
+.call{font-variant-numeric:lining-nums;color:#862f18}
+.rules{margin-top:.65em;color:#773a25;font-style:italic}
+.plan{background:#f2e3c9;position:relative;color:#53311f;outline:1px solid #b09066;outline-offset:-9px;text-align:center;padding:14px 14px 24px}
 .plan svg{position:static;display:block;width:100%;height:auto;filter:none;stroke:none}
-.plan a{position:absolute;bottom:12px;width:100%;text-align:center;font:12px Arial}
-.pin{color:#344d38;fill:currentColor}
-.pin[data-active=true]{color:#bd3216}
-@media(max-width:800px){#dojazd{grid-template-columns:1fr}.route{padding:44px 6%}}
+.plan a{font:12px Arial}
+.pin{color:#614c39;fill:currentColor}
+.pin[data-active=true]{color:#aa3113}
+@media(max-width:900px){#dojazd{grid-template-columns:100%;padding:46px 6%;gap:24px}.choices{justify-content:space-between;gap:0}button{font-size:clamp(18px,5.6vw,30px)}.contact{gap:4px 16px}.plan{padding:8px 8px 18px}.plan a{font-size:10px}}
 </style>

@@ -24,7 +24,7 @@ nav a:is(:hover,:focus-visible) span{transform:translateX(-50%) scale(1.06)}
 nav a:focus-visible span{outline:2px solid}
 nav a:is(:hover,:focus-visible) path{stroke-width:5}
 header:has(nav a:hover) img{transform:scale(1.012)}
-.top a:hover{text-decoration:underline}
+.top a:hover{color:#e8b674}
 section{display:flex;align-items:center;justify-content:center;gap:8vw;padding:9vw 6vw;background:#f7ecd8;color:#442217;min-height:84svh}
 section:nth-child(3){background:#492218;color:#fff3dc;flex-direction:row-reverse}
 .photo{width:38vw;aspect-ratio:1;overflow:hidden}
@@ -72,7 +72,7 @@ b{display:inline-block;font:normal .78em Arial,sans-serif}
 .inside main{background:#f7ecd8;color:#472312}
 .bar{font-size:clamp(18px,2.6vw,48px);position:sticky;top:0;background:#23150f;z-index:5}
 .bar a:first-child{font-size:1.45em}
-.bar a:hover,.bar [aria-current]{text-decoration:underline}
+.bar a:hover,.bar [aria-current]{color:#e8b674}
 .opening{text-align:center;padding:5vw 0}
 .opening h1{font-size:14vw}
 .panorama,.pair figure{overflow:hidden}
@@ -114,10 +114,24 @@ dialog::backdrop{background:#160e0ae8}
 .opening{padding-inline:4vw}
 #oferta{scroll-margin-top:80px}
 .inside .pair{padding-top:7vw}
-.inside .next{background:#dedfb5;color:#153f31;padding:4vw 7vw}
+.inside .next{background:#f2dfbe;color:#492416;padding:4vw 7vw}
 .inside .next a{display:block;text-decoration:none;font:italic 7.4vw/1.25 'EB Garamond'}
-.inside .next a:hover{text-decoration:underline}
-.inside[data-business="1"] .next{background:#ffbead;color:#802217}
-.inside[data-business="2"] .next{background:#ffda81;color:#702410}
+.inside .next a:hover{color:#e8b674}
+.inside[data-business="1"] .next{background:#f2dfbe;color:#802217}
+.inside[data-business="2"] .next{background:#f2dfbe;color:#702410}
 @media(max-width:700px){.links{column-gap:6vw;font-size:16px}.links a:first-child{width:100%;justify-content:center}.inside .next{padding:10vw 7vw}}
 .arrow{display:inline-block;flex:none;width:.66em;height:.66em;margin-left:.18em;background:currentColor;clip-path:polygon(0 90%,77% 13%,28% 13%,28% 0,100% 0,100% 72%,87% 72%,87% 23%,10% 100%);font-size:1em}
+a{text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+a:hover{filter:brightness(1.22)}
+.inside .next a:hover{color:#903618}
+.links a,.inside footer a,#pobyt a,#visit a:not(.title){font-family:Arial,sans-serif;font-size:clamp(16px,1.25vw,23px)}
+.links a,#visit a:not(.title),#pobyt a{color:#893118}
+.inside footer a{color:#f9c689}
+#pobyt #inquiry{padding:14px 22px;color:#fff1d8;background:#762819}
+#pobyt input,#pobyt select{border:0;background:#fff5e1;padding:8px}
+.inside .item{border:0}
+.inside .story>div:last-child{font-style:italic}
+.inside .sequence .chapter-name{border:none}
+.inside .sequence .chapter-name[aria-expanded=true] span{font-weight:bold}
+.inside .sequence .chapter-name[aria-expanded=false]:hover{transform:translateX(4px)}

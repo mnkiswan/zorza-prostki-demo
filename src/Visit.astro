@@ -4,12 +4,12 @@ import {stops,tel,url} from './data'
 <dialog id="visit" aria-label="Zaplanuj wizytę">
 <div class="tools"><small>Prostki · <time></time></small><button autofocus aria-label="Zamknij kontakt">Zamknij ×</button></div>
 {stops.map(([name,hours,num,address],i)=><article>
-<a class="title" href={url(name)+(i===2?'#pobyt':'')}>{name} <b class="arrow" aria-hidden="true"></b></a>
+<a class="title" href={url(name)+(i===2?'#pobyt':'')}>{name}</a>
 <div>{hours}<strong></strong></div>
 <a href={tel(num)}>{num}</a>
-<a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address} →</a>
+<a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address}</a>
 </article>)}
-<a href="#dojazd">Mapa i dojazd ↓</a><p>Godziny według stałego harmonogramu. W święta mogą się różnić.</p>
+<a href="#dojazd">Mapa i dojazd</a><p>Godziny według stałego harmonogramu. W święta mogą się różnić.</p>
 </dialog>
 <script>
 const visit=document.querySelector<HTMLDialogElement>('#visit')!
@@ -35,7 +35,7 @@ visit.onclick=e=>{if(e.target===visit)visit.close()}
 #visit{width:min(94vw,720px);padding:1rem clamp(18px,4vw,50px);background:#fff1d9;color:#402316;max-height:92svh;overscroll-behavior:contain}
 article{border-top:1px solid;padding:.65em 0;width:100%;max-width:none}
 article div,p{font:15px/1.45 Arial}
-strong{display:inline-block;margin-left:.6em;color:#21503d}
+strong{display:inline-block;margin-left:.6em;color:#813818}
 article a{display:inline-flex;align-items:center;min-height:44px;margin-right:1em}
 article .title{font:italic clamp(32px,5vw,60px) 'EB Garamond';text-decoration:none;color:#9b291a}
 .tools button:hover{color:#9b291a}

@@ -6,7 +6,7 @@ const scenes=[['W piekarni','Ciepły chleb','Po pierwszą kromkę'],['W kuchni',
 <div class="eyebrow"><small>Jeden dzień w Zorzy</small><small>Wizualizacje AI</small></div>
 <div class="plates">{stops.map(([name],i)=><a href={url(name)} aria-label={name}>
 <div class="window">{[[0,1,2],[0,2,3],[0,2,3]][i].map((j,k)=><div class="exposure"><img loading="lazy" src={'/story'+i+'.webp'} alt={scenes[i][k]} style={'left:-'+j%2*100+'%;top:-'+Math.floor(j/2)*100+'%'}/></div>)}</div>
-<span>{name} <b class="arrow" aria-hidden="true"></b></span>
+<span>{name}</span>
 </a>)}</div></div>
 <style>
 .triptych{background:#161310;color:#ffeacf;padding:4vw 4vw 6vw}

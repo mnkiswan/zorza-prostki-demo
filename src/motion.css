@@ -206,3 +206,11 @@ body:not(.playing) .scene>*:not(.backdrop){position:relative;inset:auto}
 #tour.running{top:auto}
 }
 @media(max-width:700px){.film .dough{top:19%}.verse{bottom:20%}}
+footer#kontakt{background:#251811;color:#fff1d9;padding:5vw 7vw 2em}
+#kontakt h2{font:italic clamp(54px,7vw,120px) 'EB Garamond';text-transform:none;margin-bottom:.4em}
+#kontakt div{border:none;gap:.65em;grid-template-columns:20% 18% 28% 1fr}
+#kontakt em{font-size:clamp(28px,2.4vw,44px)}
+#kontakt a{color:#f8c892}
+#kontakt small{letter-spacing:.04em;text-transform:none;font-size:15px}
+.signature{background:#251811;color:#efbd83;font-size:19vw;padding-bottom:.2em}
+@media(max-width:900px){#kontakt div{display:flex;flex-direction:column;align-items:start}}
