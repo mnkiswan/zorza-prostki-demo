@@ -53,7 +53,7 @@ const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M
 </main>
 <footer id="kontakt"><h2>Kontakt</h2>{stops.map(([name,hours,num,address])=><div><em>{name}</em><a href={tel(num)}>{num}</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address}, Prostki</a><small>{hours}</small></div>)}
 <p><a href="mailto:zorza.prostki@gmail.com">zorza.prostki@gmail.com</a></p>
-<small>Projekt demonstracyjny · {preview?'Zdjęcia archiwalne z zorza-prostki.pl · Piekarnia i stół to wizualizacje AI.':'Wszystkie zdjęcia są wizualizacjami AI.'}</small></footer><a class="signature" href="#stol" aria-label="Wróć do początku">Zorza</a>
+<small>Projekt demonstracyjny · {preview?'Zdjęcia · zorza-prostki.pl, Google i Tripadvisor · Piekarnia i stół to wizualizacje AI.':'Wszystkie zdjęcia są wizualizacjami AI.'}</small></footer><a class="signature" href="#stol" aria-label="Wróć do początku">Zorza</a>
 <Visit/>
 <script>import '../motion'</script>{preview&&<dialog id="screening"><p>Otwieramy prezentację…</p><a href="/">Zobacz wersję publiczną</a></dialog>}
 <script>import '../preview'</script>

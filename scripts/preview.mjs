@@ -8,7 +8,7 @@ if(!dir || raw.length!==32) throw Error('Set ZORZA_PHOTOS and a 32-byte base64ur
 const key=await webcrypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt'])
 const output='dist/preview'
 await mkdir(output,{recursive:true})
-for (const id of [88,72,66,75,85,31,37,35,45,52]){
+for (const id of [88,72,66,75,85,31,37,35,45,52,100,101,104,110,132,133,151,153,154,156,158]){
  const iv=webcrypto.getRandomValues(new Uint8Array(12))
  const photo=await readFile(join(dir,id+'.webp'))
  const data=await webcrypto.subtle.encrypt({name:'AES-GCM',iv},key,photo)

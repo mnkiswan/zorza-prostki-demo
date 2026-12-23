@@ -8,12 +8,14 @@ for(const width of [390,1440]){
  await p.waitForSelector('body.playing')
  await p.evaluate(()=>Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()})))
  for(const [n,id] of ['#stol','#album','.chapter'].entries()){
-  await p.locator(id).first().evaluate((el,n)=>scrollTo({top:n===1?el.offsetTop+el.offsetHeight-innerHeight:n===2?el.offsetTop+(el.offsetHeight-innerHeight)/2:0,behavior:'instant'}),n)
+  await p.locator(id).first().evaluate((el,n)=>scrollTo({top:n===1?el.offsetTop+el.offsetHeight-innerHeight:n===2?el.offsetTop:0,behavior:'instant'}),n)
   await p.waitForTimeout(600)
   await p.screenshot({path:'/tmp/d'+width+n+'.jpg'})
  }
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  for(const el of await p.locator('.chapter').all()){
+  await el.evaluate(section=>scrollTo({top:section.offsetTop,behavior:'instant'}))
+  await p.waitForTimeout(250)
   await el.locator('button').last().click()
   assert.match(await el.locator('.legend span').textContent(),/^2 /)
  }

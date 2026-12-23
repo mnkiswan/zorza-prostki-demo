@@ -25,3 +25,9 @@ Run node preview-test.mjs with ZORZA_KEY set and a base URL including its traili
 The interactive triptych and the three four-frame stories use AI concept sheets in public/story*.webp. The pictures are illustrative. Gallery images in the private presentation are labeled separately. Edit story copy in src/Story.astro. The Warsaw time indicators in src/Visit.astro reflect standard hours only. Keep them in sync with src/data.ts.
 
 Stay estimates and the prefilled email link are in src/Stay.astro. Verify rates against https://zorza-prostki.pl/noclegi/ceny/ before changing them. These calculations do not reserve inventory or transmit information. The experience-test.mjs browser test checks three nights spanning a daylight saving change, room price ranges, and navigation into each photo story.
+
+## Scroll albums
+
+The three homepage albums use nine frames each. Public images come from concept sheets. For private review only, archive IDs 100, 101, 104, 110, 132 and 133 come from the linked Google Hotels listing. IDs 151, 153, 154, 156 and 158 come from the linked Tripadvisor listing. Other archive IDs come from Zorza's website. These are references, with no public reuse license assumed. Keep the photographs and invitation outside Git.
+
+Run `node scroll-test.mjs http://127.0.0.1:4399/` against a served build to check forward and reverse scroll, captions and manual navigation at two viewport sizes. The optional tour lasts 179 seconds.

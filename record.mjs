@@ -8,9 +8,9 @@ const proc=spawn('ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerat
 await p.click('#tour')
 const start=Date.now()
 let frame=0
-while(frame<1020){
+while(frame<1800){
  const shot=await p.screenshot({type:'jpeg',quality:88})
- const end=Math.min(1020,Math.floor((Date.now()-start)/100)+1)
+ const end=Math.min(1800,Math.floor((Date.now()-start)/100)+1)
  while(frame<end){proc.stdin.write(shot);frame++}
  await new Promise(resolve=>setTimeout(resolve,50))
 }
