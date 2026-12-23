@@ -9,7 +9,7 @@ import {stops,tel,url} from './data'
 <a href={tel(num)}>{num}</a>
 <a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address} →</a>
 </article>)}
-<p>Godziny według stałego harmonogramu. W święta mogą się różnić.</p>
+<a href="#dojazd">Mapa i dojazd ↓</a><p>Godziny według stałego harmonogramu. W święta mogą się różnić.</p>
 </dialog>
 <script>
 const visit=document.querySelector<HTMLDialogElement>('#visit')!
@@ -28,6 +28,7 @@ for(const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#kontakt
 }
 setInterval(()=>{if(visit.open)now()},30000)
 visit.querySelector('button')!.onclick=()=>visit.close()
+visit.querySelector<HTMLAnchorElement>('a[href="#dojazd"]')!.onclick=()=>visit.close()
 visit.onclick=e=>{if(e.target===visit)visit.close()}
 </script>
 <style>

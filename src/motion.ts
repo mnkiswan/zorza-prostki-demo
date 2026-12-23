@@ -6,8 +6,8 @@ function setupMotion(){
  document.body.classList.add('playing')
  const pinned=(trigger:Element|string)=>({trigger,start:'top top',end:'bottom bottom',scrub:.24,invalidateOnRefresh:true})
  const intro=gsap.timeline({scrollTrigger:pinned('#stol')})
- intro.to('.snap',{y: i=>-innerHeight*[.5,.73,1.1,.96,.43,.94][i],ease:'none',duration:1},0)
- intro.to('.pen',{yPercent:-250,opacity:0,duration:.55},0)
+ intro.to('.house',{scale:1.2,ease:'none',duration:1},0)
+ intro.to('.brand',{yPercent:-55,opacity:0,duration:.7},0)
  const film=gsap.timeline({scrollTrigger:pinned('#album')})
  film.fromTo('.loaf',{attr:{d:'M10 140 Q100 60 190 140 Q100 152 10 140Z'}},{attr:{d:'M10 140 Q100 -48 190 140 Q100 152 10 140Z'},duration:1})
  .from('.scores',{opacity:0,y:-10,duration:.35},.6)
@@ -16,11 +16,14 @@ function setupMotion(){
  .from('.reveal',{scale:.03,opacity:0,duration:.8,ease:'power2.out'},1.68)
  .to('.field',{clipPath:'ellipse(77% 75% at 50% -22%)',duration:.85},1.8)
  gsap.utils.toArray<HTMLElement>('.chapter').forEach((chapter,i)=>{
-  const scene=chapter.querySelector('.scene')!
   const t=gsap.timeline({scrollTrigger:pinned(chapter)})
-  chapter.querySelectorAll('.print').forEach((el,j)=>{
-   const start=[.14,.035,.09,.54,.64][j]
-   t.fromTo(el,{y:()=>scene.clientHeight+30},{y:()=>-el.clientHeight-30,duration:j===3?.53:.45,ease:'none'},start)
+  const frames=chapter.querySelectorAll('.print')
+  const step=()=>Math.max(innerWidth*.39,frames[0].clientWidth*.8)
+  frames.forEach((el,j)=>{
+   const direction=i===1?-1:1
+   t.fromTo(el,{x:()=>direction*(j+.75)*step()},{x:()=>direction*(j-4.75)*step(),duration:5.5,ease:'none'},0)
+   t.fromTo(el,{scale:.42,rotation:direction*6},{scale:1,rotation:0,duration:.68,ease:'sine.inOut'},j+.07)
+    .to(el,{scale:.42,rotation:-direction*6,duration:.68,ease:'sine.inOut'},j+.75)
   })
  })
  const triptych=gsap.timeline({scrollTrigger:{trigger:'.triptych',start:'top 85%',end:'bottom 20%',scrub:.35}})

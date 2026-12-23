@@ -149,3 +149,38 @@ body:not(.playing) .intro .explore{display:none}
 @media(max-height:500px) and (orientation:landscape){
  .ribbon:nth-of-type(3) .snap:first-child{top:66%}
 }
+
+/* The entrance and three doors */
+#stol .intro{color:var(--milk);background:#151810;text-shadow:0 2px 10px #170900}
+.house{inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
+.intro .brand{color:inherit;top:39%;font-size:min(20vw,27svh)}
+.intro h1{left:3%;top:calc(var(--nav) + 16px);text-align:left;transform:none;line-height:1.65}
+.doors{inset:auto 4% 10%;display:flex;border-block:1px solid #fff9}
+.doors .dest{width:33.333%;position:static;flex-direction:column;padding:2svh 0;gap:.6em}
+.doors em{font-size:min(4.6vw,7svh);text-transform:none}
+.doors a:hover em,.doors a:focus-visible em{color:#ffd59d}
+#stol .explore{left:50%;transform:translateX(-50%);bottom:1%;white-space:nowrap}
+.field,.backdrop{display:grid;align-content:center;overflow:hidden;background:#29190e}
+.field .shot,.backdrop .shot{width:max(100vw,100svh);justify-self:center;filter:brightness(.4)}
+.backdrop{position:absolute;inset:0;pointer-events:none}
+.scene .type{position:relative;color:#fff4d9b5}
+.playing .chapter{height:365svh}
+.playing .chapter .scene .print{width:min(48vw,69svh);top:47%;left:50%;translate:-50% -50%}
+.playing .chapter .crop{aspect-ratio:1;display:block}
+.playing .chapter figcaption{font-size:clamp(12px,1vw,17px);padding-top:.6em;text-align:center;text-shadow:0 1px 5px black}
+.playing .chapter .scene .go{top:auto;bottom:2%;right:4%;transform:none;background:var(--milk);color:#21160e}
+.playing .scene small{bottom:4%}
+@media(max-aspect-ratio:1/1){
+ .intro .brand{font-size:34vw}
+ .doors{inset:auto 1% 11%}
+ .doors em{font-size:5.4vw}
+ .playing .chapter .scene .print{width:min(80vw,60svh)}
+ .playing .chapter .scene .go{bottom:10%;right:50%;transform:translateX(50%)}
+ .playing .scene small{width:100%;left:0;text-align:center}
+}
+@media(max-height:500px){.doors{bottom:13%}.doors .dest{padding:1svh}.intro .brand{top:42%}}
+body:not(.playing) .scene>*:not(.backdrop){position:relative;inset:auto}
+.playing .chapter .scene .print .crop{display:block;aspect-ratio:1}
+.playing .chapter .scene .print figcaption,.chapter .scene small,.chapter .scene .print figcaption{color:white;text-shadow:0 1px 5px #000}
+.field,.backdrop{grid-template-columns:100%}
+.doors .arrow{width:.47em;height:.47em;margin:0;vertical-align:.1em}
