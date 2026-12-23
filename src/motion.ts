@@ -4,20 +4,31 @@ gsap.registerPlugin(ScrollTrigger)
 ScrollTrigger.config({ignoreMobileResize:true})
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
  document.body.classList.add('playing')
- const scrub=(trigger:string)=>({trigger,start:'top bottom',end:'bottom top',scrub:true})
- gsap.fromTo('.dawn strong',{scale:.36},{scale:1.55,ease:'none',scrollTrigger:scrub('.dawn')})
- gsap.fromTo('.sunburst',{rotation:-65},{rotation:35,ease:'none',scrollTrigger:scrub('.dawn')})
- gsap.to('header img',{scale:1.1,scrollTrigger:{trigger:'header',start:'top top',end:'bottom top',scrub:true}})
- const stage=document.querySelector('.stage')!
- const timeline=gsap.timeline({scrollTrigger:{trigger:'#album',start:'top top',end:'bottom bottom',scrub:.35,invalidateOnRefresh:true,onUpdate:s=>stage.classList.toggle('late',s.progress>.61)}})
- document.querySelectorAll('.lane').forEach((lane,i)=>{
-  lane.querySelectorAll<HTMLElement>('.print').forEach((photo,j)=>{
-   const left=(j+i)%2===0
-   const size=()=>Math.min(lane.clientWidth*(innerWidth<701?.76:(j%2?.53:.43)),stage.clientHeight*.29)
-   const offset=()=>stage.clientHeight*([.14,.68,1.22,1.78,2.32][j]+[0,-.055,.045][i])
-   timeline.fromTo(photo,{width:size,x:()=>left?lane.clientWidth*.07:lane.clientWidth*.93-size(),y:offset,rotation:left?-6:6},{y:()=>offset()-stage.clientHeight*(2.12+(j%2)*.09),x:()=>left?lane.clientWidth*.19:lane.clientWidth*.81-size(),rotation:left?4:-4,duration:1,ease:'none'},0)
+ const pinned=(trigger:Element|string)=>({trigger,start:'top top',end:'bottom bottom',scrub:.24,invalidateOnRefresh:true})
+ const intro=gsap.timeline({scrollTrigger:pinned('#stol')})
+ intro.to('.snap',{y: i=>-innerHeight*[.5,.73,1.1,.96,.43,.94][i],ease:'none',duration:1},0)
+ intro.to('.pen',{yPercent:-250,opacity:0,duration:.55},0)
+ const film=gsap.timeline({scrollTrigger:pinned('#album')})
+ film.fromTo('.loaf',{attr:{d:'M10 140 Q100 136 190 140 Q100 152 10 140Z'}},{attr:{d:'M10 140 Q100 -48 190 140 Q100 152 10 140Z'},duration:1})
+ .from('.scores',{opacity:0,y:-10,duration:.35},.6)
+ .from('.rays',{opacity:0,scale:.4,transformOrigin:'50% 100%',duration:.45},.95)
+ .to('.dough',{scale:.1,opacity:0,duration:.35},1.48)
+ .from('.reveal',{scale:.03,opacity:0,duration:.8,ease:'power2.out'},1.68)
+ .to('.field',{clipPath:'ellipse(77% 75% at 50% -22%)',duration:.85},1.8)
+ gsap.utils.toArray<HTMLElement>('.chapter').forEach((chapter,i)=>{
+  const scene=chapter.querySelector('.scene')!
+  const t=gsap.timeline({scrollTrigger:pinned(chapter)})
+  chapter.querySelectorAll('.print').forEach((el,j)=>{
+   const start=[.14,.035,.09,.54,.64][j]
+   t.fromTo(el,{y:()=>scene.clientHeight+30},{y:()=>-el.clientHeight-30,duration:j===3?.53:.45,ease:'none'},start)
   })
  })
- gsap.from('.signature',{clipPath:'inset(0 0 75% 0)',scrollTrigger:{trigger:'.signature',start:'top bottom',end:'bottom bottom',scrub:true}})
- return ()=>{document.body.classList.remove('playing');stage.classList.remove('late')}
+ return ()=>document.body.classList.remove('playing')
 })
+const rail=document.querySelector('.rail')!
+let previous=0
+addEventListener('scroll',()=>{
+ if(Math.abs(scrollY-previous)<6)return
+ rail.classList.toggle('away',scrollY>previous&&scrollY>innerHeight*.6)
+ previous=scrollY
+},{passive:true})

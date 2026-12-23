@@ -48,7 +48,7 @@ nav a:last-child span{top:82%;left:78%}
 nav a:after{top:44%;height:29%;width:31%}
 nav a:nth-child(2):after{top:45%;left:33%;height:31%;width:64%}
 nav a:last-child:after{left:0;top:76%;width:59%;height:24%}
-svg{display:none}svg+svg{display:block;stroke-width:4}
+nav svg{display:none}nav svg+svg{display:block;stroke-width:4}
 }
 @media(max-width:900px){
 body{font-size:18px}
