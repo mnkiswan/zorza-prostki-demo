@@ -111,7 +111,13 @@ if(chapter?.classList.contains('chapter')){
   window.scrollTo({top:target.offsetTop+travel*.29,behavior:'instant'})
  })
 }
-if(requested&&!reduced.matches&&!location.hash){
+function startRequestedTour(){
+ if(!requested||reduced.matches||location.hash||active)return
  history.scrollRestoration='manual'
  play()
 }
+
+const screening=document.querySelector<HTMLDialogElement>('#screening')
+if(screening && !screening.dataset.ready){
+ screening.addEventListener('preview-ready',startRequestedTour,{once:true})
+}else startRequestedTour()
