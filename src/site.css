@@ -170,3 +170,8 @@ button#focus-image{width:100%;display:block;padding:0;cursor:zoom-in;touch-actio
 #focus-image[aria-pressed=true]{cursor:zoom-out}
 #focus-image[aria-pressed=true] .shot{scale:1.85}
 @media(prefers-reduced-motion:no-preference){#focus-image .shot{transition:scale .23s}}
+
+.positions{display:flex;justify-content:center;width:100%}
+.positions button{display:grid;place-items:center;width:10%;max-width:44px;height:38px;border:0;background:none;color:inherit;padding:0;cursor:pointer}
+.positions button:before{content:"";width:80%;height:2px;background:currentColor;opacity:.35}
+.positions button[aria-current=true]:before{opacity:1;height:3px}

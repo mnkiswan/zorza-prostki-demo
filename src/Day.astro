@@ -1,14 +1,17 @@
 ---
 import {stops,titles,url,preview,tel} from './data'
 import Shot from './Shot.astro'
-const order=stops.map(()=>[5,6,7,8])
+const order=[[1,0,5,6,2,7,3,8,4],[0,5,1,2,6,3,7,4,8],[0,5,1,2,6,3,7,4,8]]
 const extra=[['Wyrabianie ciasta','Przy piecu','Pierwsza kromka','Rogaliki z makiem'],['Kurki','Zupa krem','Pstrąg','Deser'],['Po przyjeździe','Świeża pościel','Wieczorem','Poranne światło']]
+const archive=[[],[88,151,72,154,153,156,75,85,158],[133,132,101,35,45,104,100,31,110]]
+const descriptions=[[],['Wejście do restauracji','Sala przy oknach','Sala przy ogrodzie','Przy stole','Wnętrze restauracji','Przy barze','Po obiedzie','Kącik wypoczynkowy','W cieniu drzew'],['Domki wśród drzew','Przed domkiem','Pokój dwuosobowy','Pokój gościnny','Łazienka','Bilard','Altana','W ogrodzie','Zorza wieczorem']]
 const albums=order.map((list,i)=>list.map((j,k)=>({
- j,label:extra[i][j-5]
+ j,photo:preview?archive[i][k]:undefined,
+ label:preview&&i?descriptions[i][k]:[...titles[i],...extra[i]][j]
 })))
 const sources=['','https://www.tripadvisor.com/Restaurant_Review-g12119430-d10812947-Reviews-Zorza-Prostki_Warmia_Masuria_Province_Northern_Poland.html#/media/10812947/?type=ALL_INCLUDING_RESTRICTED&albumid=101&category=101','https://www.google.com/travel/hotels/entity/CgoIr4fT6L-1tJM9EAE/photos']
 const pages=[
- ['06:00','Pierwsza kromka','Chleb wyrasta na naturalnym zakwasie. Na drogę weź jeszcze rogalik z makiem.','Poznaj wypieki'],
+ ['06:00','Pierwsza kromka','Od 1990 roku w rodzinnej piekarni w Prostkach chleb wyrasta na naturalnym zakwasie. Sklep otwieramy o szóstej.','Poznaj wypieki'],
  ['13:00','Sezon na kurki','Na grzance ze śmietaną albo obok pstrąga w prażonych migdałach. Zadzwoń i zapytaj, co dziś podajemy.','Zobacz dania'],
  ['20:00','Jeszcze jedna noc','Zostań w pokoju lub domku. Rano po bułki do piekarni, a potem nad jezioro w Boguszach, 3 km od Prostek.','Sprawdź koszt pobytu']
 ]
@@ -17,13 +20,14 @@ const pages=[
 <div class="spread">
 <div class="folio">
 <div class="day-photo">
-{albums[i].map(({j,label},k)=><div class="frame" aria-hidden={k!==0} data-label={label}>
- {<div class="detail"><img src={'/story'+i+'.webp'} loading="lazy" alt={label} style={'left:-'+(j-5)%2*100+'%;top:-'+Math.floor((j-5)/2)*100+'%'}/></div>}
+{albums[i].map(({j,photo,label},k)=><div class="frame" aria-hidden={k!==0} data-label={label}>
+ {photo?<img class="original" loading="lazy" data-photo={photo} alt={label}/>:j<5?<Shot i={i} j={j}/>:<div class="detail"><img src={'/story'+i+'.webp'} loading="lazy" alt={label} style={'left:-'+(j-5)%2*100+'%;top:-'+Math.floor((j-5)/2)*100+'%'}/></div>}
 </div>)}
 </div>
-<div class="meter" aria-hidden="true"></div>
 <div class="legend">
-<span>1 / 4 · {albums[i][0].label}</span><button data-play aria-label="Wstrzymaj pokaz zdjęć">Ⅱ</button>
+<div class="positions">{albums[i].map(({label},k)=><button aria-label={label} aria-current={k===0}></button>)}</div>
+<span aria-live="polite">1 / 9 · {albums[i][0].label}</span>
+
 </div>
 </div>
 <div class="day-copy">
@@ -46,7 +50,7 @@ h2{font:italic 400 clamp(62px,7.6vw,155px)/.91 'EB Garamond',Georgia;letter-spac
 p{font:clamp(19px,1.65vw,32px)/1.4 Georgia;max-width:34ch}
 .action{display:inline-block;background:#f9e5c1;color:#512616;padding:.4em .8em;font:italic 400 clamp(25px,2.25vw,45px) 'EB Garamond',Georgia}
 section:first-of-type .action{background:#78291c;color:#fff1d8}.action:hover{box-shadow:inset 0 0 0 2px currentColor}.hours{margin-top:1.4em}
-.day-photo{cursor:grab;isolation:isolate;position:relative;overflow:hidden;height:min(65svh,45vw)}
+.day-photo{pointer-events:none;isolation:isolate;position:relative;overflow:hidden;height:min(75svh,48vw)}
 .frame{position:absolute;inset:0;display:grid;place-content:center;grid-template-columns:100%;transition:opacity .75s}
 .frame[aria-hidden=true]{opacity:0}
 .legend{display:flex;align-items:center;justify-content:space-between;text-align:center;padding-top:8px}
@@ -70,10 +74,25 @@ section.chapter{display:block;padding:0;scroll-margin-top:var(--nav)}
 .detail{width:100%;aspect-ratio:1;overflow:hidden;position:relative}
 .detail img{position:absolute;width:200%}
 .original{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.folio{touch-action:pan-y pinch-zoom}.meter{transition:transform .6s}
+:global(.playing) .chapter::after{content:"";display:block;height:440svh}
+:global(.playing) .chapter{background:#fff1d8}
+:global(.playing) .chapter:nth-of-type(2){background:#78291c}
+:global(.playing) .chapter:nth-of-type(3){background:#382319}
+:global(.playing) .chapter .spread{position:sticky;top:min(0px,calc(100svh - var(--spread,100svh)));overflow:clip}
+:global(.playing) .frame{overflow:hidden;transition:none;box-shadow:0 7px 18px #190b0429}
+:global(.playing) .day-photo{overflow:visible;margin:0 6%;height:min(63svh,40vw)}
+.legend{position:relative;z-index:1;margin-top:4svh}
+@media(max-width:800px){
+ :global(.playing) .day-photo{height:min(37svh,76vw)}
+ :global(.playing) .chapter .spread{padding-block:4svh 2svh;justify-content:flex-start}
+ .legend{margin-top:2.5svh;font-size:13px}
+ .day-copy{padding-top:0}
+ .hours{margin-top:.5em;padding-top:0}
+ .source{font-size:16px}
+}
 @media(max-height:680px) and (min-width:801px){
  .day-copy h2{font-size:9svh}.day-copy p{font-size:18px}
 }
 .meter{margin-top:3svh;height:2px;background:currentColor;opacity:.65;transform-origin:left;transform:scaleX(var(--position,.1111))}
-.folio .legend{margin-top:0}
+.folio .legend{margin-top:1svh;flex-direction:column;padding:0}.legend button{min-width:0;height:32px}
 </style>

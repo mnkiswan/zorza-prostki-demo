@@ -16,7 +16,7 @@ for(const width of [390,1440]){
  for(const el of await p.locator('.chapter').all()){
   await el.evaluate(section=>scrollTo({top:section.offsetTop,behavior:'instant'}))
   await p.waitForTimeout(250)
-  await el.locator('[data-play]').press('ArrowRight')
+  await el.locator('button').nth(1).click()
   assert.match(await el.locator('.legend span').textContent(),/^2 /)
  }
  console.log(width,'ok')

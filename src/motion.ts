@@ -1,4 +1,3 @@
-import {album} from './album'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
@@ -16,7 +15,14 @@ function setupMotion(){
  .to('.scores',{opacity:0,duration:.35},1.3)
  .from('.reveal',{yPercent:30,opacity:0,duration:.9},1.35)
  .from('.verse',{opacity:0,duration:.65},1.9)
- return ()=>document.body.classList.remove('playing')
+ albums.forEach(album=>album.mount())
+ const triptych=gsap.timeline({scrollTrigger:{trigger:'.triptych',start:'top 85%',end:'bottom 20%',scrub:.35}})
+ document.querySelectorAll('.triptych a').forEach((item,i)=>{
+  const frames=item.querySelectorAll('.exposure')
+  triptych.to(frames[1],{opacity:1,duration:.17},.1+i*.055)
+  triptych.to(frames[2],{opacity:1,duration:.17},.64+i*.055)
+ })
+ return ()=>{albums.forEach(a=>a.clear());document.body.classList.remove('playing')}
 }
 const rail=document.querySelector('.rail')!
 let previous=0
@@ -50,33 +56,55 @@ function updateVisibility(){
  tour.hidden=!active && scrollY>innerHeight*.35
 }
 const chapters=Array.from(document.querySelectorAll<HTMLElement>('.chapter'))
-chapters.forEach(section=>{
+const albums=chapters.map((section,chapter)=>{
  const frames=Array.from(section.querySelectorAll<HTMLElement>('.frame'))
-
+ const spread=section.querySelector<HTMLElement>('.spread')!
+ const dots=section.querySelectorAll('button')
  const count=frames.length
  let index=-1
-
+ const travel=()=>section.offsetHeight-spread.offsetHeight
  function caption(n:number){
   if(n===index)return
   index=n
-  section.style.setProperty("--position",String((n+1)/count))
+  dots.forEach((b,k)=>b.setAttribute('aria-current',String(n===k)))
   frames.forEach((f,i)=>f.setAttribute('aria-hidden',String(i!==index)))
   section.querySelector('.legend span')!.textContent=(index+1)+' / '+count+' · '+frames[index].dataset.label
  }
- caption(0)
- const folio=section.querySelector<HTMLElement>('.folio')!
- const step=album(folio,dir=>caption((index+dir+count)%count),()=>active)
- let x=0,y=0
- folio.onpointerdown=e=>{x=e.clientX;y=e.clientY;folio.setPointerCapture(e.pointerId)}
- folio.onpointerup=e=>{
-  const dx=e.clientX-x
-  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.clientY-y))step(-Math.sign(dx))
+ function render(value:number){
+  const pos=Math.min(count-1,Math.max(0,value))
+  caption(Math.round(pos))
+  frames.forEach((f,i)=>{
+   const d=i-pos,side=chapter===1?-1:1
+   const t=Math.min(1,Math.abs(d))
+   const u=t*t*(3-2*t)
+   const drift=Math.max(0,Math.abs(d)-1)
+   const outgoing=d<0
+   const x=side*(outgoing?-1:1)*(u*18+drift*36+Math.sin(t*Math.PI)**2*39)
+   const y=(outgoing?-1:1)*(u*7+drift*62)
+   f.style.transform='translate3d('+x+'%,'+y+'%,0) rotate('+(outgoing?-1:1)*side*(6*u+drift*10)+'deg) scale('+(1-u*.18)+')'
+   f.style.zIndex=String(Math.round(1000-Math.abs(d)*100))
+   f.style.opacity=String(Math.max(0,1-drift*1.6))
+  })
  }
- folio.querySelector('button')!.onpointerdown=e=>e.stopPropagation()
- folio.querySelector('button')!.onpointerup=e=>e.stopPropagation()
- section.addEventListener('show-frame',e=>caption((e as CustomEvent).detail))
+ function mount(){
+  const measure=()=>section.style.setProperty('--spread',spread.offsetHeight+'px')
+  measure()
+  render(0)
+  ScrollTrigger.create({onRefreshInit:measure,trigger:section,start:'top top',end:()=>'+='+travel(),
+   onUpdate:self=>render(self.progress*(count-1))})
+ }
+ caption(0)
+ function select(n:number){
+  if(!document.body.classList.contains('playing')){caption(n);return}
+  scrollTo({top:section.offsetTop+travel()*n/(count-1),behavior:'instant'})
+  render(n)
+ }
+ dots.forEach((btn,n)=>btn.onclick=()=>select(n))
+ section.addEventListener('step',e=>select((index+(e as CustomEvent).detail+count)%count))
+ function clear(){frames.forEach(f=>f.removeAttribute('style'))}
+ return {mount,travel,clear}
 })
-const duration=121
+const duration=179
 // Each arrival is followed by a still interval for reading.
 function itinerary(){
  const center=(el:HTMLElement)=>el.offsetTop+(el.offsetHeight-innerHeight)/2
@@ -84,17 +112,17 @@ function itinerary(){
  const end=document.documentElement.scrollHeight-innerHeight
  const points=[[0,0],[5,0],[11,film.offsetTop+film.offsetHeight-film.firstElementChild!.clientHeight],[15,film.offsetTop+film.offsetHeight-film.firstElementChild!.clientHeight]]
  chapters.forEach((el,i)=>{
-  const y=center(el)
-  for(let j=0;j<4;j++){
-   const time=17+i*25+j*6
-   points.push([time,y],[time+4.5,y])
+  for(let j=0;j<9;j++){
+   const y=el.offsetTop+albums[i].travel()*j/8
+   const time=17+i*41+j*4.5
+   points.push([time,y],[time+3.1,y])
   }
  })
- ;['#table','.guestbook','#dojazd','#kontakt'].forEach((id,i)=>{
+ ;['.triptych','#table','.guestbook','#dojazd','#kontakt'].forEach((id,i)=>{
   const y=center(document.querySelector<HTMLElement>(id)!)
-  points.push([92+i*7,y],[97+i*7,y])
+  points.push([140+i*7,y],[145+i*7,y])
  })
- points.push([120,end],[duration,end])
+ points.push([176,end],[duration,end])
  return points
 }
 function play(){
@@ -111,7 +139,6 @@ function play(){
  function tick(now:number){
   elapsed=now-start
   const sec=Math.min(elapsed/1000,duration)
-  if(sec>=17&&sec<92)chapters[Math.floor((sec-17)/25)].dispatchEvent(new CustomEvent('show-frame',{detail:Math.min(3,Math.floor((sec-17)%25/6))}))
   const k=Math.max(1,points.findIndex(([t])=>t>=sec))
   const [a,from]=points[k-1], [b,to]=points[k]
   const u=(sec-a)/(b-a)
