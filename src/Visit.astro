@@ -9,7 +9,7 @@ import {stops,tel,url} from './data'
 <a href={tel(num)}>{num}</a>
 <a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address}</a>
 </article>)}
-<a href="#dojazd">Mapa i dojazd</a><p>Godziny według stałego harmonogramu. W święta mogą się różnić.</p>
+<a href="#dojazd">Mapa i dojazd</a> · <a href="/przyjecia/">Przyjęcia</a> · <a href="/plan/pl/">Plan wizyty</a><p>Godziny według stałego harmonogramu. W święta mogą się różnić.</p>
 </dialog>
 <script>
 const visit=document.querySelector<HTMLDialogElement>('#visit')!
@@ -20,7 +20,7 @@ function now(){
  const hour=Number(local.slice(0,2))
  visit.querySelectorAll('strong').forEach((el,i)=>{
   const [start,end]=[[6,21],[10,20],[9,21]][i]
-  el.textContent=hour>=start&&hour<end?['Sklep otwarty','Otwarte','Trwają godziny meldunku'][i]:['Sklep zamknięty','Zamknięte','Poza godzinami meldunku'][i]
+  el.textContent=hour>=start&&hour<end?['Sklep otwarty','Otwarte',hour<14?'Pokoje od 14:00':'Meldunek do 21:00'][i]:['Sklep zamknięty','Zamknięte','Poza godzinami rezerwacji'][i]
  })
 }
 for(const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#kontakt"]')){

@@ -1,0 +1,48 @@
+---
+import {catalogue,stops,tel} from './data'
+const {i}=Astro.props
+---
+<div class="selection" id="oferta">
+<div class="plate">
+{catalogue[i].map(([name,,n],k)=><div hidden={k!==0}><img loading="lazy" src={n<12?'/journal.webp':'/visit.webp'} style={'left:-'+n%3*100+'%;top:-'+Math.floor(n%12/3)*100+'%'} alt={name+' · wizualizacja'}/></div>)}
+<small>Wizualizacja AI · zdjęcie poglądowe</small>
+</div>
+<div class="list">
+<small>{['Z pieca · od 1990','Wybór dań sezonowych','Ceny za dobę · bez śniadania'][i]}</small>
+<h2>{['Poranne wypieki','Z naszej kuchni','Pokój czy domek?'][i]}</h2>
+{catalogue[i].map(([name,description],k)=><div class="entry">
+<button aria-expanded={k===0}>{name}</button><p hidden={k!==0}>{description}</p>
+</div>)}
+{i===2?<><p>W domkach są łazienka, telewizor i czajnik. Do dyspozycji gości jest też kuchnia i sala z bilardem. Potwierdź wyposażenie wybranego miejsca przy rezerwacji.</p><a href="#pobyt">Oblicz koszt pobytu</a></>:<><p>Wybór przykładowy. Zapytaj telefonicznie o dostępność, ceny i alergeny.</p><a href={tel(stops[i][2])}>{i?'Zamów na wynos':'Zapytaj o wypieki'} · {stops[i][2]}</a></>}
+</div>
+</div>
+<script>
+for(const root of document.querySelectorAll('.selection')){
+ const buttons=root.querySelectorAll('button')
+ buttons.forEach((button,k)=>button.onclick=()=>{
+  buttons.forEach((b,j)=>{
+   b.setAttribute('aria-expanded',String(j===k))
+   b.nextElementSibling!.toggleAttribute('hidden',j!==k)
+  })
+  root.querySelectorAll('.plate div').forEach((img,j)=>img.toggleAttribute('hidden',j!==k))
+  const place=root.closest('main')?.querySelector('select')
+  if(place){place.selectedIndex=k;place.dispatchEvent(new Event('change',{bubbles:true}))}
+ })
+}
+</script>
+<style>
+.selection{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:7vw;padding:6vw 7vw 8vw}
+.plate{transform:rotate(-3deg);text-align:center}
+.plate div{position:relative;aspect-ratio:1;overflow:hidden;clip-path:inset(1%)}
+.plate img{position:absolute;width:300%}
+.plate small{font-size:11px}
+h2{font-size:clamp(43px,5.4vw,106px);margin:.3em 0 .55em;letter-spacing:-.04em}
+button{font:italic clamp(28px,2.6vw,54px) 'EB Garamond',Georgia;color:inherit;background:none;cursor:pointer;border:0;width:100%;padding:.23em 0;text-align:left;min-height:44px}
+button:after{content:'+';float:right}
+button[aria-expanded=true]{color:#8c2a16}
+button[aria-expanded=true]:after{content:'−'}
+p{font:clamp(17px,1.25vw,24px)/1.45 Georgia;max-width:44ch}
+.entry p{margin:.1em 1em .7em 0}
+.list>a{display:inline-block;background:#772e1e;color:#fff5e1;padding:14px 20px;font:16px Arial}
+@media(max-width:760px){.selection{display:block;padding:48px 6%}.plate{width:65%;margin:0 auto 34px}.plate small{font:11px Arial;letter-spacing:0}}
+</style>

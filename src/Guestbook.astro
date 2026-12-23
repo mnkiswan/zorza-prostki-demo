@@ -1,0 +1,18 @@
+---
+import {reviewLinks} from './data'
+---
+<aside class="guestbook">
+<small>Księga gości · Prostki</small>
+<h2>Zapamiętane z wizyty</h2>
+<p>Wygodne łóżka, ogród ze stolikami i piekarnia pod ręką. To właśnie te drobiazgi zapamiętali goście po pobycie we dwoje.</p>
+<cite>Parafraza opinii Marycfm · Tripadvisor, sierpień 2023</cite>
+<div><a href={reviewLinks[0]}>Opinie w serwisie Tripadvisor</a><a href={reviewLinks[1]}>Noclegi w Google</a></div>
+</aside>
+<style>
+.guestbook{text-align:center;background:#3e2218;color:#fff0d6;padding:6vw 6% 5vw}
+h2{font-size:clamp(42px,6vw,114px);margin:.35em auto}
+p{max-width:40ch;margin:1em auto;font:italic clamp(24px,2.4vw,50px)/1.24 'EB Garamond',Georgia}
+cite{display:block;font:14px/1.5 Arial;margin-bottom:1em}
+a{display:inline-block;padding:14px;color:#ffd299;font:16px Arial}
+@media(max-width:700px){.guestbook{padding:54px 6%}}
+</style>

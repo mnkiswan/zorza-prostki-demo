@@ -65,6 +65,7 @@ const albums=chapters.map((section,chapter)=>{
  function caption(n:number){
   if(n===index)return
   index=n
+  section.style.setProperty("--position",String((n+1)/count))
   frames.forEach((f,i)=>f.setAttribute('aria-hidden',String(i!==index)))
   section.querySelector('.legend span')!.textContent=(index+1)+' / '+count+' · '+frames[index].dataset.label
  }
@@ -85,8 +86,10 @@ const albums=chapters.map((section,chapter)=>{
   })
  }
  function mount(){
+  const measure=()=>section.style.setProperty('--spread',spread.offsetHeight+'px')
+  measure()
   render(0)
-  ScrollTrigger.create({trigger:section,start:'top top',end:()=>'+='+travel(),
+  ScrollTrigger.create({onRefreshInit:measure,trigger:section,start:'top top',end:()=>'+='+travel(),
    onUpdate:self=>render(self.progress*(count-1))})
  }
  caption(0)
@@ -113,9 +116,9 @@ function itinerary(){
    points.push([time,y],[time+3.1,y])
   }
  })
- ;['.triptych','#table','#dojazd','#kontakt'].forEach((id,i)=>{
+ ;['.triptych','#table','.guestbook','#dojazd','#kontakt'].forEach((id,i)=>{
   const y=center(document.querySelector<HTMLElement>(id)!)
-  points.push([140+i*9,y],[147+i*9,y])
+  points.push([140+i*7,y],[145+i*7,y])
  })
  points.push([176,end],[duration,end])
  return points

@@ -58,8 +58,11 @@ function finish(n:number,push:boolean,top=0){
  sheet.hidden=false
  if(!sheet.isConnected)document.body.append(sheet)
  document.body.dataset.business=String(n)
+ const desc=sheet.dataset.description!
+ for(const node of document.querySelectorAll('meta[name="description"],meta[property="og:description"]'))node.setAttribute('content',desc)
  document.title=sheet.querySelector('h1')!.textContent+' — Zorza, Prostki'
  tabs.forEach((tab,i)=>i===n?tab.setAttribute('aria-current','page'):tab.removeAttribute('aria-current'))
+ document.querySelector('meta[property="og:title"]')?.setAttribute('content',document.title)
  indicate(n)
  scrollTo({top:0,behavior:'instant'})
  sheet.dispatchEvent(new Event('activate'))
@@ -151,7 +154,7 @@ document.addEventListener('touchend',e=>{
  if(e.cancelable)e.preventDefault()
  const distance=Math.abs(dx)
  const flick=distance>32&&Math.sign(dx)*speed>.45
- if(!flick&&(distance<Math.min(innerWidth*.3,155)||Math.sign(dx)*speed<-.35)){cancel();return}
+ if(!flick&&(distance<Math.min(innerWidth*.20,115)||Math.sign(dx)*speed<-.35)){cancel();return}
  drag=null
  const dir=dx<0?1:-1
  if(local){

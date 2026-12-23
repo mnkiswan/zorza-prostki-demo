@@ -1,0 +1,55 @@
+---
+import '@fontsource/eb-garamond/latin-400-italic.css'
+import '@fontsource/eb-garamond/latin-ext-400-italic.css'
+import Meta from '../Meta.astro'
+---
+<html lang="pl"><head><meta charset="utf-8"/><meta name="robots" content="noindex"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Przyjęcia i wesela w Prostkach · Zorza</title>
+<Meta title="Przyjęcia i wesela · Zorza" description="Rodzinne uroczystości i wesela do 170 osób w Prostkach. Zapytaj o menu, ogród i noclegi." image="/garden.webp"/></head>
+<body>
+<div class="bar"><a href="/">Zorza</a><a href="/restauracja/">Restauracja</a><a href="/noclegi/">Noclegi</a><a href="#termin">Zapytaj o termin</a></div>
+<main>
+<div class="cover"><img src="/garden.webp" alt="Stół nakryty w ogrodzie · wizualizacja AI"/><h1>Przy jednym stole</h1><small>Prostki · wizualizacja AI</small></div>
+<div class="body">
+<div><small>Przyjęcia w Zorzy</small><h2>Od chrzcin po wesele</h2>
+<p>Na kameralny obiad po chrzcinach, komunię, rocznicę lub wesele do 170 osób. Ustalmy wspólnie liczbę miejsc i menu na Wasz budżet.</p>
+<p>Wiosną i latem zapytaj o przyjęcie w ogrodzie. Dla gości z daleka sprawdzimy też dostępność <a href="/noclegi/">pokoi i domków</a>.</p>
+<a href="tel:+48514507514">Zadzwoń · 514 507 514</a></div>
+<form id="termin"><h2>Wasza data</h2>
+<label>Okazja<select name="occasion"><option>Wesele</option><option>Chrzciny</option><option>Komunia</option><option>Rocznica</option><option>Inne przyjęcie</option></select></label>
+<label>Planowany termin<input name="date" type="date" required/></label>
+<label>Liczba gości<input name="guests" required type="number" min="1" max="170" placeholder="1–170"/></label>
+<label><input name="rooms" type="checkbox"/> Zapytaj też o noclegi</label>
+<button>Przygotuj e-mail</button><p>Otworzymy szkic w Twojej poczcie. Termin i wycenę potwierdzi restauracja.</p>
+<a href="mailto:zorza.prostki@gmail.com">zorza.prostki@gmail.com</a></form>
+</div>
+</main></body></html>
+<script>
+const form=document.querySelector('form')!
+form.querySelector<HTMLInputElement>('[type=date]')!.min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date())
+form.onsubmit=e=>{
+ e.preventDefault()
+ const f=new FormData(form)
+ const body='Dzień dobry,\nProszę o informację o dostępności terminu i wycenie przyjęcia.\n'+f.get('occasion')+' · '+f.get('date')+' · liczba gości: '+f.get('guests')+(f.has('rooms')?'\nProszę także o ofertę noclegów.':'')+'\nDziękuję!'
+ location.href='mailto:zorza.prostki@gmail.com?subject='+encodeURIComponent('Przyjęcie · '+f.get('date'))+'&body='+encodeURIComponent(body)
+}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff1db;color:#492314;font:clamp(18px,1.55vw,26px)/1.48 Georgia}
+.bar{background:#291810;color:#fff3e0;display:flex;align-items:center;justify-content:space-between;padding:10px 4%;font:clamp(13px,1.4vw,21px) Arial}
+.bar a{color:inherit;text-decoration:none;line-height:44px}
+.cover{position:relative;display:grid;place-items:center;height:64svh;color:#fff3e1}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.57)}
+h1,h2,.bar a:first-child{font:italic clamp(45px,10vw,180px)/1 'EB Garamond';margin:0;letter-spacing:-.04em}
+h1{position:relative;text-align:center}.bar a:first-child{font-size:30px}
+h2{font-size:clamp(44px,5vw,100px);margin:.35em 0}
+small{font:13px Arial;letter-spacing:.12em;text-transform:uppercase}
+.cover small{position:absolute;bottom:20px}
+.body{padding:7vw;display:grid;grid-template-columns:1fr 1fr;gap:9vw}
+a{color:#862e1c;text-underline-offset:.22em}
+form{font:16px/1.5 Arial;min-width:0}
+input,select,button{font:inherit;color:inherit;padding:12px;border:1px solid #b59170;background:transparent}
+label{display:block;margin:1em 0}
+input:not([type=checkbox]),select{display:block;width:100%;margin-top:6px}
+button{background:#792618;color:white;border:0;cursor:pointer;padding:14px 24px}
+@media(max-width:720px){.body{display:block}.cover{height:47svh}.bar{font-size:12px}.bar a:first-child{font-size:22px}form{margin:48px 0}}
+</style>

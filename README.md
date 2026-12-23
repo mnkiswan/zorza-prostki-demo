@@ -31,3 +31,13 @@ Stay estimates and the prefilled email link are in src/Stay.astro. Verify rates 
 The three homepage albums use nine frames each. Public images come from concept sheets. For private review only, archive IDs 100, 101, 104, 110, 132 and 133 come from the linked Google Hotels listing. IDs 151, 153, 154, 156 and 158 come from the linked Tripadvisor listing. Other archive IDs come from Zorza's website. These are references, with no public reuse license assumed. Keep the photographs and invitation outside Git.
 
 Run `node scroll-test.mjs http://127.0.0.1:4399/` against a served build to check forward and reverse scroll, captions and manual navigation at two viewport sizes. The optional tour lasts 179 seconds.
+
+## Visitor guide and owner handoff
+
+The primary site is Polish. The short travel guides at /plan/pl/, /plan/en/ and /plan/de/ summarize the visit in three languages. /przyjecia/ prepares an email draft. Both enquiries require the guest to send the message and Zorza to confirm. No live availability is implied.
+
+Run node scripts/editor.mjs to create the local Polish editor Zorza-editor.html from src/offer.json. It never sends data. Review the exported offer.json, replace src/offer.json, rebuild and test before deploying. Photos are illustrative. Confirm all named dishes, rates, amenities, allergens, room types and event capacity before launch. The official room overview and accommodation detail pages disagree about inventory. Check guestbook permissions before publishing any review excerpts or customer photos.
+
+Keep noindex on demos. Set the production social image origin in src/Meta.astro, verify structured data, clear photo rights and replace concept images before launch. Refresh opening hours in src/data.ts, src/Visit.astro, src/Meta.astro and the visitor guides together.
+
+Run node visitor-test.mjs with the base URL ending in a slash. Set AXE to a local axe.min.js path to include automated accessibility checks. The test simulates a request and does not send email.

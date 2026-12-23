@@ -1,45 +1,62 @@
+---
+import {rates} from './data'
+---
 <div id="pobyt">
  <small>Prostki · ul. 15-go Lipca 2</small>
  <h2>Zaplanuj pobyt</h2>
+ <p>Rezerwacje telefoniczne 9:00–21:00. Pokoje od 14:00, meldunek do 21:00 z dokumentem ze zdjęciem. Wyjazd do 12:00.</p>
  <form id="estimate">
   <label>Przyjazd<input required name="arrival" type="date"/></label>
   <label>Wyjazd<input required name="leave" type="date"/></label>
+  <label>Goście<input name="guests" type="number" inputmode="numeric" required min="1" max="5" value="2"/></label>
   <label>Nocleg<select name="place">
    <option value="0">Pokój · 1–3 lub 5 osób</option>
-   <option value="180">Domek nr 4 · 2 osoby</option>
-   <option value="180">Domek nr 1 lub 2 · 3 osoby</option>
-   <option value="240">Domek nr 3 · 4 osoby</option>
+   <option value={rates.small}>Domek nr 4 · 2 osoby</option>
+   <option value={rates.small}>Domek nr 1 lub 2 · 3 osoby</option>
+   <option value={rates.family}>Domek nr 3 · 4 osoby</option>
   </select></label>
  </form>
- <output form="estimate" aria-live="polite"></output>
+ <output id="estimate-result" form="estimate" aria-live="polite"></output>
  <p>Kwota orientacyjna za cały pobyt, bez śniadania. Cena pokoju zależy od liczby osób. Termin i cenę potwierdzi obsługa.</p>
  <a id="inquiry" href="mailto:zorza.prostki@gmail.com">Zapytaj o termin e-mailem</a>
  <a href="tel:+48501087523">Tel. 501 087 523</a>
+<p>Cisza nocna 22:00–7:00. Bez zwierząt i bez palenia. <a href="https://zorza-prostki.pl/noclegi/regulamin/">Regulamin pobytu</a></p>
 </div>
 <script>
+import content from './offer.json'
 for(const form of document.querySelectorAll<HTMLFormElement>('#estimate')){
 const from=form.querySelector<HTMLInputElement>('[name=arrival]')!
 const to=form.querySelector<HTMLInputElement>('[name=leave]')!
+const guests=form.querySelector<HTMLInputElement>('[name=guests]')!
 const place=form.querySelector('select')!
 const output=form.parentElement!.querySelector('output')!
 const email=form.parentElement!.querySelector<HTMLAnchorElement>('#inquiry')!
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date())
 from.min=from.value=today
 const day=86400000
+to.value=new Date(from.valueAsNumber+day).toISOString().slice(0,10)
 function update(){
  if(from.value&&from.validity.valid){
   to.min=new Date(from.valueAsNumber+day).toISOString().slice(0,10)
-  if(!to.value||to.value<to.min)to.value=to.min
+
  }
- email.hidden=!form.checkValidity()
- if(email.hidden){output.value='Sprawdź daty pobytu.';return}
+ const capacity=[5,2,3,4][place.selectedIndex]
+ guests.max=String(capacity)
+ const error=!from.validity.valid?'Podaj datę przyjazdu od dziś.':!to.validity.valid?'Wyjazd musi przypadać po dniu przyjazdu.':!guests.validity.valid?'Liczba gości dla tej opcji: 1–'+capacity+'. W sprawie większej grupy zadzwoń.':''
+ email.hidden=!!error
+ for(const field of [from,to,guests]){
+  field.setAttribute('aria-invalid',String(!field.validity.valid))
+  field.setAttribute('aria-describedby','estimate-result')
+ }
+ if(error){email.removeAttribute('href');output.value=error;return}
  const count=(to.valueAsNumber-from.valueAsNumber)/day
  const rate=Number(place.value)
- const price=rate?String(rate*count):(110*count)+'–'+(400*count)
+ const price=rate?String(rate*count):(content.rates.min*count)+'–'+(content.rates.max*count)
  output.value='Liczba nocy: '+count+' · '+price+' zł'
- const body='Dzień dobry,\n\nProszę o potwierdzenie dostępności i ceny pobytu od '+from.value+' do '+to.value+'.\n'+place.selectedOptions[0].text+'\nLiczba gości: …\n\nDziękuję!'
+ const body='Dzień dobry,\n\nProszę o potwierdzenie dostępności i ceny pobytu od '+from.value+' do '+to.value+'.\n'+place.selectedOptions[0].text+'\nLiczba gości: '+guests.value+'\n\nDziękuję!'
  email.href='mailto:zorza.prostki@gmail.com?subject='+encodeURIComponent('Zapytanie o nocleg · '+from.value)+'&body='+encodeURIComponent(body)
 }
+form.oninput=update
 form.onchange=update
 form.onsubmit=e=>e.preventDefault()
 update()
@@ -47,10 +64,10 @@ update()
 </script>
 <style>
 #pobyt{background:#f2dfbe;color:#4d2918;padding:6vw 8vw;scroll-margin-top:80px}
-form{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:3vw;margin:3vw 0}
+form{display:grid;grid-template-columns:1fr 1fr .65fr 1.7fr;gap:3vw;margin:3vw 0}
 label{font:13px Arial;letter-spacing:.1em;text-transform:uppercase;min-width:0}
 input,select{display:block;margin-top:.5em;min-height:50px;width:100%;min-width:0;background:transparent;border:none;border-bottom:1px solid;color:inherit;font:clamp(16px,1.6vw,24px) Georgia}
-output{font:italic clamp(28px,4vw,70px) 'EB Garamond'}
+input[aria-invalid=true]{outline:2px solid #902611}output{display:block;font:italic clamp(28px,4vw,70px) 'EB Garamond'}
 p{max-width:58ch;font-size:17px}
 a{display:inline-block;padding:12px 0;margin-right:2em}
 a[hidden]{display:none}

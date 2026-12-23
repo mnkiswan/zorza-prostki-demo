@@ -8,6 +8,8 @@ import '@fontsource/space-mono/latin-400.css'
 import '../site.css'
 import '../motion.css'
 import {preview,stops,tel,url} from '../data'
+import Meta from '../Meta.astro'
+import Guestbook from '../Guestbook.astro'
 import Arrival from '../Arrival.astro'
 import Visit from '../Visit.astro'
 import Triptych from '../Triptych.astro'
@@ -15,7 +17,7 @@ import Day from '../Day.astro'
 import Shot from '../Shot.astro'
 const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M1380 355 Q1384 398 1330 482']
 ---
-<html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>Zorza — Piekarnia, restauracja i noclegi w Prostkach</title>{stops.map(([n])=><link rel="prefetch" as="document" href={url(n)}/> )}</head>
+<html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>Zorza — Piekarnia, restauracja i noclegi w Prostkach</title>{stops.map(([n])=><link rel="prefetch" as="document" href={url(n)}/> )}<Meta business title="Zorza · Prostki" description="Piekarnia od 1990 roku, restauracja, przyjęcia i noclegi w Prostkach. Sprawdź godziny i zaplanuj dojazd."/></head>
 <body><button id="tour" hidden>▶︎ Odtwórz pokaz</button><main>
 <div class="rail" role="navigation" aria-label="Główna"><a href="#stol" class="mark" aria-label="Zorza, początek strony">Z</a>{stops.map(([name])=><a class="label" href={url(name)}>{name}</a>)}<a href="#kontakt">Kontakt</a></div>
 <div id="stol">
@@ -24,8 +26,9 @@ const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M
 <div class="brand">Zorza</div>
 <h1 aria-label="Zorza — piekarnia, restauracja i noclegi w Prostkach"><a href="#dojazd">Prostki · Mazury<br/>Mapa i dojazd</a></h1>
 <div class="doors">
-{stops.map(([name,hours])=><a class="dest" href={url(name)}><em>{name} <b class="arrow" aria-hidden="true"></b></em>{hours.split(' ').pop()}</a>)}
+{stops.map(([name,hours],i)=><a class="dest" href={url(name)}><em>{name} <b class="arrow" aria-hidden="true"></b></em>{i===2?'Od 14:00':hours.split(' ').pop()}</a>)}
 </div>
+<div class="shortcuts"><a href="/plan/pl/">Plan wizyty</a><a href="/przyjecia/">Przyjęcia</a><a href="/plan/en/" lang="en">EN</a><a href="/plan/de/" lang="de">DE</a></div>
 <a class="explore" href="#album">Jeden dzień w Zorzy ↓</a>
 </div></div>
 <div id="album"><div class="film">
@@ -48,6 +51,7 @@ const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M
 <svg aria-hidden="true" viewBox="0 0 910 1728" preserveAspectRatio="none"><path d={['M214 554 Q229 672 110 773','M478 675 Q510 702 490 810','M600 1495 Q540 1540 362 1518'][i]}/></svg></a>)}</nav>
 <a class="explore" href="#stol">Wróć na górę</a>
 </header>
+<Guestbook/>
 <Arrival/>
 <div class="notice">Prostki · Mazury <span>{preview?'Piekarnia i stół · wizualizacje AI':'Fotografie koncepcyjne AI'}</span></div>
 </main>

@@ -1,0 +1,39 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zorza · Edytor oferty</title>
+<style>
+body{max-width:740px;margin:4vw auto;padding:24px;background:#f8eedc;color:#482117;font:18px/1.5 Georgia}
+h1,h2{font-weight:400;font-style:italic}h2{margin-top:2em}
+label{display:block;margin:1em 0;font:16px Arial}
+input,textarea,button{box-sizing:border-box;width:100%;padding:13px;border:1px solid #bb9473;background:#fffbf2;font:17px Georgia;color:inherit}
+button{background:#762918;color:white;cursor:pointer}
+</style>
+<h1>Zorza · Edytor oferty</h1>
+<p>Edytujesz kopię lokalną. Pobierz plik i przekaż go osobie publikującej stronę. Zmiany pojawią się po aktualizacji pliku src/offer.json i ponownym wdrożeniu.</p>
+<form><div></div><button>Pobierz offer.json</button></form>
+<script>
+const data=/*OFFER*/
+const form=document.querySelector('form'),box=document.querySelector('div')
+function append(tag,text,parent=box){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+function field(name,obj,key,kind){
+ const label=append('label',name)
+ const el=append(kind==='long'?'textarea':'input','',label)
+ el.required=true
+ if(kind==='number'){el.type='number';el.min=1;el.step=1}
+ if(kind==='long')el.rows=3
+ el.value=obj[key]
+ el.oninput=()=>{obj[key]=kind==='number'?el.valueAsNumber:el.value.trim();el.setCustomValidity(el.value.trim()?'':'Uzupełnij pole.')}
+}
+append('h2','Noclegi · zł za dobę')
+for(const [key,label] of Object.entries({min:'Pokój od',max:'Pokój do',small:'Domek dla 2–3 osób',family:'Domek dla 4 osób'}))field(label,data.rates,key,'number')
+for(const [key,label] of [['bakery','Piekarnia'],['kitchen','Restauracja']]){
+ append('h2',label)
+ data[key].forEach((row,i)=>{field((i+1)+'. Nazwa',row,0);field('Opis, potwierdzona cena i alergeny',row,1,'long')})
+}
+form.onsubmit=e=>{
+ e.preventDefault()
+ if(data.rates.min>data.rates.max||data.rates.small>data.rates.family)return alert('Sprawdź zakres cen.')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}))
+ a.download='offer.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)
+}
+</script></html>

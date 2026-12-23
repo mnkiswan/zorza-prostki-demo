@@ -1,0 +1,49 @@
+---
+import '@fontsource/eb-garamond/latin-400-italic.css'
+import '@fontsource/eb-garamond/latin-ext-400-italic.css'
+import Meta from '../../Meta.astro'
+import {rates,stops,tel,reviewLinks} from '../../data'
+export function getStaticPaths(){return ['pl','en','de'].map(lang=>({params:{lang}}))}
+const {lang}=Astro.params
+const text={
+pl:['Plan wizyty','Piekarnia','Restauracja','Noclegi','Codziennie od 6:00. Pieczywo na zakwasie, bułki i słodkie wypieki.','Kuchnia regionalna, śniadania, dania na wynos. Zadzwoń w sprawie cen i alergenów.','Rezerwacje 9:00–21:00. Pokoje od 14:00, meldunek do 21:00, wyjazd do 12:00. Bez zwierząt.','Pokój 110–400 zł, domek 180–240 zł za noc. Bez śniadania. Potwierdź cenę i dostępność telefonicznie.','Wyznacz trasę','Więcej','Po drodze','Z Prostek nad jezioro w Boguszach jest około 3 km. Na wycieczkę z rodziną polecamy też kolejkę wąskotorową w Ełku i Muzeum Mleka w Grajewie.','Jezioro w Boguszach','Kolejka wąskotorowa','Muzeum Mleka','Przyjęcia do 170 osób','Opinie gości','Zapytaj o nocleg','Godziny w święta oraz parking potwierdź telefonicznie.','Rezerwacje'],
+en:['Plan your visit','Bakery','Restaurant','Rooms & cottages','Open daily from 6 am for sourdough bread, rolls and pastries.','Regional Polish cooking, breakfast and takeaway. Call for prices and allergens.','Reservations 09:00–21:00. Rooms from 14:00, check in by 21:00, check out by noon. No pets.','Rooms 110–400 PLN, cottages 180–240 PLN per night. Breakfast excluded. Call to confirm prices and availability.','Directions','Explore in Polish','Nearby','The lake at Bogusze is about 3 km from Prostki. For a family outing, try the narrow-gauge railway in Ełk or the Milk Museum in Grajewo.','Bogusze lake','Narrow-gauge railway','Milk Museum','Events for up to 170 guests (PL)','Guest reviews','Email the guesthouse','Call to confirm holiday hours and parking.','Reservations'],
+de:['Besuch planen','Bäckerei','Restaurant','Zimmer & Ferienhäuser','Täglich ab 6 Uhr geöffnet. Sauerteigbrot, Brötchen und süßes Gebäck.','Regionale polnische Küche, Frühstück und Speisen zum Mitnehmen. Preise und Allergene bitte telefonisch erfragen.','Reservierung 9–21 Uhr. Zimmer ab 14 Uhr, Anreise bis 21 Uhr, Abreise bis 12 Uhr. Keine Haustiere.','Zimmer 110–400 PLN, Ferienhäuser 180–240 PLN pro Nacht ohne Frühstück. Preis und Verfügbarkeit bitte telefonisch bestätigen.','Route planen','Mehr auf Polnisch','In der Nähe','Der See in Bogusze ist etwa 3 km von Prostki entfernt. Für Familien empfehlen wir die Schmalspurbahn in Ełk oder das Milchmuseum in Grajewo.','See in Bogusze','Schmalspurbahn','Milchmuseum','Feiern mit bis zu 170 Gästen (PL)','Gästebewertungen','Unterkunft per E-Mail anfragen','Feiertagszeiten und Parkmöglichkeiten bitte telefonisch bestätigen.','Reservierung']
+}
+const t=text[lang as keyof typeof text]
+const points=['Bogusze plaża jezioro Toczyłowo','Ełcka Kolej Wąskotorowa','Centrum Tradycji Mleczarstwa Muzeum Mleka Grajewo']
+---
+<html lang={lang}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex"/><title>{t[0]} · Zorza</title><Meta title={t[0]+' · Zorza'} description={t.slice(1,4).join(' · ')+' · Prostki, Mazury'}/></head>
+<body>
+<div class="top"><a href="/" translate="no">Zorza</a><div>{['pl','en','de'].map(l=><a lang={l} href={'/plan/'+l+'/'} aria-current={l===lang?'page':undefined}>{l.toUpperCase()}</a>)}</div></div>
+<main><h1>{t[0]}</h1><small>19-335 Prostki · Mazury</small>
+{stops.map(([name,hours,phone,address],i)=><section>
+<h2>{t[i+1]}</h2><div>
+<strong>{i===2?t[19]+' ':''}{hours.split(' ').pop()}　·　{address}</strong>
+<p>{t[4+i]} {i===2&&t[7].replace('110–400',rates.min+'–'+rates.max).replace('180–240',rates.small+'–'+rates.family)}</p>
+<a href={tel(phone)}>+48 {phone}</a>
+<a href={'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(address+', 19-335 Prostki, PL')}>{t[8]}</a>
+<a href={'/'+name.toLowerCase()+'/'}>{t[9]}</a>
+{i===2&&<a href="mailto:zorza.prostki@gmail.com">{t[17]}</a>}
+</div></section>)}
+<p>{t[18]}</p>
+<a class="event" href="/przyjecia/">{t[15]}</a>
+<section><h2>{t[10]}</h2><div><p>{t[11]}</p>
+{points.map((point,i)=><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(point)}>{t[12+i]}</a>)}</div></section>
+<section><h2>{t[16]}</h2><div><a href={reviewLinks[0]}>Tripadvisor</a><a href={reviewLinks[1]}>Google</a></div></section>
+<img src="/mazury.webp" alt="" width="270" height="180"/>
+</main></body></html>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf0df;color:#3d1f14;font:18px/1.48 Georgia}
+.top{display:flex;align-items:center;justify-content:space-between;background:#27180f;padding:0 5%;color:#fff1dc}
+a{display:inline-flex;align-items:center;color:#882d15;margin-right:1.3em;min-height:44px;text-decoration:none;font:16px Arial}
+.top a{color:inherit}.top>a{font:italic 36px 'EB Garamond'}a:hover,[aria-current]{color:#c27540}
+main{width:min(90%,1100px);margin:4vw auto}small{font:14px Arial;letter-spacing:.13em}
+h1,h2{font:italic clamp(52px,8vw,125px)/1 'EB Garamond';margin:0}
+h2{font-size:clamp(34px,4.4vw,72px)}
+section{display:grid;grid-template-columns:36% 1fr;gap:4%;padding:2em 0 .75em;border-top:1px solid #c7a78a;margin-top:1.4em}
+p{margin:.5em 0}strong{font:600 16px Arial}
+.event{padding:.5em 1.4em;background:#78291c;color:white;margin:1em 0}
+img{display:block;margin:auto;mix-blend-mode:multiply}
+@media(max-width:730px){section{display:block;padding-top:1.3em}h2{margin-bottom:.4em}main{margin:36px auto}a{margin-right:1em}img{max-width:100%;height:auto}}
+</style>

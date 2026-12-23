@@ -208,3 +208,10 @@ footer#kontakt{background:#251811;color:#fff1d9;padding:5vw 7vw 2em}
 #kontakt small{letter-spacing:.04em;text-transform:none;font-size:15px}
 .signature{background:#251811;color:#efbd83;font-size:19vw;padding-bottom:.2em}
 @media(max-width:900px){#kontakt div{display:flex;flex-direction:column;align-items:start}}
+#stol .shortcuts{top:calc(var(--nav) + 16px);display:flex;left:50%;transform:translateX(-50%);background:#170f09dc;white-space:nowrap;font:16px Arial}
+.shortcuts a{display:grid;place-items:center;min-height:44px;padding:0 .85em}
+.shortcuts a:hover{color:#ffd28c}
+@media(max-width:920px){#stol .shortcuts{top:calc(var(--nav) + 90px);font-size:14px}}
+@media(max-width:700px){#stol .shortcuts{top:calc(var(--nav) + 72px)}.shortcuts a{padding:0 .65em}}
+@media(max-height:645px){#stol .shortcuts{top:auto;bottom:1%}#stol .explore{display:none}}
+@media(max-height:500px){#stol .doors{bottom:15%}}

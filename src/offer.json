@@ -1,0 +1,57 @@
+{
+  "rates": {
+    "min": 110,
+    "max": 400,
+    "small": 180,
+    "family": 240
+  },
+  "bakery": [
+    [
+      "Chleb na zakwasie",
+      "W rodzinnej piekarni od 1990 roku. Zapytaj o godzinę najbliższego wypieku.",
+      2
+    ],
+    [
+      "Bułki",
+      "Sklep otwieramy o szóstej. Przy większym zamówieniu zadzwoń wcześniej.",
+      4
+    ],
+    [
+      "Rogaliki",
+      "Na drugie śniadanie lub w drogę. Zapytaj, jakie dziś mamy nadzienia.",
+      5
+    ],
+    [
+      "Wyroby cukiernicze",
+      "Wybór słodkich wypieków zmienia się. Zapytaj o wypieki na rodzinne spotkanie.",
+      3
+    ]
+  ],
+  "kitchen": [
+    [
+      "Śniadanie",
+      "Zestawy śniadaniowe od otwarcia restauracji o 10:00.",
+      6
+    ],
+    [
+      "Kurki w śmietanie",
+      "Na przystawkę, z grzankami ziołowymi. W sezonie na grzyby.",
+      7
+    ],
+    [
+      "Krem z cukinii",
+      "Delikatna zupa z sezonowej karty.",
+      13
+    ],
+    [
+      "Pstrąg w migdałach",
+      "Z prażonymi migdałami i kurkami w sezonie.",
+      8
+    ],
+    [
+      "Maliny z lodami",
+      "Gorące maliny z lodami waniliowymi na zakończenie obiadu.",
+      14
+    ]
+  ]
+}

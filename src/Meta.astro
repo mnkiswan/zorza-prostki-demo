@@ -1,0 +1,13 @@
+---
+import {stops} from './data'
+const {title,description,image='/dusk.webp',business=false}=Astro.props
+const records=stops.map(([name,,phone,address],i)=>({
+ '@type':['Bakery','Restaurant','LodgingBusiness'][i],name:'Zorza · '+name,telephone:'+48 '+phone,
+ address:{'@type':'PostalAddress',streetAddress:address,addressLocality:'Prostki',postalCode:'19-335',addressCountry:'PL'},
+ ...(i===2?{checkinTime:'14:00',checkoutTime:'12:00',petsAllowed:false}:{openingHours:['Mo-Su 06:00-21:00','Mo-Su 10:00-20:00'][i]})
+}))
+---
+<meta name="description" content={description}/>
+<meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/>
+<meta property="og:image" content={'https://zorza-prostki-demo.pages.dev'+image}/><meta name="twitter:card" content="summary_large_image"/>
+{business&&<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':records})}/>}

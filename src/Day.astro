@@ -13,7 +13,7 @@ const sources=['','https://www.tripadvisor.com/Restaurant_Review-g12119430-d1081
 const pages=[
  ['06:00','Pierwsza kromka','Od 1990 roku w rodzinnej piekarni w Prostkach chleb wyrasta na naturalnym zakwasie. Sklep otwieramy o szóstej.','Poznaj wypieki'],
  ['13:00','Sezon na kurki','Na grzance ze śmietaną albo obok pstrąga w prażonych migdałach. Zadzwoń i zapytaj, co dziś podajemy.','Zobacz dania'],
- ['20:00','Jeszcze jedna noc','Zostań w jednym z 20 pokoi lub 4 domków. Rano po bułki do piekarni, a potem nad jezioro w Boguszach, 3 km od Prostek.','Sprawdź koszt pobytu']
+ ['20:00','Jeszcze jedna noc','Zostań w pokoju lub domku. Rano po bułki do piekarni, a potem nad jezioro w Boguszach, 3 km od Prostek.','Sprawdź koszt pobytu']
 ]
 ---
 {stops.map(([name,hours,num],i)=><section class="chapter" id={'album-'+name.toLowerCase()} aria-label={name}>
@@ -24,6 +24,7 @@ const pages=[
  {photo?<img class="original" loading="lazy" data-photo={photo} alt={label}/>:j<5?<Shot i={i} j={j}/>:<div class="detail"><img src={'/story'+i+'.webp'} loading="lazy" alt={label} style={'left:-'+(j-5)%2*100+'%;top:-'+Math.floor((j-5)/2)*100+'%'}/></div>}
 </div>)}
 </div>
+<div class="meter" aria-hidden="true"></div>
 <div class="legend">
 <button aria-label="Poprzednie zdjęcie">Wstecz</button>
 <span aria-live="polite">1 / 9 · {albums[i][0].label}</span>
@@ -35,7 +36,7 @@ const pages=[
 <h2>{pages[i][1]}</h2>
 <p>{pages[i][2]}</p>
 <a class="action" href={url(name)+(i===2?'#pobyt':'')}>{pages[i][3]}</a>
-<div class="hours">{hours}<br/><a href={tel(num)}>Zadzwoń · {num}</a></div>
+<div class="hours">{hours}{i===2&&" · Pokój od 14:00"}<br/><a href={tel(num)}>Zadzwoń · {num}</a></div>
 {i>0&&<a class="source" href={sources[i]}>{i===1?'Zdjęcia na Tripadvisor':'Zdjęcia w Google'}</a>}
 </div></div></section>)}
 <style>
@@ -78,7 +79,7 @@ section.chapter{display:block;padding:0;scroll-margin-top:var(--nav)}
 :global(.playing) .chapter{background:#fff1d8}
 :global(.playing) .chapter:nth-of-type(2){background:#78291c}
 :global(.playing) .chapter:nth-of-type(3){background:#382319}
-:global(.playing) .chapter .spread{position:sticky;top:0;overflow:clip}
+:global(.playing) .chapter .spread{position:sticky;top:min(0px,calc(100svh - var(--spread,100svh)));overflow:clip}
 :global(.playing) .frame{overflow:hidden;transition:none;box-shadow:0 7px 18px #190b0429}
 :global(.playing) .day-photo{overflow:visible;margin:0 6%;height:min(63svh,40vw)}
 .legend{position:relative;z-index:1;margin-top:4svh}
@@ -93,4 +94,6 @@ section.chapter{display:block;padding:0;scroll-margin-top:var(--nav)}
 @media(max-height:680px) and (min-width:801px){
  .day-copy h2{font-size:9svh}.day-copy p{font-size:18px}
 }
+.meter{margin-top:3svh;height:2px;background:currentColor;opacity:.65;transform-origin:left;transform:scaleX(var(--position,.1111))}
+.folio .legend{margin-top:0}
 </style>
