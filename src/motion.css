@@ -93,3 +93,7 @@ body:not(.playing) .dough{display:none}
 .scene .print:nth-of-type(4) figcaption{font-size:1.3em}
 .scene small,.print figcaption{text-shadow:0 1px 3px #38120588}
 @media(max-aspect-ratio:1/1){.chapter:has(+header) .print:nth-of-type(2){left:36%}.intro .snap:first-child{aspect-ratio:1;grid-template-columns:100%}}
+#tour{position:fixed;top:calc(var(--nav) + 14px);right:3%;z-index:15;border:0;background:#111;color:#fff;padding:11px 15px;cursor:pointer;font:12px 'Space Mono',monospace;text-transform:uppercase}
+#tour:hover,#tour:focus-visible{background:#ae1509}
+#tour.running{top:auto;bottom:12px;right:12px}
+@media(max-width:540px){#tour{top:calc(var(--nav) + 6px);font-size:10px;padding:8px}}
