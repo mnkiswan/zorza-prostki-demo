@@ -184,3 +184,5 @@ body:not(.playing) .scene>*:not(.backdrop){position:relative;inset:auto}
 .playing .chapter .scene .print figcaption,.chapter .scene small,.chapter .scene .print figcaption{color:white;text-shadow:0 1px 5px #000}
 .field,.backdrop{grid-template-columns:100%}
 .doors .arrow{width:.47em;height:.47em;margin:0;vertical-align:.1em}
+.film .field .shot,.scene .backdrop .shot{width:max(100vw,100svh)}
+.chapter[data-chapter] .scene small{color:white}
