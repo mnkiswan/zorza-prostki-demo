@@ -15,7 +15,7 @@ const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M
 <body><main>
 <header id="stol">
 <picture><source media="(max-aspect-ratio: 1/1)" srcset="/pion.webp"/><img fetchpriority="high" src="/stol.webp" alt="Chleb, pstrąg z kurkami i klucz do pokoju na wspólnym stole"/></picture>
-<div class="top"><span>Prostki • Mazury</span><a href="#kontakt">Kontakt <b aria-hidden="true">↗</b></a></div>
+<div class="top"><span>Prostki • Mazury</span><a href="#kontakt">Kontakt <b aria-hidden="true" style="display:inline-block;width:.75em;height:.75em;background:currentColor;clip-path:polygon(0 90%,78% 12%,30% 12%,30% 0,100% 0,100% 70%,88% 70%,88% 22%,10% 100%)"></b></a></div>
 <h1>Zorza</h1>
 <nav aria-label="Przy wspólnym stole">{stops.map(([name],i)=><a href={'#'+name.toLowerCase()}><span>{name}</span>
 <svg aria-hidden="true" viewBox="0 0 1585 992" preserveAspectRatio="none"><path d={routes[i]}/></svg>
@@ -25,10 +25,10 @@ const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M
 <div class="photo"><img src="/day.webp" loading="lazy" alt={alt} style={'object-position:'+i*50+'% center'}/></div>
 <article><small>{hours}</small><h2>{name}</h2><p>{copy}</p>
 <details><summary>{['Nasze wypieki','Z sezonowej karty','Cennik noclegów'][i]}</summary>{offer.split('|').map(s=><div>{s}</div>)}</details>
-<a href={tel(num)}>{action} <b aria-hidden="true">↗</b></a>　<a href="#kontakt">Dojazd ↓</a></article>
+<a href={tel(num)}>{action} <b aria-hidden="true" style="display:inline-block;width:.75em;height:.75em;background:currentColor;clip-path:polygon(0 90%,78% 12%,30% 12%,30% 0,100% 0,100% 70%,88% 70%,88% 22%,10% 100%)"></b></a>　<a href="#kontakt">Dojazd ↓</a></article>
 </section>)}
 </main>
-<footer id="kontakt"><h2>Kontakt</h2>{stops.map(([name,hours,num,address])=><div><em>{name}</em><a href={tel(num)}>{num}</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address}, Prostki <b aria-hidden="true">↗</b></a><small>{hours}</small></div>)}
+<footer id="kontakt"><h2>Kontakt</h2>{stops.map(([name,hours,num,address])=><div><em>{name}</em><a href={tel(num)}>{num}</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address}, Prostki <b aria-hidden="true" style="display:inline-block;width:.75em;height:.75em;background:currentColor;clip-path:polygon(0 90%,78% 12%,30% 12%,30% 0,100% 0,100% 70%,88% 70%,88% 22%,10% 100%)"></b></a><small>{hours}</small></div>)}
 <p><a href="mailto:zorza.prostki@gmail.com">zorza.prostki@gmail.com</a></p>
 <small>Projekt demonstracyjny · Wszystkie zdjęcia są wizualizacjami AI.</small></footer>
 <a id="back" href="#stol" hidden>↑ Zorza</a>
