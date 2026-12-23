@@ -3,12 +3,8 @@ import '@fontsource/bodoni-moda/latin-400-italic.css'
 import '@fontsource/eb-garamond/latin-400-italic.css'
 import '@fontsource/eb-garamond/latin-ext-400-italic.css'
 import '../site.css'
-const stops=[
- ['Piekarnia','Sklep codziennie 6:00–21:00','87 611 21 17','Ełcka 1','Od 1990 roku w naszej rodzinnej piekarni wyrasta chleb na naturalnym zakwasie. Po ciepłe bułki i rogaliki można wpaść już o szóstej rano.','Zadzwoń do piekarni','Chleb na zakwasie|Bułki i rogaliki|Wyroby cukiernicze','Dłonie piekarza formujące bochenek'],
- ['Restauracja','Codziennie 10:00–20:00','514 507 514','Ełcka 1','Gdy w lesie pojawiają się kurki, podajemy je w śmietanie z ziołowymi grzankami albo do pstrąga w prażonych migdałach. Przy telefonie chętnie opowiemy, co dziś w kuchni.','Zamów na wynos','Zestawy śniadaniowe|Krem z cukinii|Pstrąg w migdałach|Gorące maliny z lodami','Kurki na grzance z koperkiem'],
- ['Noclegi','Rezerwacje i meldunek 9:00–21:00','501 087 523','15-go Lipca 2','Na noc można zostać w jednym z 20 pokoi lub wybrać jeden z czterech domków. A rano po drodze do piekarni zajrzeć do restauracji na śniadanie.','Zarezerwuj telefonicznie','Pokój dla 1–3 lub 5 osób · 110–400 zł|Domek dla 2 lub 3 osób · 180 zł|Domek dla 4 osób · 240 zł|Za dobę, bez śniadania. Potwierdź cenę przy rezerwacji.','Poranne światło na poduszce']
-]
-const tel=(n:string)=>'tel:+48'+n.replaceAll(' ','')
+import {stops,tel,titles,url} from '../data'
+import Shot from '../Shot.astro'
 const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M1380 355 Q1384 398 1330 482']
 ---
 <html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>Zorza — Piekarnia, restauracja i noclegi w Prostkach</title></head>
@@ -17,16 +13,22 @@ const routes=['M220 354 Q225 401 167 468','M773 354 C748 386 800 414 742 475','M
 <picture><source media="(max-aspect-ratio: 1/1)" srcset="/pion.webp"/><img fetchpriority="high" src="/stol.webp" alt="Chleb, pstrąg z kurkami i klucz do pokoju na wspólnym stole"/></picture>
 <div class="top"><span>Prostki • Mazury</span><a href="#kontakt">Kontakt <b aria-hidden="true" style="display:inline-block;width:.75em;height:.75em;background:currentColor;clip-path:polygon(0 90%,78% 12%,30% 12%,30% 0,100% 0,100% 70%,88% 70%,88% 22%,10% 100%)"></b></a></div>
 <h1>Zorza</h1>
-<nav aria-label="Przy wspólnym stole">{stops.map(([name],i)=><a href={'#'+name.toLowerCase()}><span>{name}</span>
+<nav aria-label="Przy wspólnym stole">{stops.map(([name],i)=><a href={url(name)}><span>{name}</span>
 <svg aria-hidden="true" viewBox="0 0 1585 992" preserveAspectRatio="none"><path d={routes[i]}/></svg>
 <svg aria-hidden="true" viewBox="0 0 910 1728" preserveAspectRatio="none"><path d={['M214 554 Q229 672 110 773','M478 675 Q510 702 490 810','M600 1495 Q540 1540 362 1518'][i]}/></svg></a>)}</nav>
+<a class="explore" href="#album">Odkryj Zorzę ↓</a>
 </header>
-{stops.map(([name,hours,num,address,copy,action,offer,alt],i)=><section id={name.toLowerCase()}>
-<div class="photo"><img src="/day.webp" loading="lazy" alt={alt} style={'object-position:'+i*50+'% center'}/></div>
-<article><small>{hours}</small><h2>{name}</h2><p>{copy}</p>
-<details><summary>{['Nasze wypieki','Z sezonowej karty','Cennik noclegów'][i]}</summary>{offer.split('|').map(s=><div>{s}</div>)}</details>
-<a href={tel(num)}>{action} <b aria-hidden="true" style="display:inline-block;width:.75em;height:.75em;background:currentColor;clip-path:polygon(0 90%,78% 12%,30% 12%,30% 0,100% 0,100% 70%,88% 70%,88% 22%,10% 100%)"></b></a>　<a href="#kontakt">Dojazd ↓</a></article>
-</section>)}
+<div class="notice">Prostki · Mazury <span>Fotografie koncepcyjne AI</span></div>
+<div id="album">
+{stops.map(([name,hours],i)=><div class="strip">
+<a href={url(name)} class="label">{name} <b>→</b></a>
+{titles[i].map((title,j)=><>
+{j===[2,1,3][i]&&<a class="note" href={url(name)}><small>{['Od 1990 roku','Z naszej kuchni','W Prostkach'][i]}</small><em>{['Chleb na naturalnym zakwasie','Pstrąg, kurki i prażone migdały','Na jedną noc lub na całe lato'][i]}</em></a>}
+<a class="frame" href={url(name)}><Shot i={i} j={j}/><span>{title}</span></a>
+</>)}
+<a class="end" href={url(name)}>{['Nasze wypieki','Zobacz dania','Pokoje i ceny'][i]} →<small>{hours}</small></a>
+</div>)}
+</div>
 </main>
 <footer id="kontakt"><h2>Kontakt</h2>{stops.map(([name,hours,num,address])=><div><em>{name}</em><a href={tel(num)}>{num}</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address}, Prostki <b aria-hidden="true" style="display:inline-block;width:.75em;height:.75em;background:currentColor;clip-path:polygon(0 90%,78% 12%,30% 12%,30% 0,100% 0,100% 70%,88% 70%,88% 22%,10% 100%)"></b></a><small>{hours}</small></div>)}
 <p><a href="mailto:zorza.prostki@gmail.com">zorza.prostki@gmail.com</a></p>

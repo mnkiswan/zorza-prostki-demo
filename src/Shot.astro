@@ -1,0 +1,10 @@
+---
+import {titles} from './data'
+const {i,j}=Astro.props
+const k=j>1?j-1:j
+---
+<div class="shot"><img alt={titles[i][j]} loading="lazy" src={j===1?'/day.webp':'/s'+i+'.webp'} style={j===1?'width:300%;left:-'+100*i+'%':'left:-'+100*(k%2)+'%;top:-'+100*Math.floor(k/2)+'%'}/></div>
+<style>
+.shot{width:100%;aspect-ratio:1;position:relative;overflow:hidden;transform:scale(1.015)}
+img{position:absolute;top:0;width:200%;height:auto;display:block}
+</style>
