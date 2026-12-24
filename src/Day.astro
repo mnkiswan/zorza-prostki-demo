@@ -95,4 +95,19 @@ section.chapter{display:block;padding:0;scroll-margin-top:var(--nav)}
 }
 .meter{margin-top:3svh;height:2px;background:currentColor;opacity:.65;transform-origin:left;transform:scaleX(var(--position,.1111))}
 .folio .legend{margin-top:1svh;flex-direction:column;padding:0}.legend button{min-width:0;height:32px}
+@media (orientation:landscape) and (max-height:600px) and (min-width:540px){
+ section.chapter .spread,section.chapter:nth-of-type(2) .spread{
+  display:grid;align-items:center;grid-template-columns:44% 52%;gap:4%;padding:3svh 4vw
+ }
+ section.chapter:nth-of-type(2) .folio{order:0}
+ .day-copy{padding:0;position:relative;z-index:2}
+ .day-copy h2{font-size:clamp(30px,5.5vw,46px);margin:.22em 0}
+ .day-copy p{font-size:clamp(15px,2.2vw,18px);line-height:1.26;margin:.55em 0}
+ .day-copy .action{font-size:21px;padding:.32em .6em}
+ .time,.hours,.legend,.source{font-size:14px;line-height:1.3}
+ .source,.hours{margin-top:.4em}
+ :global(.playing) .day-photo,.day-photo{height:55svh}
+ .folio .legend{margin-top:2svh}
+ .legend button{height:26px}
+}
 </style>

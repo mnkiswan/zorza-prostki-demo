@@ -113,7 +113,10 @@ function itinerary(){
  const points=[[0,0],[5,0],[11,film.offsetTop+film.offsetHeight-film.firstElementChild!.clientHeight],[15,film.offsetTop+film.offsetHeight-film.firstElementChild!.clientHeight]]
  chapters.forEach((el,i)=>{
   for(let j=0;j<9;j++){
-   const y=el.offsetTop+albums[i].travel()*j/8
+   const travel=albums[i].travel()
+   // On short screens allow the spread to reach its sticky position before holding.
+   const inset=Math.max(0,el.offsetHeight-travel-innerHeight)
+   const y=el.offsetTop+Math.max(inset,travel*j/8)
    const time=17+i*41+j*4.5
    points.push([time,y],[time+3.1,y])
   }
@@ -125,6 +128,12 @@ function itinerary(){
  points.push([176,end],[duration,end])
  return points
 }
+// Late font and image loads can move several stops after playback starts.
+let layoutVersion=0
+const layoutObserver=new ResizeObserver(()=>layoutVersion++)
+layoutObserver.observe(document.body)
+chapters.forEach(el=>layoutObserver.observe(el))
+window.addEventListener('resize',()=>layoutVersion++)
 function play(){
  if(!active){
   active=true
@@ -133,17 +142,23 @@ function play(){
   tour.classList.add('running')
   tour.hidden=false
  }
- tour.textContent='Ⅱ Pauza'
- const points=itinerary()
+ tour.textContent='Pauza'
+ let version=layoutVersion
+ let points=itinerary()
  const start=performance.now()-elapsed
  function tick(now:number){
+  if(version!==layoutVersion){
+   points=itinerary()
+   version=layoutVersion
+  }
   elapsed=now-start
   const sec=Math.min(elapsed/1000,duration)
   const k=Math.max(1,points.findIndex(([t])=>t>=sec))
   const [a,from]=points[k-1], [b,to]=points[k]
   const u=(sec-a)/(b-a)
   tour.style.setProperty('--progress',String(sec/duration))
-  scrollTo({top:from+(to-from)*u*u*(3-2*u),behavior:'instant'})
+  const top=sec>=176?document.documentElement.scrollHeight-innerHeight:from+(to-from)*u*u*(3-2*u)
+  scrollTo({top,behavior:'instant'})
   if(sec>=duration){stop();return}
   frame=requestAnimationFrame(tick)
  }
