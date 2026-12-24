@@ -1,0 +1,36 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex"/><meta name="referrer" content="no-referrer"/><title>Zorza · Skrzynka testowa</title></head>
+<body><main><small>ZORZA　 /　 PROSTKI</small><h1>Skrzynka testowa</h1><p>Zapytania demonstracyjne wygasają po 24 godzinach. Zapis może pojawić się po minucie. Oznaczenie wpisu jako przeczytanego nie potwierdza rezerwacji.</p><button id="refresh">Odśwież</button><p role="status"></p><div id="entries"></div></main>
+<script>
+const token=new URLSearchParams(location.hash.slice(1)).get('staff')||sessionStorage.getItem('staff')
+if(location.hash)history.replaceState(null,'',location.pathname)
+const entries=document.querySelector('#entries')!
+const status=document.querySelector('[role=status]')!
+async function api(id?:string){
+ const res=await fetch('/api/demo',{method:id?'POST':'GET',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:id?JSON.stringify({id,action:'review'}):undefined})
+ if(!res.ok)throw Error()
+ return res.json()
+}
+async function refresh(){
+ try{
+  const rows=await api()
+  sessionStorage.setItem('staff',token!)
+  entries.replaceChildren()
+  status.textContent=rows.length?'Liczba wpisów: '+rows.length:'Na razie brak zapytań.'
+  for(const row of rows){
+   const item=document.createElement('article')
+   const label=document.createElement('h2')
+   label.textContent=row.label+' · '+row.id.slice(0,8).toUpperCase()
+   const info=document.createElement('p')
+   info.textContent=row.date+(row.leave?' – '+row.leave:'')+(row.time?' · '+row.time:'')+' · Goście: '+row.guests+(row.rooms?' · z noclegiem':'')
+   const action=document.createElement('button')
+   action.textContent=row.reviewed?'Przeczytano':'Oznacz jako przeczytane'
+   action.disabled=row.reviewed
+   action.onclick=async()=>{action.disabled=true;try{await api(row.id);action.textContent='Przeczytano'}catch{action.disabled=false;status.textContent='Spróbuj ponownie za chwilę.'}}
+   item.append(label,info,action);entries.append(item)
+  }
+ }catch{status.textContent='Sprawdź połączenie i prywatny link do skrzynki.'}
+}
+document.querySelector('#refresh')!.addEventListener('click',refresh)
+refresh()
+</script>
+<style>body{background:#fff1d8;color:#472319;font:18px/1.55 Georgia;margin:0}main{max-width:860px;margin:7vh auto;padding:0 6vw}h1,h2{font:italic clamp(38px,6vw,82px)/1 Georgia;margin:.45em 0}h2{font-size:28px}button{padding:13px 20px;background:#712819;color:#fff1d8;border:0;font:16px Arial;cursor:pointer}article{border-top:1px solid #bb9b7f;padding:1.2em 0}button:disabled{background:transparent;color:#472319;padding-left:0}</style></body></html>

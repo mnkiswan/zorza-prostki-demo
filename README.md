@@ -11,3 +11,11 @@ Use Node 24 and npm ci. Set ZORZA_PHOTOS to the external directory of numbered J
 Run node archive-test.mjs with a URL ending in / and the same environment key to check image loading, page switches and gallery keyboard navigation. The test writes local screenshots to /tmp. The build rejects unassigned image tags or leftover concept image references. The original main-branch tests assume the public demo without a gate.
 
 Photo ordering and Polish captions are in src/photos.ts. To prepare rate changes use node scripts/editor.mjs and export the revised offer to src/offer.json before rebuilding. Verify all rates and service information with the owner.
+
+## Demonstration inbox
+
+The preview branch has an isolated Cloudflare KV binding named ZORZA_DEMO. Only anonymous test fields are stored for 24 hours. No email, customer contact details or inventory changes are supported. A private invitation permits test creation only. The separate staff invitation permits listing and marking entries as read. KV propagation can take a minute. This is not a production booking service.
+
+With the photo build complete, set STAFF_KEY to a separate random 32-byte hex secret and run node scripts/inbox.mjs with ZORZA_KEY still set. Publish the output dist/_worker.js as the Pages Worker bundle only, excluding it from the static asset manifest. Never serve the Worker source as a static file. Use a preview branch with the ZORZA_DEMO binding, never main. The staff link is /skrzynka/ with a fragment parameter named staff. Never commit or publish invitations. Test with node demo-test.mjs followed by the preview URL with trailing slash. This creates three synthetic requests.
+
+Before taking real bookings, confirm the owner's provider, recipient, policies, customer-data handling, real-time availability integration and routing. Obtain publication rights separately. Do not enable personal data collection in this test inbox.

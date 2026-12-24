@@ -14,7 +14,7 @@ const {i}=Astro.props
 {catalogue[i].map(([name,description],k)=><div class="entry">
 <button aria-expanded={k===0}>{name}</button><p hidden={k!==0}>{description}</p>
 </div>)}
-{i===2?<><p>W domkach są łazienka, telewizor i czajnik. Kuchnia i bilard są dostępne dla gości.</p><a href="#pobyt" data-choose>Oblicz koszt · Pokój</a></>:<><p>Wybór przykładowy. Zapytaj telefonicznie o dostępność, ceny i alergeny.</p><a href={tel(stops[i][2])}>{i?'Zamów na wynos':'Zapytaj o wypieki'} · {stops[i][2]}</a></>}
+{i===2?<><p>W domkach są łazienka, telewizor i czajnik. Wspólna kuchnia ma lodówkę, kuchenkę i czajnik. W salonie można zagrać w bilard.</p><a href="#pobyt" data-choose>Oblicz koszt · Pokój</a></>:<><p>Przykłady z oferty. Przed zamówieniem zapytaj o dzisiejsze ceny, skład i możliwy kontakt z alergenami.</p><a href={tel(stops[i][2])}>{i?'Zamów na wynos':'Zapytaj o wypieki'} · {stops[i][2]}</a></>}
 </div>
 </div></div>
 <script>

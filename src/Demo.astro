@@ -1,0 +1,44 @@
+---
+const {kind}=Astro.props
+---
+<div class="demo" data-kind={kind}>
+ <small>Tryb demonstracyjny</small>
+ <p>Test trafia na 24 godziny do skrzynki demonstracyjnej. Bez danych kontaktowych, bez rezerwacji i bez wysyłki do Zorzy.</p>
+ <button type="button">Wyślij test do skrzynki</button>
+ <div role="status"></div>
+</div>
+<script>
+for(const el of document.querySelectorAll<HTMLElement>('.demo')){
+ const kind=el.dataset.kind
+ const form=el.closest('form')||el.closest('#pobyt,.body')!.querySelector('form')!
+ const btn=el.querySelector('button')!
+ const status=el.querySelector<HTMLElement>('[role=status]')!
+ let id=crypto.randomUUID()
+ let busy=false
+ form.addEventListener('input',()=>{id=crypto.randomUUID();status.textContent='';btn.disabled=busy})
+ btn.onclick=async()=>{
+  if(!form.reportValidity()||busy)return
+  const data=new FormData(form)
+  const request={kind,id,date:data.get('arrival')||data.get('date'),leave:data.get('leave'),time:data.get('time'),option:form.querySelector('select')?.selectedIndex??0,guests:Number(data.get('guests')),rooms:data.has('rooms')}
+  busy=btn.disabled=true
+  status.textContent='Zapisywanie…'
+  try{
+   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('demo-inbox:'+sessionStorage.getItem('zorza-archive')))
+   const token=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')
+   const r=await fetch('/api/demo',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(request),signal:AbortSignal.timeout(15000)})
+   if(!r.ok||(await r.json()).id!==request.id)throw Error()
+   status.textContent='Test '+request.id.slice(0,8).toUpperCase()+' zapisany. To nie jest rezerwacja.'
+   if(request.id!==id)btn.disabled=false
+  }catch{status.textContent='Brak potwierdzenia zapisu. Spróbuj ponownie.';btn.disabled=false}
+  finally{busy=false}
+ }
+}
+</script>
+<style>
+.demo{max-width:54ch;border-top:1px solid #bb9576;margin:1.6rem 0 0;padding:1.1rem 0;color:#4a291b;font:16px/1.45 Arial}
+.demo small{font:12px Arial;letter-spacing:.12em;text-transform:uppercase}
+.demo p{margin:.5em 0 1em}
+.demo button{background:#642314;color:#fff2d7;border:0;font:16px Arial;padding:14px 20px;cursor:pointer}
+.demo button:disabled{opacity:.65}
+.demo [role=status]{margin-top:.5em;font-weight:bold}
+</style>

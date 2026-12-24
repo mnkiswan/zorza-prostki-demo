@@ -1,0 +1,30 @@
+---
+import Demo from './Demo.astro'
+---
+<div id="stolik">
+<div><small>Restauracja　·　Ełcka 1</small>
+<h2>Stolik w Zorzy</h2>
+<p>Pięć sal, bar i parking dla gości. Restauracja jest czynna codziennie od 10:00 do 20:00.</p>
+<p>W sprawie stolika, cen dań i alergenów zadzwoń do restauracji.</p>
+<a href="tel:+48514507514">Zadzwoń · 514 507 514</a></div>
+<form>
+<label>Dzień<input type="date" name="date" required/></label>
+<label>Godzina<input type="time" name="time" min="10:00" max="19:59" required/></label>
+<label>Liczba gości<input type="number" name="guests" min="1" max="170" required/></label>
+<Demo kind="table"/>
+</form>
+</div>
+<script>
+const date=document.querySelector<HTMLInputElement>('#stolik [name=date]')
+if(date)date.min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date())
+</script>
+<style>
+#stolik{display:grid;grid-template-columns:1fr 1fr;gap:7vw;padding:6vw 7vw;background:#f2dfbe;color:#472319;scroll-margin-top:75px}
+h2{font-size:clamp(45px,5.3vw,100px);margin:.25em 0}p{font:18px/1.5 Georgia;max-width:38ch}
+a{display:inline-block;padding:12px 0;font:18px Arial;color:#752714}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}label{font:16px Arial;min-width:0}
+input{display:block;min-width:0;width:100%;min-height:48px;margin-top:.5em;background:#fff6e4;color:inherit;border:0;padding:8px;font:16px Arial}
+form :global(.demo){grid-column:1/-1}
+@media(max-width:760px){#stolik{display:block;padding:12vw 6vw}form{margin-top:1.5rem}}
+@media(max-width:390px){form{grid-template-columns:1fr}}
+</style>

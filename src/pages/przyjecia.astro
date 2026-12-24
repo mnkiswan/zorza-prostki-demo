@@ -1,6 +1,7 @@
 ---
 import '@fontsource/eb-garamond/latin-400-italic.css'
 import '@fontsource/eb-garamond/latin-ext-400-italic.css'
+import Demo from '../Demo.astro'
 import Message from '../Message.astro'
 import Meta from '../Meta.astro'
 ---
@@ -21,8 +22,8 @@ import Meta from '../Meta.astro'
 <label>Planowany termin<input name="date" type="date" required/></label>
 <label>Liczba gości<input name="guests" required type="number" min="1" max="170" placeholder="1–170"/></label>
 <label><input name="rooms" type="checkbox"/> Zapytaj też o noclegi</label>
-<button type="submit">Otwórz szkic e-maila</button><p>Otworzymy szkic w Twojej poczcie. Termin i wycenę potwierdzi restauracja.</p>
-<Message/></form>
+<button type="submit">Otwórz szkic e-maila</button><p>Adres e-mail pochodzi z działu noclegów. W sprawie przyjęcia najpierw potwierdź kontakt telefonicznie.</p>
+<Message/></form><div class="event-test"><Demo kind="event"/></div>
 </div>
 </main></body></html>
 <script>
@@ -59,4 +60,4 @@ button{background:#792618;color:white;border:0;cursor:pointer;padding:14px 24px}
 @media(max-width:720px){.body{display:block}.cover{height:47svh}.bar{font-size:12px}.bar a:first-child{font-size:22px}form{margin:48px 0}}
 @media(max-width:370px){.bar{flex-wrap:wrap;column-gap:14px;justify-content:center}.bar a:last-child{color:#ffcb88}}
 .body a{display:inline-flex;align-items:center;min-height:44px}
-</style>
+.event-test{grid-column:2}.body{row-gap:0}</style>
