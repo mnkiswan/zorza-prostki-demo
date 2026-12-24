@@ -215,3 +215,15 @@ footer#kontakt{background:#251811;color:#fff1d9;padding:5vw 7vw 2em}
 @media(max-width:700px){#stol .shortcuts{top:calc(var(--nav) + 72px)}.shortcuts a{padding:0 .65em}}
 @media(max-height:645px){#stol .shortcuts{top:auto;bottom:1%}#stol .explore{display:none}}
 @media(max-height:500px){#stol .doors{bottom:15%}}
+
+/* Archive edition */
+#stol .house{filter:brightness(.68) saturate(.86) sepia(.12);object-position:50% 48%}
+#stol .intro .brand{top:48%;text-shadow:0 3px 18px #190b05bb}
+#table img{object-fit:cover;filter:brightness(.5) saturate(.85)}
+#table nav span{background:#291709bb;padding:.18em .3em}
+#table nav a:last-child span{left:82%}
+#screening{border:0;color:#fff1d8;background:#281810;font:20px Georgia}
+#screening::backdrop{background:#281810}
+#screening a{font-size:15px}
+@media(max-width:600px){#table nav a:last-child span{left:70%}}
+@media(min-aspect-ratio:3/2){#stol .house{object-position:50% 73%}}

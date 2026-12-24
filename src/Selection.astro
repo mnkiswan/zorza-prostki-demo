@@ -1,11 +1,12 @@
 ---
 import {catalogue,stops,tel} from './data'
+import {photos,entries,bakeryCredit} from './photos'
 const {i}=Astro.props
 ---
 <div class="catalog" id="oferta"><div class="selection">
 <div class="plate">
-{catalogue[i].map(([name,,n],k)=><div hidden={k!==0}><img loading="lazy" src={n<12?'/journal.webp':'/visit.webp'} style={'left:-'+n%3*100+'%;top:-'+Math.floor(n%12/3)*100+'%'} alt={name+' · wizualizacja'}/></div>)}
-<small>Wizualizacja AI · zdjęcie poglądowe</small>
+{catalogue[i].map(([name],k)=><div hidden={k!==0}><img loading="lazy" data-photo={entries[i][k]} alt={photos[entries[i][k]]}/></div>)}
+<small>{[bakeryCredit,'Wnętrza restauracji · Zorza','Archiwum Zorzy · zdjęcia poglądowe'][i]}</small>
 </div>
 <div class="list">
 <small>{['Z pieca · od 1990','Wybór dań sezonowych','Ceny za dobę · bez śniadania'][i]}</small>
@@ -55,7 +56,7 @@ for(const root of document.querySelectorAll('.selection')){
 .selection{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:7vw;padding:6vw 7vw 8vw}
 .plate{transform:rotate(-3deg);text-align:center}
 .plate div{position:relative;aspect-ratio:1;overflow:hidden;clip-path:inset(1%)}
-.plate img{position:absolute;width:300%}
+.plate img{position:absolute;width:100%;height:100%;object-fit:cover}
 .plate small{font-size:11px}
 h2{font-size:clamp(43px,5.4vw,106px);margin:.3em 0 .55em;letter-spacing:-.04em}
 button{font:italic clamp(28px,2.6vw,54px) 'EB Garamond',Georgia;color:inherit;background:none;cursor:pointer;border:0;width:100%;padding:.23em 0;text-align:left;min-height:44px}

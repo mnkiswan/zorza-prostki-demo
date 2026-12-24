@@ -5,7 +5,7 @@ import '../site.css'
 import '../motion.css'
 import Selection from '../Selection.astro'
 import Meta from '../Meta.astro'
-import {descriptions,preview,stops,url,tel,titles} from '../data'
+import {descriptions,stops,url,tel,titles} from '../data'
 import Arrival from '../Arrival.astro'
 import Journal from '../Journal.astro'
 import Story from '../Story.astro'
@@ -26,9 +26,9 @@ const [name]=stops[i]
 <div class="opening"><small>{hours}</small><h1>{name}</h1><div class="links"><a href={tel(num)}>{action} · {num}</a><a href={i===2?'#pobyt':'#oferta'}>{['Wypieki','Menu sezonowe','Oblicz koszt pobytu'][i]}</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>Dojazd</a>{i===1&&<a href="/przyjecia/">Przyjęcia</a>}<a href="/plan/pl/">Plan wizyty</a></div></div>
 
 <div class="panorama">{[0,1,2].map(j=><button type="button" class="enlarge" aria-label={"Powiększ zdjęcie — "+titles[i][j]}><Shot i={i} j={j}/></button>)}</div>
-<div class="notice">Prostki · Mazury <span>{preview&&i?'Zdjęcia archiwalne · zorza-prostki.pl':'Fotografie koncepcyjne AI'}</span></div>
+<div class="notice">Prostki · Mazury <span>{i?'Zdjęcia archiwalne · Zorza':'Pieczywo · fotografie ilustracyjne z witryny Zorzy'}</span></div>
 <Selection i={i}/>
-{i===1&&<a class="garden" href="/przyjecia/"><img loading="lazy" src="/garden.webp" alt=""/><span>Przyjęcia i wesela</span><strong>Zapytaj o termin</strong><small>Wizualizacja AI</small></a>}
+{i===1&&<a class="garden" href="/przyjecia/"><img loading="lazy" data-photo="70" alt=""/><span>Przyjęcia i wesela</span><strong>Zapytaj o termin</strong><small>Sala restauracji</small></a>}
 {i===2&&<Stay/>}
 <Story i={i}/>
 <div class="pair">{[3,4].map(j=><figure><button type="button" class="enlarge" aria-label={"Powiększ zdjęcie — "+titles[i][j]}><Shot i={i} j={j}/></button><figcaption>{titles[i][j]}</figcaption></figure>)}</div>
@@ -42,7 +42,7 @@ const [name]=stops[i]
 {i===2&&<p><a href="https://www.google.com/travel/hotels/s/ew2T75oW8741bJNS6">Zdjęcia i opinie w Google</a></p>}
 <p><a href={"/#album-"+name.toLowerCase()}>Wróć do albumu</a></p></footer>
 <dialog aria-label="Galeria zdjęć">
-<div class="tools"><small>{preview&&i?'Archiwum Zorzy':'Wizualizacje AI'}</small><button autofocus data-close>Zamknij ×</button></div>
+<div class="tools"><small>{i?'Archiwum Zorzy':'Pieczywo · zdjęcia ilustracyjne'}</small><button autofocus data-close>Zamknij ×</button></div>
 <button id="focus-image" aria-label="Powiększenie zdjęcia" aria-pressed="false"></button>
 <div class="tools"><button data-prev aria-label="Poprzednie zdjęcie">←</button><span aria-live="polite"></span><button data-next aria-label="Następne zdjęcie">→</button></div>
 </dialog>
@@ -81,7 +81,7 @@ for(const panel of document.querySelectorAll('.sheet')){
  }
 }
 </script>
-{preview&&<dialog id="screening"><p>Otwieramy prezentację…</p><a href="/">Zobacz wersję publiczną</a></dialog>}
+<dialog id="screening"><p>Otwieramy prezentację…</p><a href="https://zorza-prostki-demo.pages.dev/">Zobacz wersję publiczną</a></dialog>
 <script>import '../preview'</script>
 <style>#screening{padding:2em}#screening::backdrop{background:#211510}</style>
 <script>import '../turn'</script>

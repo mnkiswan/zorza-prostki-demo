@@ -1,11 +1,10 @@
 ---
-import {titles,preview} from './data'
+import {photos,panorama} from './photos'
 const {i,j}=Astro.props
-const photo=preview?[[],[88,72,66,75,85],[31,37,35,45,52]][i][j]:undefined
-const k=j>1?j-1:j
+const id=panorama[i][j]
 ---
-<div class="shot"><img alt={titles[i][j]} loading="lazy" data-photo={photo} src={photo?undefined:j===1?'/day.webp':'/s'+i+'.webp'} style={photo?'inset:0;width:100%;height:100%;object-fit:cover':j===1?'width:300%;left:-'+100*i+'%':'left:-'+100*(k%2)+'%;top:-'+100*Math.floor(k/2)+'%'}/></div>
+<div class="shot"><img alt={photos[id]} loading="lazy" data-photo={id}/></div>
 <style>
 .shot{width:100%;aspect-ratio:1;position:relative;overflow:hidden;transform:scale(1.015)}
-img{position:absolute;top:0;width:200%;height:auto;display:block}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 </style>

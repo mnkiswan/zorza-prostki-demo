@@ -9,7 +9,7 @@ const notes=[
 const place=(address:string)=>encodeURIComponent(address+', 19-335 Prostki, Polska')
 ---
 <section id="dojazd" aria-label="Dojazd do Zorzy">
-<div class="mast"><img src="/mazury.webp" alt="" loading="lazy" width="990" height="660"/>
+<div class="mast"><img data-photo="62" alt="" loading="lazy" width="990" height="660"/>
 <h2>Droga do Zorzy</h2></div>
 <div class="route">
 
@@ -63,7 +63,7 @@ choices.forEach((button,index)=>button.onclick=()=>{
 <style>
 #dojazd{display:grid;grid-template-columns:44% 50%;gap:3vw 6%;padding:5vw 6vw 7vw;background:#f8eedc;color:#432519;scroll-margin:60px;align-items:center}
 .mast{grid-column:1/-1;text-align:center}
-.mast img{display:block;width:clamp(180px,19vw,360px);height:auto;mix-blend-mode:multiply;margin:auto}
+.mast img{display:block;width:clamp(180px,19vw,360px);height:auto;object-fit:cover;margin:auto}
 h2{font:italic 400 clamp(48px,7vw,140px)/1 'EB Garamond',Georgia;letter-spacing:-.045em;margin:.06em 0 .35em}
 .route{font:clamp(17px,1.36vw,26px)/1.48 Georgia}
 .choices,.contact{display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1.25em}

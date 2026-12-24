@@ -48,7 +48,7 @@ function stop(){
  active=false
  elapsed=0
  tour.style.removeProperty('--progress')
- tour.textContent='▶︎ Odtwórz pokaz'
+ tour.textContent='Odtwórz pokaz'
  tour.classList.remove('running')
  updateVisibility()
 }
@@ -167,7 +167,7 @@ function play(){
 function pause(){
  cancelAnimationFrame(frame)
  frame=0
- tour.textContent='▶︎ Wznów'
+ tour.textContent='Wznów'
 }
 tour.onclick=()=>frame?pause():play()
 for(const event of ['wheel','touchstart','pointerdown','keydown']){

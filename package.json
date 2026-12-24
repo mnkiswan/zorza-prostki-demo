@@ -4,10 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node review.mjs http://localhost:4340/ && node qa.mjs && node experience-test.mjs && node gallery-test.mjs && node motion-test.mjs && node tour-test.mjs",
-    "build": "astro build",
-    "dev": "astro dev",
-    "build:preview": "npm run build && ZORZA_PREVIEW=yes astro build --outDir dist-review && node scripts/preview.mjs"
+    "test": "node archive-test.mjs",
+    "build": "astro build && node scripts/archive.mjs",
+    "dev": "astro dev"
   },
   "keywords": [],
   "author": "",
@@ -21,6 +20,7 @@
     "@fontsource/space-mono": "^5.3.1",
     "astro": "^7.5.3",
     "gsap": "^3.15.1",
-    "playwright-core": "^1.66.1"
+    "playwright-core": "^1.66.1",
+    "sharp": "0.35.6"
   }
 }

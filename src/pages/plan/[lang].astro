@@ -14,7 +14,7 @@ const t=text[lang as keyof typeof text]
 const points=['Bogusze plaża jezioro Toczyłowo','Ełcka Kolej Wąskotorowa','Centrum Tradycji Mleczarstwa Muzeum Mleka Grajewo']
 ---
 <html lang={lang}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex"/><title>{t[0]} · Zorza</title><Meta title={t[0]+' · Zorza'} description={t.slice(1,4).join(' · ')+' · Prostki, Mazury'}/></head>
-<body>
+<body><dialog id="screening"><p>Zorza · Prostki</p></dialog><script>import "../../preview"</script>
 <div class="top"><a href="/" translate="no">Zorza</a><div>{['pl','en','de'].map(l=><a lang={l} href={'/plan/'+l+'/'} aria-current={l===lang?'page':undefined}>{l.toUpperCase()}</a>)}</div></div>
 <main><h1>{t[0]}</h1><small>19-335 Prostki · Mazury</small>
 {stops.map(([name,hours,phone,address],i)=><section>
@@ -31,7 +31,7 @@ const points=['Bogusze plaża jezioro Toczyłowo','Ełcka Kolej Wąskotorowa','C
 <section><h2>{t[10]}</h2><div><p>{t[11]}</p>
 {points.map((point,i)=><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(point)}>{t[12+i]}</a>)}</div></section>
 <section><h2>{t[16]}</h2><div><a href={reviewLinks[0]}>Tripadvisor</a><a href={reviewLinks[1]}>Google</a></div></section>
-<img src="/mazury.webp" alt="" width="270" height="180"/>
+<img data-photo="59" alt="" width="270" height="180"/>
 </main></body></html>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf0df;color:#3d1f14;font:18px/1.48 Georgia}
@@ -44,6 +44,6 @@ h2{font-size:clamp(34px,4.4vw,72px)}
 section{display:grid;grid-template-columns:36% 1fr;gap:4%;padding:2em 0 .75em;border-top:1px solid #c7a78a;margin-top:1.4em}
 p{margin:.5em 0}strong{font:600 16px Arial}
 .event{padding:.5em 1.4em;background:#78291c;color:white;margin:1em 0}
-img{display:block;margin:auto;mix-blend-mode:multiply}
+img{display:block;margin:auto;object-fit:cover}
 @media(max-width:730px){section{display:block;padding-top:1.3em}h2{margin-bottom:.4em}main{margin:36px auto}a{margin-right:1em}img{max-width:100%;height:auto}}
 </style>
