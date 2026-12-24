@@ -14,7 +14,7 @@ const {i}=Astro.props
 {catalogue[i].map(([name,description],k)=><div class="entry">
 <button aria-expanded={k===0}>{name}</button><p hidden={k!==0}>{description}</p>
 </div>)}
-{i===2?<><p>W domkach są łazienka, telewizor i czajnik. Do dyspozycji gości jest też kuchnia i sala z bilardem. Potwierdź wyposażenie wybranego miejsca przy rezerwacji.</p><a href="#pobyt">Oblicz koszt pobytu</a></>:<><p>Wybór przykładowy. Zapytaj telefonicznie o dostępność, ceny i alergeny.</p><a href={tel(stops[i][2])}>{i?'Zamów na wynos':'Zapytaj o wypieki'} · {stops[i][2]}</a></>}
+{i===2?<><p>W domkach są łazienka, telewizor i czajnik. Kuchnia i bilard są dostępne dla gości.</p><a href="#pobyt" data-choose>Oblicz koszt · Pokój</a></>:<><p>Wybór przykładowy. Zapytaj telefonicznie o dostępność, ceny i alergeny.</p><a href={tel(stops[i][2])}>{i?'Zamów na wynos':'Zapytaj o wypieki'} · {stops[i][2]}</a></>}
 </div>
 </div></div>
 <script>
@@ -22,8 +22,19 @@ for(const root of document.querySelectorAll('.selection')){
  const buttons=root.querySelectorAll('button')
  const holder=root.parentElement!
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
- let previous=-1
+ const choose=root.querySelector<HTMLAnchorElement>('[data-choose]')
+ let previous=-1,shown=0
+ let locked=false
+ if(choose)choose.onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+  const place=root.closest('main')!.querySelector('select')!
+  place.selectedIndex=shown
+  place.dispatchEvent(new Event('change',{bubbles:true}))
+ }
  function display(k:number){
+  shown=k
+  if(choose)choose.textContent='Oblicz koszt · '+buttons[k].textContent
+
   buttons.forEach((b,j)=>{
    b.setAttribute('aria-expanded',String(j===k))
    b.nextElementSibling!.toggleAttribute('hidden',j!==k)
@@ -32,16 +43,20 @@ for(const root of document.querySelectorAll('.selection')){
  }
  // Browsing room photographs must never alter the enquiry.
  buttons.forEach((button,k)=>button.onclick=()=>{
+  locked=true
   display(k)
-  const place=root.closest('main')?.querySelector('select')
-  if(place){place.selectedIndex=k;place.dispatchEvent(new Event('change',{bubbles:true}))}
  })
  function update(){
   if(!root.isConnected||motion.matches)return
   const rect=holder.getBoundingClientRect()
-  if(rect.top>innerHeight||rect.bottom<0)return
+  if(rect.top>innerHeight||rect.bottom<0){locked=false;previous=-1;return}
+  if(locked)return
   const travel=holder.offsetHeight-root.clientHeight
-  if(!travel)return
+  if(!travel){
+   const step=Math.max(0,Math.min(buttons.length-1,Math.round((innerHeight*.54-rect.top)/rect.height*(buttons.length-1))))
+   if(previous!==step){previous=step;display(step)}
+   return
+  }
   const progress=((innerHeight-root.clientHeight)/2-rect.top)/travel
   const k=Math.round(Math.min(1,Math.max(0,progress))*(buttons.length-1))
   if(previous!==k){previous=k;display(k)}
@@ -56,7 +71,7 @@ for(const root of document.querySelectorAll('.selection')){
 .selection{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:7vw;padding:6vw 7vw 8vw}
 .plate{transform:rotate(-3deg);text-align:center}
 .plate div{position:relative;aspect-ratio:1;overflow:hidden;clip-path:inset(1%)}
-.plate img{position:absolute;width:100%;height:100%;object-fit:cover}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .plate small{font-size:11px}
 h2{font-size:clamp(43px,5.4vw,106px);margin:.3em 0 .55em;letter-spacing:-.04em}
 button{font:italic clamp(28px,2.6vw,54px) 'EB Garamond',Georgia;color:inherit;background:none;cursor:pointer;border:0;width:100%;padding:.23em 0;text-align:left;min-height:44px}
@@ -79,5 +94,23 @@ p{font:clamp(17px,1.25vw,24px)/1.45 Georgia;max-width:44ch}
  h2{font-size:clamp(32px,5svh,48px);margin:.15em 0}
  button{font-size:24px;padding:0}
  p{font-size:16px;margin:.5em 0}
+}
+
+.catalog{overflow-anchor:none}
+.entry button{text-wrap:balance}
+.plate small{display:block;line-height:1.35;margin-top:9px}
+@media(max-height:815px) and (max-width:760px),(min-width:761px) and (max-height:735px){
+ .catalog:after{display:none}
+ .catalog .selection{position:relative;top:0;padding-block:6vw}
+ .catalog .plate{width:100%;align-self:start;position:sticky;top:70px}
+}
+@media(max-width:760px) and (max-height:815px){
+ .catalog .selection{display:grid;grid-template-columns:29% 1fr;gap:5%;padding-inline:5%;align-items:start}
+ .catalog .plate{transform:none}
+ .plate small{font:11px/1.4 Arial;letter-spacing:0;text-transform:none}
+ .list small{font-size:10px}
+ .list h2{font-size:clamp(30px,7vw,44px)}
+ .entry button{font-size:clamp(21px,5.4vw,27px);line-height:1.1}
+ .list>a{padding:12px 14px;line-height:1.35}
 }
 </style>

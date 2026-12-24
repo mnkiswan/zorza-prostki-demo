@@ -1,0 +1,31 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+try{
+const p=await b.newPage({viewport:{width:390,height:844}})
+const base=process.argv[2]
+await p.goto(base)
+await p.waitForSelector('#screening[open]')
+await p.addInitScript(k=>sessionStorage.setItem('zorza-archive',k),process.env.ZORZA_KEY)
+await p.route('**/frames/75.bin',route=>route.abort())
+await p.reload()
+await p.waitForSelector('#screening[data-complete]',{state:'attached'})
+assert.equal(await p.locator('dialog[open]').count(),0)
+assert(await p.locator('[data-missing]').count())
+await p.unroute('**/frames/75.bin')
+await p.getByRole('button',{name:'Wczytaj brakujące zdjęcia'}).click()
+await p.waitForSelector('[data-missing]',{state:'detached'})
+console.log('gate and recovery passed')
+await p.locator('.evening a').click()
+await p.waitForSelector('#screening[data-complete]',{state:'attached'})
+await p.waitForTimeout(800)
+const top=await p.locator('#pobyt').evaluate(el=>el.getBoundingClientRect().top)
+console.log('calculator position',top)
+assert(top>45&&top<160)
+await p.locator('.opening a[href="#dojazd"]').click()
+await p.waitForTimeout(1100)
+assert(await p.locator('#dojazd .info:visible').innerText().then(s=>s.includes('15-go Lipca')))
+await p.locator('.choices button').first().click()
+assert((await p.locator('#dojazd .info:visible .drive').getAttribute('href')).includes('E%C5%82cka'))
+console.log('arrival and address change passed')
+}finally{await b.close()}

@@ -25,7 +25,7 @@ import Shot from '../Shot.astro'
 <div class="brand" translate="no">Zorza</div>
 <h1 aria-label="Zorza — piekarnia, restauracja i noclegi w Prostkach"><a href="#dojazd">Prostki · Mazury<br/>Mapa i dojazd</a></h1>
 <div class="doors">
-{stops.map(([name,hours],i)=><a class="dest" href={url(name)}><em>{name} <b class="arrow" aria-hidden="true"></b></em>{i===2?'Od 14:00':hours.split(' ').pop()}</a>)}
+{stops.map(([name,hours],i)=><a class="dest" href={url(name)}><em>{name} </em>{i===2?'Od 14:00':hours.split(' ').pop()}</a>)}
 </div>
 <div class="shortcuts"><a href="/plan/pl/">Plan wizyty</a><a href="/przyjecia/">Przyjęcia</a><a href="/plan/en/" lang="en">EN</a><a href="/plan/de/" lang="de">DE</a></div>
 <a class="explore" href="#album">Jeden dzień w Zorzy ↓</a>
@@ -41,23 +41,23 @@ import Shot from '../Shot.astro'
 </div></div>
 <Day/>
 <Triptych/>
-<header id="table">
-<img loading="lazy" data-photo="13" alt="Wnętrze restauracji Zorza"/>
-<div class="top"><span>Prostki • Mazury</span><a href="#kontakt">Kontakt</a></div>
-<h1 aria-hidden="true">Zorza</h1>
-<nav aria-label="Przy wspólnym stole">{stops.map(([name],i)=><a href={url(name)}><span>{name}</span>
-</a>)}</nav>
-<a class="explore" href="#stol">Wróć na górę</a>
-</header>
+<div role="region" id="table" aria-label="Wieczór w Zorzy">
+<img loading="lazy" data-photo="110" alt="Oświetlony budynek noclegowy w Prostkach po zmroku"/>
+<div class="evening">
+<small>Prostki　·　ul. 15-go Lipca 2</small>
+<h2>Zostać do rana?</h2>
+<p>Przyjazd do 21:00. Rano po świeże pieczywo na Ełcką.</p>
+<a href="/noclegi/#pobyt">Sprawdź koszt noclegu</a>
+</div></div>
 <Guestbook/>
 <Arrival/>
 <div class="notice">Prostki · Mazury <span>Zdjęcia archiwalne</span></div>
 </main>
 <footer id="kontakt"><h2>Kontakt</h2>{stops.map(([name,hours,num,address])=><div><em>{name}</em><a href={tel(num)}>{num}</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address}, Prostki</a><small>{hours}</small></div>)}
 <p><a href="mailto:zorza.prostki@gmail.com">zorza.prostki@gmail.com</a></p>
-<small>Projekt demonstracyjny · Zdjęcia · zorza-prostki.pl, Google i Tripadvisor. Pieczywo · fotografie ilustracyjne z witryny piekarni.</small></footer><a class="signature" href="#stol" aria-label="Wróć do początku">Zorza</a>
+<small>Projekt demonstracyjny · Zdjęcia · zorza-prostki.pl, Google i Tripadvisor. Pieczywo · fotografie ilustracyjne z witryny piekarni.</small></footer><div role="navigation" aria-label="Początek"><a class="signature" translate="no" href="#stol" aria-label="Wróć do początku">Zorza</a></div>
 <Visit/>
-<script>import '../motion'</script><dialog id="screening"><p>Otwieramy prezentację…</p><a href="https://zorza-prostki-demo.pages.dev/">Zobacz wersję publiczną</a></dialog>
+<script>import '../motion'</script><dialog id="screening"><p>Zorza · otwieramy album…</p><a href="https://zorza-prostki-demo.pages.dev/">Zobacz wersję publiczną</a></dialog>
 <script>import '../preview'</script>
 <style>#screening{padding:2em}#screening::backdrop{background:#211510}</style>
 <script>import '../turn'</script>

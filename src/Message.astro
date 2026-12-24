@@ -1,0 +1,28 @@
+<details class="draft" hidden>
+ <summary>Skopiuj treść zapytania</summary>
+ <p>Wyślij na adres <a href="mailto:zorza.prostki@gmail.com">zorza.prostki@gmail.com</a></p>
+ <textarea rows="7" readonly aria-label="Treść wiadomości"></textarea>
+ <button type="button">Kopiuj wiadomość</button>
+ <span role="status"></span>
+</details>
+<script>
+for(const draft of document.querySelectorAll('.draft')){
+ const text=draft.querySelector('textarea')!
+ const status=draft.querySelector('[role=status]')!
+ draft.addEventListener('draft',e=>{
+  text.value=(e as CustomEvent).detail
+  draft.toggleAttribute('hidden',!text.value)
+  status.textContent=''
+ })
+ draft.querySelector('button')!.onclick=async()=>{
+  try{await navigator.clipboard.writeText(text.value);status.textContent='Skopiowano'}
+  catch{text.focus();text.select();status.textContent='Zaznaczono tekst. Skopiuj go ręcznie.'}
+ }
+}
+</script>
+<style>
+.draft{margin:1em 0;font:16px/1.5 Arial;max-width:56ch}
+summary{padding:12px 0;cursor:pointer;color:#772819}
+textarea{width:100%;padding:12px;font:16px/1.4 Georgia;border:1px solid #96634b;color:#422116;background:#fff8ec;box-sizing:border-box}
+button{font:16px Arial;color:#fff3dc;background:#702617;min-height:44px;padding:8px 16px;border:0;cursor:pointer}
+</style>

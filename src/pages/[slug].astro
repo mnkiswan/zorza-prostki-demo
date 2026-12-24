@@ -17,13 +17,13 @@ const [name]=stops[i]
 ---
 <html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>{name} — Zorza, Prostki</title><Meta title={name+" · Zorza"} description={descriptions[i]} business/></head>
 <body class="inside" data-business={i}>
-<div class="bar" role="navigation" aria-label="Główna"><a href="/">Zorza</a>{stops.map(([n])=><a aria-current={n===name?'page':undefined} href={url(n)}>{n}</a>)}</div>
+<div class="bar" role="navigation" aria-label="Główna"><a href="/" translate="no">Zorza</a>{stops.map(([n])=><a aria-current={n===name?'page':undefined} href={url(n)}>{n}</a>)}</div>
 {[i,(i+1)%3,(i+2)%3].map((index,k)=>{
  const i=index
  const [name,hours,num,address,_copy,action]=stops[i]
  return <div class="sheet" data-description={descriptions[i]} data-index={i} hidden={k!==0}>
 <main>
-<div class="opening"><small>{hours}</small><h1>{name}</h1><div class="links"><a href={tel(num)}>{action} · {num}</a><a href={i===2?'#pobyt':'#oferta'}>{['Wypieki','Menu sezonowe','Oblicz koszt pobytu'][i]}</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>Dojazd</a>{i===1&&<a href="/przyjecia/">Przyjęcia</a>}<a href="/plan/pl/">Plan wizyty</a></div></div>
+<div class="opening"><small>{hours}</small><h1>{name}</h1><div class="links"><a href={tel(num)}>{action} · {num}</a><a href={i===2?'#pobyt':'#oferta'}>{['Wypieki','Menu sezonowe','Oblicz koszt pobytu'][i]}</a><a href="#dojazd">Dojazd</a>{i===1&&<a href="/przyjecia/">Przyjęcia</a>}<a href="/plan/pl/">Godziny i adresy</a></div></div>
 
 <div class="panorama">{[0,1,2].map(j=><button type="button" class="enlarge" aria-label={"Powiększ zdjęcie — "+titles[i][j]}><Shot i={i} j={j}/></button>)}</div>
 <div class="notice">Prostki · Mazury <span>{i?'Zdjęcia archiwalne · Zorza':'Pieczywo · fotografie ilustracyjne z witryny Zorzy'}</span></div>
@@ -35,12 +35,12 @@ const [name]=stops[i]
 <Journal i={i}/>
 <Arrival current={i}/>
 </main>
-<footer><h2>{name}</h2><p>{hours}</p><p><a href={tel(num)}>{num}</a></p>
+<footer><div class="signoff"><h2>{name}</h2><p>{hours}</p></div><div class="reach"><a href={tel(num)}>{num}</a>
 <a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Prostki')}>ul. {address}, Prostki</a>
 {i===2&&<p><a href="mailto:zorza.prostki@gmail.com">zorza.prostki@gmail.com</a></p>}
 {i===1&&<p><a href="https://www.tripadvisor.com/Restaurant_Review-g12119430-d10812947-Reviews-Zorza-Prostki_Warmia_Masuria_Province_Northern_Poland.html">Opinie w Tripadvisor</a></p>}
 {i===2&&<p><a href="https://www.google.com/travel/hotels/s/ew2T75oW8741bJNS6">Zdjęcia i opinie w Google</a></p>}
-<p><a href={"/#album-"+name.toLowerCase()}>Wróć do albumu</a></p></footer>
+<p><a class="return" href={"/#album-"+name.toLowerCase()}>Wróć do albumu</a></p></div></footer>
 <dialog aria-label="Galeria zdjęć">
 <div class="tools"><small>{i?'Archiwum Zorzy':'Pieczywo · zdjęcia ilustracyjne'}</small><button autofocus data-close>Zamknij ×</button></div>
 <button id="focus-image" aria-label="Powiększenie zdjęcia" aria-pressed="false"></button>

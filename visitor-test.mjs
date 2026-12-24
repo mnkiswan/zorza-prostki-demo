@@ -5,10 +5,12 @@ const base=process.argv[2]||'http://127.0.0.1:4404/'
 try{
 const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
 const errors=[]
+if(process.env.ZORZA_KEY)await p.addInitScript(key=>sessionStorage.setItem("zorza-archive",key),process.env.ZORZA_KEY)
 p.on('pageerror',e=>errors.push(e.message))
 p.setDefaultTimeout(12000)
 for(const slug of ['','noclegi/','restauracja/','piekarnia/','plan/en/','plan/de/','plan/pl/','przyjecia/']){
  await p.goto(base+slug)
+ await p.waitForSelector("#screening[data-complete]",{state:"attached",timeout:45000})
  await p.evaluate(()=>document.fonts.ready)
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  assert(await p.locator('meta[name=description]').count())
@@ -25,6 +27,11 @@ for(const slug of ['','noclegi/','restauracja/','piekarnia/','plan/en/','plan/de
  }
  if(slug==='noclegi/'){
   const field=n=>p.locator('input[name='+n+']')
+  assert.equal(await p.locator("select").inputValue(),"0")
+  await field("guests").fill("4")
+  assert.match(await p.locator("output").innerText(),/Zapytaj/)
+  await p.locator("[data-choose]").click()
+  assert.equal(await p.locator("select").inputValue(),"240")
   await field('arrival').fill('2030-11-12')
   await field('leave').fill('2030-11-11')
   assert.equal(await field('leave').inputValue(),'2030-11-11')
@@ -34,6 +41,7 @@ for(const slug of ['','noclegi/','restauracja/','piekarnia/','plan/en/','plan/de
   assert(await p.locator('#inquiry').isHidden())
   await field('guests').fill('4')
   assert.match(await p.locator('output').innerText(),/720 zł/)
+  assert.match(await p.locator(".draft textarea").inputValue(),/Domek nr 3/)
   assert(decodeURIComponent(await p.locator('#inquiry').getAttribute('href')).includes('gości: 4'))
   await p.locator('#pobyt').screenshot({path:'/tmp/cost15.jpg'})
  }
@@ -42,6 +50,7 @@ for(const slug of ['','noclegi/','restauracja/','piekarnia/','plan/en/','plan/de
   await p.locator('input[name=guests]').fill('171')
   assert(!await p.locator('form').evaluate(el=>el.checkValidity()))
   await p.locator('input[name=guests]').fill('170')
+  assert.match(await p.locator(".draft textarea").inputValue(),/170/)
   assert(await p.locator('form').evaluate(el=>el.checkValidity()))
  }
  await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}))

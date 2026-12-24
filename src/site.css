@@ -175,3 +175,28 @@ button#focus-image{width:100%;display:block;padding:0;cursor:zoom-in;touch-actio
 .positions button{display:grid;place-items:center;width:10%;max-width:44px;height:38px;border:0;background:none;color:inherit;padding:0;cursor:pointer}
 .positions button:before{content:"";width:80%;height:2px;background:currentColor;opacity:.35}
 .positions button[aria-current=true]:before{opacity:1;height:3px}
+
+.inside footer .reach>a{display:flex;width:fit-content;align-items:center;min-height:44px}
+.inside footer p{margin:.5em 0}
+.inside footer p a{display:inline-flex;align-items:center;min-height:44px}
+.inside footer .return{font:italic clamp(24px,2.4vw,40px) 'EB Garamond';color:#fff1d8;margin-top:.5em}
+.inside .notice{gap:16px;line-height:1.4}
+.inside .notice span{text-align:right}
+.inside .links a:first-child{color:#5e2418;font-weight:600}
+@media(max-width:420px){
+ .inside .links{column-gap:16px;font-size:15px}
+ .inside .notice{font-size:10px}
+ .inside .notice span{max-width:61%}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*:before,*:after{animation:none!important;transition:none!important}
+}
+.inside footer{display:grid;grid-template-columns:1.1fr 1fr;align-items:start;padding:5vw 7vw;gap:5vw}
+.inside footer div{display:block;border:0;padding:0}
+.inside footer h2{font-size:clamp(46px,7.7vw,136px);letter-spacing:-.045em}
+.inside footer .signoff p{font:clamp(16px,1.35vw,22px) Arial}
+.inside footer .reach p{margin:0}
+.inside footer .reach .return{margin-top:1em}
+@media(max-width:760px){.inside footer{grid-template-columns:1fr;gap:12px;padding-block:12vw}.inside footer h2{font-size:14vw}}
+@media(max-height:450px){dialog[aria-label]{width:min(90vw,calc(94svh - 76px))}.tools button{min-height:38px}}

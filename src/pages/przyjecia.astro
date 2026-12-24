@@ -1,13 +1,14 @@
 ---
 import '@fontsource/eb-garamond/latin-400-italic.css'
 import '@fontsource/eb-garamond/latin-ext-400-italic.css'
+import Message from '../Message.astro'
 import Meta from '../Meta.astro'
 ---
 <html lang="pl"><head><meta charset="utf-8"/><meta name="robots" content="noindex"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Przyjęcia i wesela w Prostkach · Zorza</title>
 <Meta title="Przyjęcia i wesela · Zorza" description="Rodzinne uroczystości i wesela do 170 osób w Prostkach. Zapytaj o menu, ogród i noclegi."/></head>
 <body><dialog id="screening"><p>Otwieramy prezentację…</p><a href="https://zorza-prostki-demo.pages.dev/">Zobacz wersję publiczną</a></dialog>
 <script>import '../preview'</script>
-<div class="bar"><a href="/">Zorza</a><a href="/restauracja/">Restauracja</a><a href="/noclegi/">Noclegi</a><a href="#termin">Zapytaj o termin</a></div>
+<div class="bar" role="navigation" aria-label="Główna"><a href="/" translate="no">Zorza</a><a href="/restauracja/">Restauracja</a><a href="/noclegi/">Noclegi</a><a href="#termin">Zapytaj o termin</a></div>
 <main>
 <div class="cover"><img data-photo="12" alt="Wnętrze restauracji Zorza"/><h1>Przy jednym stole</h1><small>Prostki · sala restauracji</small></div>
 <div class="body">
@@ -20,19 +21,22 @@ import Meta from '../Meta.astro'
 <label>Planowany termin<input name="date" type="date" required/></label>
 <label>Liczba gości<input name="guests" required type="number" min="1" max="170" placeholder="1–170"/></label>
 <label><input name="rooms" type="checkbox"/> Zapytaj też o noclegi</label>
-<button>Przygotuj e-mail</button><p>Otworzymy szkic w Twojej poczcie. Termin i wycenę potwierdzi restauracja.</p>
-<a href="mailto:zorza.prostki@gmail.com">zorza.prostki@gmail.com</a></form>
+<button type="submit">Otwórz szkic e-maila</button><p>Otworzymy szkic w Twojej poczcie. Termin i wycenę potwierdzi restauracja.</p>
+<Message/></form>
 </div>
 </main></body></html>
 <script>
 const form=document.querySelector('form')!
 form.querySelector<HTMLInputElement>('[type=date]')!.min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date())
-form.onsubmit=e=>{
- e.preventDefault()
+function compose(){
  const f=new FormData(form)
  const body='Dzień dobry,\nProszę o informację o dostępności terminu i wycenie przyjęcia.\n'+f.get('occasion')+' · '+f.get('date')+' · liczba gości: '+f.get('guests')+(f.has('rooms')?'\nProszę także o ofertę noclegów.':'')+'\nDziękuję!'
- location.href='mailto:zorza.prostki@gmail.com?subject='+encodeURIComponent('Przyjęcie · '+f.get('date'))+'&body='+encodeURIComponent(body)
+ const draft=form.querySelector('.draft')!
+ draft.dispatchEvent(new CustomEvent('draft',{detail:form.matches(':valid')?body:''}))
+ return 'mailto:zorza.prostki@gmail.com?subject='+encodeURIComponent('Przyjęcie · '+f.get('date'))+'&body='+encodeURIComponent(body)
 }
+form.oninput=compose
+form.onsubmit=e=>{e.preventDefault();location.href=compose()}
 </script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff1db;color:#492314;font:clamp(18px,1.55vw,26px)/1.48 Georgia}
@@ -53,4 +57,6 @@ label{display:block;margin:1em 0}
 input:not([type=checkbox]),select{display:block;width:100%;margin-top:6px}
 button{background:#792618;color:white;border:0;cursor:pointer;padding:14px 24px}
 @media(max-width:720px){.body{display:block}.cover{height:47svh}.bar{font-size:12px}.bar a:first-child{font-size:22px}form{margin:48px 0}}
+@media(max-width:370px){.bar{flex-wrap:wrap;column-gap:14px;justify-content:center}.bar a:last-child{color:#ffcb88}}
+.body a{display:inline-flex;align-items:center;min-height:44px}
 </style>

@@ -5,7 +5,7 @@ const {i}=Astro.props
 const stories=[
  [['Mąka na dłoniach','Ciasto na chleb wyrasta na naturalnym zakwasie.'],['W cieple pieca','Skórka nabiera koloru, zanim otworzymy sklep.'],['Pierwsza kromka','Jeszcze ciepła, z odrobiną masła.'],['Na drogę','Po rogaliki i świeże bułki wpadnij już o szóstej.']],
  [['Przy stole','W sezonie zapytaj o kurki w śmietanie z ziołowymi grzankami.'],['Na obiad','Wybór dań zmienia się wraz z porą roku.'],['Po obiedzie','Do kawy zapytaj o gorące maliny z lodami waniliowymi.'],['W fotelu','Po obiedzie można jeszcze przysiąść przy oknie.']],
- [['Po przyjeździe','Zameldowanie przy ul. 15-go Lipca 2 w godzinach 9:00–21:00.'],['Na jedną noc','Pokój dla jednej, dwóch, trzech lub pięciu osób.'],['Wieczorem','Wolisz własny domek? Zapytaj o domek dla dwóch, trzech lub czterech osób.'],['Po przebudzeniu','Od szóstej można zajrzeć po pieczywo. Od dziesiątej zapraszamy do restauracji.']]
+ [['Po przyjeździe','Pokoje od 14:00. Zameldowanie do 21:00 przy ul. 15-go Lipca 2.'],['Na jedną noc','Pokój dla jednej, dwóch, trzech lub pięciu osób.'],['Wieczorem','Wolisz własny domek? Zapytaj o domek dla dwóch, trzech lub czterech osób.'],['Po przebudzeniu','Od szóstej można zajrzeć po pieczywo. Od dziesiątej zapraszamy do restauracji.']]
 ]
 const series=stories[i]
 ---
@@ -99,5 +99,14 @@ button[aria-expanded=false] p{display:none}
  small{margin:.8em 0}
  button{font-size:min(8vw,4svh);min-height:44px}
  button p{margin-top:.3em}
+}
+@media(max-height:580px) and (min-width:540px){
+ .sequence{display:grid;grid-template-columns:42% 58%}
+ .stage{min-height:0;height:100%}
+ .still{aspect-ratio:auto;top:0;bottom:0}
+ .notes{padding:2vh 4vw}
+ .notes button{font-size:clamp(21px,4vw,32px);min-height:37px;padding:.17em 0}
+ button p{margin:.3em 0 .25em 2em;font-size:15px}
+ small{margin:.5em 0;font-size:10px}
 }
 </style>

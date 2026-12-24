@@ -11,3 +11,8 @@ const records=stops.map(([name,,phone,address],i)=>({
 <meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/>
 <meta name="twitter:card" content="summary"/>
 {business&&<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':records})}/>}
+<style is:global>
+[data-missing]{background:#472f22}
+[data-missing]::after{content:attr(data-missing);position:absolute;inset:40% 0 auto;color:#fff6ec;text-align:center;font:16px Georgia}
+#screening button{display:block;margin:1rem auto;padding:.65em 1em;background:#ffefd5;color:#482012;cursor:pointer;border:none;font:16px Arial}
+</style>

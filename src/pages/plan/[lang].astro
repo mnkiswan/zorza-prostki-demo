@@ -15,11 +15,11 @@ const points=['Bogusze plaża jezioro Toczyłowo','Ełcka Kolej Wąskotorowa','C
 ---
 <html lang={lang}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex"/><title>{t[0]} · Zorza</title><Meta title={t[0]+' · Zorza'} description={t.slice(1,4).join(' · ')+' · Prostki, Mazury'}/></head>
 <body><dialog id="screening"><p>Zorza · Prostki</p></dialog><script>import "../../preview"</script>
-<div class="top"><a href="/" translate="no">Zorza</a><div>{['pl','en','de'].map(l=><a lang={l} href={'/plan/'+l+'/'} aria-current={l===lang?'page':undefined}>{l.toUpperCase()}</a>)}</div></div>
+<div class="top" role="navigation" aria-label="Zorza"><a href="/" translate="no">Zorza</a><div>{['pl','en','de'].map(l=><a lang={l} href={'/plan/'+l+'/'} aria-current={l===lang?'page':undefined}>{l.toUpperCase()}</a>)}</div></div>
 <main><h1>{t[0]}</h1><small>19-335 Prostki · Mazury</small>
 {stops.map(([name,hours,phone,address],i)=><section>
 <h2>{t[i+1]}</h2><div>
-<strong>{i===2?t[19]+' ':''}{hours.split(' ').pop()}　·　{address}</strong>
+<strong>{i===2?t[19]+' ':''}{hours.split(' ').pop()} · <span translate="no">{address}</span></strong>
 <p>{t[4+i]} {i===2&&t[7].replace('110–400',rates.min+'–'+rates.max).replace('180–240',rates.small+'–'+rates.family)}</p>
 <a href={tel(phone)}>+48 {phone}</a>
 <a href={'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(address+', 19-335 Prostki, PL')}>{t[8]}</a>
@@ -37,13 +37,16 @@ const points=['Bogusze plaża jezioro Toczyłowo','Ełcka Kolej Wąskotorowa','C
 *{box-sizing:border-box}body{margin:0;background:#faf0df;color:#3d1f14;font:18px/1.48 Georgia}
 .top{display:flex;align-items:center;justify-content:space-between;background:#27180f;padding:0 5%;color:#fff1dc}
 a{display:inline-flex;align-items:center;color:#882d15;margin-right:1.3em;min-height:44px;text-decoration:none;font:16px Arial}
-.top a{color:inherit}.top>a{font:italic 36px 'EB Garamond'}a:hover,[aria-current]{color:#c27540}
+.top a{color:inherit}.top>a{font:italic 36px 'EB Garamond'}a:hover{color:#732412}.top a[aria-current],.top a:hover{color:#ffcc92}
 main{width:min(90%,1100px);margin:4vw auto}small{font:14px Arial;letter-spacing:.13em}
 h1,h2{font:italic clamp(52px,8vw,125px)/1 'EB Garamond';margin:0}
 h2{font-size:clamp(34px,4.4vw,72px)}
 section{display:grid;grid-template-columns:36% 1fr;gap:4%;padding:2em 0 .75em;border-top:1px solid #c7a78a;margin-top:1.4em}
 p{margin:.5em 0}strong{font:600 16px Arial}
 .event{padding:.5em 1.4em;background:#78291c;color:white;margin:1em 0}
-img{display:block;margin:auto;object-fit:cover}
+img{display:block;margin:3em auto 1em;width:100%;height:clamp(185px,32vw,420px);object-fit:cover}
+.top div{display:flex}.top div a{margin:0;justify-content:center;min-width:44px}
+strong span{display:block;margin-top:.35em;font-weight:400}
+a.event:hover{color:white;background:#56200f}
 @media(max-width:730px){section{display:block;padding-top:1.3em}h2{margin-bottom:.4em}main{margin:36px auto}a{margin-right:1em}img{max-width:100%;height:auto}}
 </style>

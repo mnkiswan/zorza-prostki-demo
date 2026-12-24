@@ -104,4 +104,10 @@ section.chapter{display:block;padding:0;scroll-margin-top:var(--nav)}
  .legend button{height:26px}
 }
 small.source{font:11px/1.4 Arial;letter-spacing:.06em}
+.day-copy .hours a,.day-copy a.source{display:inline-flex;align-items:center;min-height:44px}
+.day-copy a.source{margin-top:0}
+@media(orientation:landscape) and (max-height:500px){
+ .day-copy .hours a,.day-copy a.source{min-height:29px}
+ .day-copy .hours{margin:0}
+}
 </style>

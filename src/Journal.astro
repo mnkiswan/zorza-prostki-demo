@@ -88,7 +88,16 @@ function select(n:number){
  paint(n)
  dots.forEach((b,k)=>b.setAttribute('aria-current',String(n===k)))
 }
-dots.forEach((btn,n)=>btn.onclick=()=>select(n))
+dots.forEach((btn,n)=>{
+ btn.onclick=()=>select(n)
+ btn.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+  e.preventDefault()
+  const next=e.key==='Home'?0:e.key==='End'?items.length-1:(n+(e.key==='ArrowLeft'?-1:1)+items.length)%items.length
+  select(next)
+  dots[next].focus({preventScroll:true})
+ }
+})
 track.addEventListener('step',e=>select((current+(e as CustomEvent).detail+items.length)%items.length))
 track.addEventListener("pan",e=>{
  const dx=(e as CustomEvent).detail
@@ -151,5 +160,22 @@ button:hover{color:#ffc780}
  .letter h2{font-size:12vw}
  .letter{background:#210f09bd;width:100%;padding:24px 0}
  .credit{bottom:2%}
+}
+.viewer .credit-line{display:block;text-align:center;max-width:90%;letter-spacing:.06em}
+.viewer .positions button{height:44px}
+@media(max-height:660px){
+ .viewer{gap:2svh;padding:calc(var(--nav) + 15px) 0 12px}
+ .journey{--size:min(67vw,49svh)}
+ .viewer figcaption{font-size:clamp(17px,4.4svh,24px);line-height:1.1}
+ .viewer .positions button{height:34px}
+ .viewer .credit-line{font-size:10px}
+}
+@media(max-height:430px){
+ .journey{--size:43svh}
+ .viewer{gap:1.5svh}
+ .viewer>small{line-height:1.2}
+ .viewer .positions{margin-block:0}
+ .invitation{min-height:100svh}
+ .letter h2{font-size:9vw}.print-next:not(:first-child){width:19vw}
 }
 </style>
