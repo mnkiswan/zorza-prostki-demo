@@ -1,0 +1,41 @@
+---
+import {photos} from './photos'
+const places=[
+ [86,'Przy wejściu','Ełcka 1','Pod tym samym adresem kupisz chleb i zjesz obiad. Przy restauracji jest parking dla gości.','Wypieki od szóstej','/piekarnia/#oferta'],
+ [78,'Przy kominku','Ełcka 1','W Zorzy jest pięć sal i bar. Przy rezerwacji powiedz, gdzie najchętniej usiądziesz.','Zapytaj o stolik','/restauracja/#stolik'],
+ [69,'W ogrodzie','Ełcka 1','W ciepłe dni można zjeść na zewnątrz. Przed przyjazdem zapytaj, czy ogród jest dziś czynny.','Zadzwoń do restauracji','tel:+48514507514'],
+ [110,'Na noc','15-go Lipca 2','Na nocleg kieruj się na ulicę 15-go Lipca. Zabierz dokument ze zdjęciem i przyjedź do 21:00.','Porównaj noclegi','/noclegi/#oferta'],
+ [22,'Nad jezioro','Bogusze','Około 3 km od Prostek leży jezioro w Boguszach. Na zdjęciu altana w Zorzy.','Bogusze w Mapach Google','https://www.google.com/maps/search/?api=1&query=Bogusze+jezioro+Prostki']
+] as const
+---
+<section id="table" aria-label="Spacer po Zorzy">
+<div class="evening">
+<nav aria-label="Miejsca">{places.map(([,title],i)=><button aria-pressed={i===0}>{title}</button>)}</nav>
+<div aria-live="polite">
+{places.map(([id,title,address,copy,label,href],i)=><div hidden={i!==0}>
+<small>0{i+1} / 05　 ·　{address}</small><h2>{title}</h2><p>{copy}</p><a href={href}>{label}</a>
+</div>)}
+</div></div>
+{places.map(([id],i)=><img data-photo={id} alt={photos[id]} aria-hidden={i!==0} loading="lazy"/>)}
+</section>
+<script>
+const root=document.querySelector('#table')!
+const buttons=root.querySelectorAll('button')
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach((item,j)=>item.setAttribute('aria-pressed',String(i===j)))
+ root.querySelectorAll('[aria-live] > div').forEach((panel,j)=>panel.toggleAttribute('hidden',i!==j))
+ root.querySelectorAll('img').forEach((img,j)=>img.setAttribute('aria-hidden',String(i!==j)))
+})
+</script>
+<style>
+#table{gap:0;scroll-margin-top:var(--nav);overflow:hidden;background:#231510;align-items:stretch;min-height:84svh}
+#table img{filter:brightness(.43);transition:opacity .55s ease}
+#table img[aria-hidden=true]{opacity:0}
+#table .evening{display:flex;flex-direction:column;justify-content:space-between;gap:9svh;max-width:100%}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(16px,3vw,64px)}
+nav button{border:0;background:none;color:inherit;font:italic clamp(20px,2.4vw,44px) 'EB Garamond';cursor:pointer;padding:7px 0;min-height:44px;text-shadow:0 1px 5px black}
+nav button[aria-pressed=true]{color:#ffdb94}
+nav button[aria-pressed=true]:before{content:'✳ ';font: .64em Georgia}
+#table .evening h2{font-size:clamp(46px,8vw,134px)}
+@media(prefers-reduced-motion:reduce){#table img{transition:none}}
+</style>

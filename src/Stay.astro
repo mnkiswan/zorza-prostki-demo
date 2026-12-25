@@ -20,6 +20,7 @@ import {rates} from './data'
  </form>
  <strong class="chosen"></strong>
  <output id="estimate-result" form="estimate" aria-live="polite"></output>
+ <div class="compare"></div>
  <p>Kwota orientacyjna za cały pobyt, bez śniadania. Cena pokoju zależy od liczby osób. Dostępność i cenę potwierdzi obsługa. Kalkulator nie sprawdza wolnych miejsc.</p>
  <a id="inquiry" href="mailto:zorza.prostki@gmail.com">Otwórz szkic e-maila</a>
  <a href="tel:+48501087523">Tel. 501 087 523</a>
@@ -48,6 +49,20 @@ function update(){
 
  }
  const capacity=[5,2,3,4][place.selectedIndex]
+ const compare=form.parentElement!.querySelector('.compare')!
+ compare.replaceChildren()
+ if(from.validity.valid&&to.validity.valid&&guests.valueAsNumber>=1&&Number.isInteger(guests.valueAsNumber)){
+  const nights=(to.valueAsNumber-from.valueAsNumber)/day
+  for(const [index,option] of Array.from(place.options).entries()){
+   if(index===place.selectedIndex||guests.valueAsNumber>[5,2,3,4][index]||(!index&&guests.valueAsNumber===4))continue
+   const choice=document.createElement('button')
+   choice.type='button'
+   choice.textContent=option.text.split(' · ')[0]+' · '+(index?nights*Number(option.value):nights*content.rates.min+'–'+nights*content.rates.max)+' zł'
+   choice.onclick=()=>{place.selectedIndex=index;place.dispatchEvent(new Event('input',{bubbles:true}));place.focus({preventScroll:true})}
+   if(!compare.childElementCount)compare.append('Inne opcje na ten pobyt · wybierz, aby zmienić')
+   compare.append(choice)
+  }
+ }
  guests.max=String(capacity)
  const error=!from.validity.valid?'Podaj datę przyjazdu od dziś.':!to.validity.valid?'Wyjazd musi przypadać po dniu przyjazdu.':!guests.validity.valid?'Liczba gości dla tej opcji: 1–'+capacity+'. W sprawie większej grupy zadzwoń.':''
  selected.textContent=place.selectedOptions[0].text.split(' · ')[0]
@@ -69,7 +84,7 @@ function update(){
  email.href='mailto:zorza.prostki@gmail.com?subject='+encodeURIComponent('Zapytanie o nocleg · '+from.value)+'&body='+encodeURIComponent(body)
 }
 form.oninput=update
-form.onchange=update
+form.onchange=e=>{if(e.target!==guests)update()}
 form.onsubmit=e=>e.preventDefault()
 update()
 }
@@ -88,3 +103,5 @@ a[hidden]{display:none}
 output{text-wrap:balance}
 @media(max-width:380px){form{grid-template-columns:1fr}label:last-child{grid-column:1}}
 </style>
+
+<style>.compare:not(:empty){margin:24px 0;font:16px/1.5 Georgia}.compare :global(button){display:block;color:inherit;font:20px Georgia;padding:13px 0;cursor:pointer;border:0;border-bottom:1px solid;background:none}</style>

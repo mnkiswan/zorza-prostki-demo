@@ -41,3 +41,12 @@ article .title{font:italic clamp(32px,5vw,60px) 'EB Garamond';text-decoration:no
 .tools button:hover{color:#9b291a}
 @media(max-width:540px){article{font-size:16px}strong{display:block;margin:0}article div,p{font-size:13px}}
 </style>
+<script>
+const local=document.querySelector('#local')!
+function refresh(){
+ local.textContent=new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit'}).format(new Date())+' · '
+}
+refresh()
+setInterval(refresh,15000)
+</script>
+<style>:global(#local){font:14px Arial;color:#ffdfa4}@media(max-width:760px){:global(#local){display:none}}</style>

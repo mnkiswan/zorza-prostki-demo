@@ -3,6 +3,7 @@ import '@fontsource/eb-garamond/latin-400-italic.css'
 import '@fontsource/eb-garamond/latin-ext-400-italic.css'
 import '../site.css'
 import '../motion.css'
+import Order from '../Order.astro'
 import Selection from '../Selection.astro'
 import Meta from '../Meta.astro'
 import {descriptions,stops,url,tel,titles} from '../data'
@@ -24,14 +25,14 @@ const [name]=stops[i]
  const [name,hours,num,address,_copy,action]=stops[i]
  return <div class="sheet" data-description={descriptions[i]} data-index={i} hidden={k!==0}>
 <main>
-<div class="opening"><small>{hours}</small><h1>{name}</h1><div class="links"><a href={tel(num)}>{action} · {num}</a><a href={i===2?'#pobyt':'#oferta'}>{['Wypieki','Dania sezonowe','Oblicz koszt pobytu'][i]}</a>{i===1&&<a href="#stolik">Stolik</a>}<a href="#dojazd">Dojazd</a>{i===1&&<a href="/przyjecia/">Przyjęcia</a>}<a href="/plan/pl/">Godziny i adresy</a></div></div>
+<div class="opening"><small>{hours}</small><h1>{name}</h1><div class="links"><a href={tel(num)}>{action} · {num}</a><a href={i===2?'#pobyt':'#oferta'}>{['Wypieki','Dania sezonowe','Oblicz koszt pobytu'][i]}</a>{i<2&&<a href={i?"#wynos":"#lista"}>{i?"Na wynos":"Lista zakupów"}</a>}{i===1&&<a href="#stolik">Stolik</a>}<a href="#dojazd">Dojazd</a>{i===1&&<a href="/przyjecia/">Przyjęcia</a>}<a href="/plan/pl/">Godziny i adresy</a></div></div>
 
 <div class="panorama">{[0,1,2].map(j=><button type="button" class="enlarge" aria-label={"Powiększ zdjęcie — "+titles[i][j]}><Shot i={i} j={j}/></button>)}</div>
 <div class="notice">Prostki · Mazury <span>{i?'Zdjęcia archiwalne · Zorza':'Pieczywo · fotografie ilustracyjne z witryny Zorzy'}</span></div>
 <Selection i={i}/>
 {i===1&&<a class="garden" href="/przyjecia/"><img loading="lazy" data-photo="70" alt=""/><span>Przyjęcia i wesela</span><strong>Zapytaj o termin</strong><small>Sala restauracji</small></a>}
 {i===2&&<Stay/>}{i===1&&<Table/>}
-<Story i={i}/>
+{i!==0&&<Story i={i}/>}{i<2&&<Order i={i}/>}
 <div class="pair">{[3,4].map(j=><figure><button type="button" class="enlarge" aria-label={"Powiększ zdjęcie — "+titles[i][j]}><Shot i={i} j={j}/></button><figcaption>{titles[i][j]}</figcaption></figure>)}</div>
 <Journal i={i}/>
 <Arrival current={i}/>

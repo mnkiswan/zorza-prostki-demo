@@ -1,0 +1,45 @@
+---
+import {catalogue,stops,tel} from './data'
+const {i}=Astro.props
+---
+<section class="order" data-menu={i} id={i?'wynos':'lista'}>
+<small>{i?'Na wynos · menu sezonowe':'Piekarnia · od 1990 roku'}</small>
+<h2>{i?'Co zabrać na wynos?':'Po co wpaść rano?'}</h2>
+<p>Przygotuj listę do rozmowy. Dostępność, ceny i alergeny sprawdź telefonicznie. Lista zostaje na tym urządzeniu.</p>
+{catalogue[i].map(([name])=><div class="line"><label>{name}<input type="number" inputmode="numeric" min="0" max="99" placeholder="0" aria-label={name}/></label></div>)}
+<output aria-live="polite"></output>
+<a href={tel(stops[i][2])}>Zadzwoń · {stops[i][2]}</a><button hidden>Wyczyść listę</button>
+</section>
+<script>
+for(const list of document.querySelectorAll<HTMLElement>('.order')){
+ const fields=[...list.querySelectorAll('input')]
+ const key='zorza-list-'+list.dataset.menu
+ const clear=list.querySelector('button')!
+ const summary=list.querySelector('output')!
+ try{
+ const saved=JSON.parse(sessionStorage.getItem(key)||'[]')
+ fields.forEach((f,k)=>f.value=saved[k]||'')
+ }catch{}
+ function render(){
+ const items=fields.filter(f=>f.valueAsNumber>0)
+ clear.hidden=!fields.some(f=>f.value)
+ summary.textContent=fields.some(f=>!f.validity.valid)?'Wpisz pełną liczbę od 0 do 99.':items.map(f=>f.value+' × '+f.getAttribute('aria-label')).join(' · ')
+ try{sessionStorage.setItem(key,JSON.stringify(fields.map(f=>f.value)))}catch{}
+ }
+ clear.onclick=()=>{fields.forEach(f=>f.value='');render();fields[0].focus()}
+ list.oninput=render
+ render()
+}
+</script>
+<style>
+.order{display:block;min-height:0;scroll-margin-top:var(--nav);background:#f5e4c1;color:#542815;padding:clamp(42px,6vw,112px) max(6vw,(100% - 840px)/2)}
+.order[data-menu="1"]{background:#70271b;color:#fff3dc}
+.order h2{font-size:clamp(44px,6vw,92px);margin:.25em 0}
+.order p,output{display:block;font:18px/1.5 Georgia;max-width:60ch;margin:1em 0}
+.line label{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid currentColor;font:italic clamp(24px,2.5vw,40px) 'EB Garamond'}
+input{background:#fffaee;color:#391b0e;width:76px;min-height:46px;font:20px Georgia;text-align:center;border:0}
+.order a,.order button{display:inline-block;font:18px Georgia;text-decoration:none;padding:15px 18px;background:#432315;color:#fff2da;border:0;cursor:pointer}
+.order[data-menu="1"] a{background:#fff2da;color:#70271b}
+.order button{color:inherit;background:none}
+.order button[hidden]{display:none}
+</style>
